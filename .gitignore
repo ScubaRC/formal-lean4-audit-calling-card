@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.olean*
+*.ilean
+*.ilean.*
+.lake/
+build/
+*.aux
+*.log
+!receipts/full_verify_calling_card_run.log
+*.out
+.DS_Store

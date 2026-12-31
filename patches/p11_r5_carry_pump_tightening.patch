@@ -1,0 +1,2106 @@
+--- a/P/M00090.lean
++++ b/P/M00090.lean
+@@ -22,81 +22,114 @@
+ 
+ private theorem w660243 (x : ℕ) : x ≤ 2 ^ x := Nat.lt_two_pow_self.le
+ 
++private theorem w00090_hK {n : ℕ} (hn : 26 ≤ n) : E.w969710.v533259 n * 260 ≤ 22880 * n := by
++  unfold E.w969710.v533259 w847092
++  omega
++
+ theorem w641949 {n k P : ℕ} (hP : 3 ≤ P) (hn : 26 ≤ n) (w110838 : n ≤ 2 ^ (5 * P))
+-    (hk : k ≤ 2 ^ (45 * (P * n))) : w761092 w257939 3 2 n k ≤ 2 ^ (2 ^ 51 * (P ^ 2 * n ^ 2 *
+-        n)) := by
++    (hk : k ≤ 2 ^ ((28 * P + 41) * n)) :
++    w761092 w257939 3 2 n k ≤ 2 ^ ((3643100000000 * P + 259813000000000) * (P * n ^ 2 * n)) := by
+   simp only [w761092, w564828.w935577, w262951, w693083, w564828.w783123]
+   rw [show (2 * 2 + 3) * ((4 * 2 + 2) * 3) = 210 from rfl]
+   have u : 26 * P ≤ P * n := by nlinarith
+-  have v : 3 * (P * n * n) ≤ P ^ 2 * n ^ 2 := by nlinarith [Nat.zero_le (P * n * n)]
+-  have v' : P * n ≤ P * n * n := Nat.le_mul_of_pos_right _ (by omega)
+   have w670006 := v315885 hk 8
+-  have hX : 2 * (1000 * k ^ 8) + 2 ≤ 2 ^ (361 * (P * n)) :=
++  have hX : 2 * (1000 * k ^ 8) + 2 ≤ 2 ^ ((224 * P + 329) * n) :=
+     w968797 (v637389 (v908994 (show 2 ≤ 2 ^ 1 by norm_num) (v908994 (show 1000 ≤ 2 ^ 10 by norm_num) w670006))
+-      (show 2 ≤ 2 ^ 1 by norm_num) (by omega)) (by omega)
+-  have hR : (2 * (1000 * k ^ 8) + 2) ^ ((4 * 2 + 14) * (210 * n) + 10 * (2 + 2)) ≤ 2 ^ (1668542 *
+-      (P * n * n)) :=
+-    w968797 (v315885 hX _) ((Nat.mul_le_mul_left _ (show _ ≤ 4622 * n by omega)).trans_eq (by ring))
+-  have hE : w673512 2 (1000 * k ^ 8) ≤ 2 ^ (7220 * (P * n)) := w968797 (v315885 hX _) (by omega)
+-  have hD : w885786 210 n (w673512 2 (1000 * k ^ 8)) ≤ 2 ^ (2130000 * (P ^ 2 * n ^ 2))
+-      := by
++      (show 2 ≤ 2 ^ 1 by norm_num) (by omega)) (by nlinarith only [hn])
++  have hR : (2 * (1000 * k ^ 8) + 2) ^ ((4 * 2 + 14) * (210 * n) + 10 * (2 + 2)) ≤
++      2 ^ (1542210 * (P * n ^ 2)) :=
++    w968797 (v315885 hX _) ((Nat.mul_le_mul_left _ (show _ ≤ 4622 * n by omega)).trans (by
++      calc ((224 * P + 329) * n) * (4622 * n) = (1035328 * P + 1520638) * n ^ 2 := by ring
++        _ ≤ (1542210 * P) * n ^ 2 := Nat.mul_le_mul_right _ (by linarith only [hP])
++        _ = 1542210 * (P * n ^ 2) := by ring))
++  have hE : w673512 2 (1000 * k ^ 8) ≤ 2 ^ ((3584 * P + 5264) * n) := w968797 (v315885 hX _) (le_of_eq (by ring))
++  have hD : w885786 210 n (w673512 2 (1000 * k ^ 8)) ≤
++      2 ^ ((73710 * P + 4486000) * (P * n ^ 2)) := by
+     have hb := v908994 (show 210 ≤ 2 ^ 8 by norm_num) w110838
+     have hd : w879222 (210 * n) ^ 2 ≤ 78 * P :=
+       (w042108 (v908994 (show 6 ≤ 2 ^ 3 by norm_num) hb)).trans (by omega)
+     have hl : Nat.log 2 n + 2 ≤ 6 * P := by
+       have := (Nat.log_mono_right (b := 2) w110838).trans_eq (Nat.log_pow one_lt_two _)
+       omega
+-    have h₁ : 210 * (Nat.log 2 n + 2) * n ^ 2 * w879222 (210 * n) ^ 2 ≤ 98280 * (P ^ 2 * n ^ 2)
+-        :=
++    have h₁_raw : 210 * (Nat.log 2 n + 2) * n ^ 2 * w879222 (210 * n) ^ 2 ≤ 98280 * (P ^ 2 * n ^ 2) :=
+       (Nat.mul_le_mul (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hl)) hd).trans_eq (by ring)
+-    have h₂ := w968797 (b := 28890 * (P * n)) (v908994 (v908994 (v908994 (v908994 (show 128 ≤ 2 ^ 7 by
+-        norm_num)
+-      (v315885 w110838 3)) (hd.trans (w660243 _))) (v315885 hb 4)) (v315885 hE 4)) (by omega)
+-    have h₃ : 28890 * (P * n) * (210 * n) = 6066900 * (P * n * n) := by ring
++    have h₁ : (3 * (210 * (Nat.log 2 n + 2) * n ^ 2 * w879222 (210 * n) ^ 2) + 3) / 4 ≤
++        73710 * (P ^ 2 * n ^ 2) := by omega
++    have hd2 : w879222 (210 * n) ^ 2 ≤ 2 ^ (7 + P) :=
++      hd.trans (v908994 (show 78 ≤ 2 ^ 7 by norm_num) (w660243 P))
++    have h₂ := w968797 (b := (14340 * P + 21064) * n) (v908994 (v908994 (v908994 (v908994
++      (show 128 ≤ 2 ^ 7 by norm_num) (v315885 w110838 3)) hd2) (v315885 hb 4))
++      (v315885 hE 4)) (by nlinarith only [hP, hn, u])
++    have h₃ : (14340 * P + 21064) * n * (210 * n) = (3011400 * P + 4423440) * n ^ 2 := by ring
+     exact w968797 (v908994 (v908994 (show 4 ≤ 2 ^ 2 by norm_num) (Nat.pow_le_pow_right two_pos h₁))
+-        (v315885 h₂ _)) (by omega)
++        (v315885 h₂ _)) (by
++          rw [h₃]
++          have hn2 : 676 ≤ n ^ 2 := Nat.pow_le_pow_left hn 2
++          nlinarith only [hP, hn2])
+   generalize (2 * (1000 * k ^ 8) + 2) ^ ((4 * 2 + 14) * (210 * n) + 10 * (2 + 2)) = R at hR ⊢
+   generalize w885786 210 n (w673512 2 (1000 * k ^ 8)) = D at hD ⊢
+-  have w₁ : n ^ 2 ≤ P ^ 2 * n ^ 2 := Nat.le_mul_of_pos_left _ (by positivity)
+-  generalize P ^ 2 * n ^ 2 = W at *
+-  have hQ := w968797 (b := 2 ^ 32 * W) (v908994 (v315885 (v908994 (show 100 ≤ 2 ^ 7 by norm_num)
+-    (v315885 (v908994 (v330263 hR) (v315885 hD 2)) 3)) 200) (v315885 (show 3 ≤ 2 ^ 2 by norm_num) (100
+-        * n ^ 2))) (by omega)
+-  have hK : E.w969710.v533259 n * 530 ≤ 2 ^ 17 * n := by
+-    unfold E.w969710.v533259 w847092
+-    omega
+-  have hL : w257939 n ((R + 1) * D ^ 2) ≤ 2 ^ (2 ^ 49 * (W * n)) :=
+-    w968797 (v315885 hQ _) ((Nat.mul_le_mul_left _ hK).trans_eq (by ring))
+-  have w₃ : W ≤ W * n := Nat.le_mul_of_pos_right W (by omega)
++  have hn2_pos : 676 ≤ n ^ 2 := Nat.pow_le_pow_left hn 2
++  have hPn2_pos : 3 * 676 ≤ P * n ^ 2 := Nat.mul_le_mul hP hn2_pos
++  have hQ := w968797 (b := (79606800 * P + 5677675300) * (P * n ^ 2))
++    (v908994 (v315885 (v908994 (show 100 ≤ 2 ^ 7 by norm_num)
++      (v315885 (v908994 (v330263 hR) (v315885 hD 2)) 3)) 180)
++      (le_refl (2 ^ (96 * n ^ 2)))) (by
++        have heq1 : (73710 * P + 4486000) * (P * n ^ 2) = 73710 * (P * (P * n ^ 2)) + 4486000 * (P * n ^ 2) := by ring
++        have heq2 : (79606800 * P + 5677675300) * (P * n ^ 2) = 79606800 * (P * (P * n ^ 2)) + 5677675300 * (P * n ^ 2) := by ring
++        have hn2_le : 3 * n ^ 2 ≤ P * n ^ 2 := Nat.mul_le_mul_right _ hP
++        have hP2_pos : 0 ≤ P * (P * n ^ 2) := Nat.zero_le _
++        rw [heq1, heq2]
++        linarith only [hPn2_pos, hn2_le, hP2_pos])
++  have hK : E.w969710.v533259 n * 260 ≤ 22880 * n := w00090_hK hn
++  have hL : w257939 n ((R + 1) * D ^ 2) ≤
++      2 ^ ((1821500000000 * P + 129906000000000) * (P * n ^ 2 * n)) :=
++    w968797 (v315885 hQ _) ((Nat.mul_le_mul_left _ hK).trans (by
++      calc ((79606800 * P + 5677675300) * (P * n ^ 2)) * (22880 * n)
++          = (1821403584000 * P + 129905210864000) * (P * n ^ 2 * n) := by ring
++        _ ≤ (1821500000000 * P + 129906000000000) * (P * n ^ 2 * n) := Nat.mul_le_mul_right _ (by linarith only [hP])))
+   exact w968797 (v315885 (v908994 (v908994 (show 10 ^ 4 ≤ 2 ^ 14 by norm_num) w670006) (v330263 (v908994
+       (v330263 hL) hR))) 2)
+-    (by omega)
++    (by
++      have heq1 : (1821500000000 * P + 129906000000000) * (P * n ^ 2 * n) =
++          1821500000000 * (P * (P * n ^ 2 * n)) + 129906000000000 * (P * n ^ 2 * n) := by ring
++      have heq2 : (3643100000000 * P + 259813000000000) * (P * n ^ 2 * n) =
++          3643100000000 * (P * (P * n ^ 2 * n)) + 259813000000000 * (P * n ^ 2 * n) := by ring
++      have h1 : P * n ≤ P * n ^ 2 := by
++        calc P * n = P * n * 1 := by ring
++          _ ≤ P * n * n := Nat.mul_le_mul_left _ (by omega)
++          _ = P * n ^ 2 := by ring
++      have h2 : n ≤ P * n := le_mul_of_one_le_left (Nat.zero_le n) (by omega)
++      have h3 : P * n ^ 2 ≤ P * n ^ 2 * n := Nat.le_mul_of_pos_right _ (by omega)
++      have h4 : 0 ≤ P * (P * n ^ 2 * n) := Nat.zero_le _
++      have h5 : (28 * P + 41) * n * 8 = 224 * (P * n) + 328 * n := by ring
++      rw [heq1, heq2, h5]
++      linarith only [hPn2_pos, h1, h2, h3, h4])
+ 
+ theorem w431419 {n d t P : ℕ} (hP : 3 ≤ P) (hn : 26 ≤ n) (w110838 : n ≤ 2 ^ (5 * P)) (hd : d ≤ 2 ^ P)
+-    (hdt : d * (t + 1) ≤ 2 ^ P) : w002529 n d (w149115 t) ≤ 2 ^ (45 * (P * n)) := by
++    (hdt : d * (t + 1) ≤ 2 ^ P) : w002529 n d (w149115 t) ≤ 2 ^ ((28 * P + 41) * n) := by
+   have u : 26 * P ≤ P * n := by nlinarith
+   have he : w886195 n d (w149115 t) ≤ 2 ^ (9 + 5 * P + P + P) :=
+     (show w886195 n d (w149115 t) = 384 * n * d * (d * (t + 1)) by unfold w886195 w149115; ring).trans_le
+       (v908994 (v908994 (v908994 (show 384 ≤ 2 ^ 9 by norm_num) w110838) hd) hdt)
+   have w809400 := v908994 (show 4 ≤ 2 ^ 2 by norm_num) w110838
+-  have hE : w909624 (2 * (n - 1)) (w886195 n d (w149115 t)) ≤ 2 ^ (44 * (P * n)) :=
+-    w968797 (v315885 (w968797 (b := 11 * P) ((show _ ≤ _ + 4 * n by omega).trans (v637389 he w809400 (by
++  have hE : w909624 (2 * (n - 1)) (w886195 n d (w149115 t)) ≤ 2 ^ ((28 * P + 40) * n) :=
++    w968797 (v315885 (w968797 (b := 7 * P + 10) ((show _ ≤ _ + 4 * n by omega).trans (v637389 he w809400 (by
+         omega))) (by omega)) _)
+       ((Nat.mul_le_mul_left _ (show _ ≤ 4 * n by omega)).trans_eq (by ring))
+-  have hK : w356611 n d (w149115 t) ≤ 2 ^ (44 * (P * n)) :=
++  have hK : w356611 n d (w149115 t) ≤ 2 ^ ((28 * P + 40) * n) :=
+     w968797 (v908994 (v908994 ((Nat.sub_le d 1).trans hd) ((show n + 2 ≤ 4 * n by omega).trans w809400))
+-        (v330263 he)) (by omega)
+-  have h₁ := w968797 (b := 44 * (P * n)) w809400 (by omega)
+-  have h₂ := w968797 (b := 44 * (P * n)) he (by omega)
+-  have h₃ := w968797 (b := 44 * (P * n)) (v908994 (show 8 ≤ 2 ^ 3 by norm_num) (v330263 (v330263 hd)))
+-      (by omega)
+-  refine w968797 (a := 44 * (P * n) + 5) ?_ (by omega)
++        (v330263 he)) (by nlinarith)
++  have h₁ := w968797 (b := (28 * P + 40) * n) w809400 (by nlinarith)
++  have h₂ := w968797 (b := (28 * P + 40) * n) he (by nlinarith)
++  have h₃ := w968797 (b := (28 * P + 40) * n) (v908994 (show 8 ≤ 2 ^ 3 by norm_num) (v330263 (v330263 hd)))
++      (by nlinarith)
++  refine w968797 (a := (28 * P + 40) * n + 5) ?_ (by nlinarith only [hn])
+   unfold w002529 w885794
+   rw [pow_add]
+   omega
+ 
+ theorem w978737 :
+-    w006371 fun d t => 2 ^ (2 ^ 64 * (t + 1) ^ 6 * (Nat.log 2 (d * (t + 1)) + 2) ^ 5) := by
++    w006371 fun d t => 2 ^ (2 ^ 56 * (t + 1) ^ 6 * (Nat.log 2 (d * (t + 1)) + 2) ^ 5) := by
+   intro d t hd f h₁ h₂ α h₃ x y hy hC
+   refine w730895 _ (w160844 (J₀ := w761092 w257939 3 2) (Q :=
+       w761092 w257939 3 2)
+@@ -117,26 +150,64 @@
+     have hP : 3 ≤ P := by omega
+     replace hdt : d * (t + 1) ≤ 2 ^ P := w968797 hdt (by omega)
+     have n₁ : 26 ≤ w591814 d t := by unfold w591814; nlinarith
+-    have n₂ : w591814 d t ≤ 12 * P * (t + 1) ^ 2 := by unfold w591814; nlinarith
+-    have w110838 : w591814 d t ≤ 2 ^ (5 * P) := w968797 (n₂.trans (v908994 (v908994 (show 12 ≤ 2 ^ 4 by
++    have n₂ : w591814 d t ≤ (12 * P - 10) * (t + 1) ^ 2 := by
++      unfold w591814
++      have hLP : 12 * (Nat.log 2 d + 1) + 2 ≤ 12 * P - 10 := by omega
++      calc 12 * (Nat.log 2 d + 1) * (t + 1) ^ 2 + 2
++          ≤ (12 * (Nat.log 2 d + 1) + 2) * (t + 1) ^ 2 := by nlinarith only [sq]
++        _ ≤ (12 * P - 10) * (t + 1) ^ 2 := Nat.mul_le_mul_right _ hLP
++    have n₂' : w591814 d t ≤ 12 * P * (t + 1) ^ 2 := n₂.trans (Nat.mul_le_mul_right _ (by omega))
++    have w110838 : w591814 d t ≤ 2 ^ (5 * P) := w968797 (n₂'.trans (v908994 (v908994 (show 12 ≤ 2 ^ 4 by
+         norm_num) (w660243 P))
+       (v315885 (t₁.trans hdt) 2))) (by omega)
+     have hk := w431419 hP n₁ w110838 (d₁.trans hdt) hdt
+-    have hB := w641949 hP n₁ w110838 hk
++    have hB_raw := w641949 hP n₁ w110838 hk
++    have hP_master : (3643100000000 * P + 259813000000000) * P * (12 * P - 10) ^ 3 ≤
++        72057594037727936 * P ^ 5 := by
++      by_cases hP8 : 8 ≤ P
++      · have hl : 3643100000000 * P + 259813000000000 ≤ 36120800000000 * P := by omega
++        calc _ ≤ (36120800000000 * P) * P * (12 * P) ^ 3 :=
++              Nat.mul_le_mul (Nat.mul_le_mul_right P hl) (Nat.pow_le_pow_left (by omega) 3)
++          _ = 62416742400000000 * P ^ 5 := by ring
++          _ ≤ 72057594037727936 * P ^ 5 := Nat.mul_le_mul_right _ (by norm_num)
++      · interval_cases P <;> norm_num
++    have hB : w761092 w257939 3 2 (w591814 d t) (w002529 (w591814 d t) d (w149115 t)) ≤
++        2 ^ (72057594037727936 * ((t + 1) ^ 6 * P ^ 5)) := by
++      refine w968797 hB_raw ?_
++      calc (3643100000000 * P + 259813000000000) * (P * w591814 d t ^ 2 * w591814 d t)
++          ≤ (3643100000000 * P + 259813000000000) * (P * ((12 * P - 10) * (t + 1) ^ 2) ^ 2 *
++              ((12 * P - 10) * (t + 1) ^ 2)) := by gcongr
++        _ = ((3643100000000 * P + 259813000000000) * P * (12 * P - 10) ^ 3) * (t + 1) ^ 6 := by ring
++        _ ≤ (72057594037727936 * P ^ 5) * (t + 1) ^ 6 := Nat.mul_le_mul_right _ hP_master
++        _ = 72057594037727936 * ((t + 1) ^ 6 * P ^ 5) := by ring
+     have top : P ^ 2 * w591814 d t ^ 2 * w591814 d t ≤ 1728 * ((t + 1) ^ 6 * P ^ 5) :=
+-      (Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left n₂ 2)) n₂).trans_eq (by ring)
++      (Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left n₂' 2)) n₂').trans_eq (by ring)
+     have low : P * w591814 d t ≤ P ^ 2 * w591814 d t ^ 2 * w591814 d t :=
+       Nat.mul_le_mul_right _ ((Nat.le_self_pow two_ne_zero P).trans (Nat.le_mul_of_pos_right _ (by
+           positivity)))
+-    have u : 26 * P ≤ P * w591814 d t := by nlinarith
+-    have w451989 : d + 4 ≤ 2 ^ (P + 1) := v637389 (d₁.trans hdt) (show 4 ≤ 2 ^ 2 by norm_num) (by omega)
+-    have d₂ : d + 2 ≤ 2 ^ (P + 1) := by omega
+-    change _ ≤ 2 ^ (2 ^ 64 * (t + 1) ^ 6 * (Nat.log 2 (d * (t + 1)) + 2) ^ 5)
++    have u : 26 * P ≤ P * w591814 d t := (mul_comm 26 P).trans_le (Nat.mul_le_mul_left P n₁)
++    have w451989 : d + 4 ≤ 2 ^ (P + 1) := v637389 (d₁.trans hdt) (show 4 ≤ 2 ^ 2 by norm_num) (le_trans (by norm_num) hP)
++    have d₂ : d + 2 ≤ 2 ^ (P + 1) := (Nat.add_le_add_left (by norm_num : 2 ≤ 4) d).trans w451989
++    change _ ≤ 2 ^ (2 ^ 56 * (t + 1) ^ 6 * (Nat.log 2 (d * (t + 1)) + 2) ^ 5)
+     rw [← w188036, mul_assoc]
++    have hk_lin : (28 * P + 41) * w591814 d t ≤ 42 * (P * w591814 d t) := by
++      have : 28 * P + 41 ≤ 42 * P := by linarith only [hP]
++      exact (Nat.mul_le_mul_right _ this).trans_eq (by ring)
++    have hpos_tP : 243 ≤ (t + 1) ^ 6 * P ^ 5 := by
++      calc 243 = 1 * 3 ^ 5 := by norm_num
++        _ ≤ (t + 1) ^ 6 * P ^ 5 := Nat.mul_le_mul (Nat.one_le_pow _ _ t.succ_pos) (Nat.pow_le_pow_left hP 5)
+     exact w968797 (v908994 w451989 (v637389 (v908994 (v330263 (v908994 (v330263 (v637389 hB hB le_rfl)) (v315885
+         (v330263 hk) 2)))
+-      (v315885 d₂ 2)) (v908994 (v908994 (show 8 ≤ 2 ^ 3 by norm_num) d₂) (t₁.trans hdt)) (by omega)))
+-          (by omega)
++      (v315885 d₂ 2)) (v908994 (v908994 (show 8 ≤ 2 ^ 3 by norm_num) d₂) (t₁.trans hdt)) (by
++        have h0a : 0 ≤ (t + 1) ^ 6 * P ^ 5 := Nat.zero_le _
++        have h0b : 0 ≤ (28 * P + 41) * w591814 d t := Nat.zero_le _
++        linarith only [hP, u, low, top, hk_lin, hpos_tP, h0a, h0b])))
++          (by
++            calc (P + 1) + ((((72057594037727936 * ((t + 1) ^ 6 * P ^ 5) + 1) + 1) +
++                    ((28 * P + 41) * w591814 d t + 1) * 2 + 1) + (P + 1) * 2 + 1)
++                ≤ 72057594037927936 * ((t + 1) ^ 6 * P ^ 5) := by
++                  linarith only [hP, u, low, top, hk_lin, hpos_tP]
++              _ = 2 ^ 56 * ((t + 1) ^ 6 * P ^ 5) := congr_arg (· * ((t + 1) ^ 6 * P ^ 5)) (by norm_num))
+   · have : v804937 f = ((∑ i ∈ f.support, |f.coeff i| : ℤ) : ℝ) := by simp [v804937]
+     rw [this]
+     exact add_nonneg zero_le_one (Real.log_intCast_nonneg _)
+--- a/P/M00823.lean
++++ b/P/M00823.lean
+@@ -48,11 +48,11 @@
+         _ = (15 * δ * d) ^ 10 := by ring
+     exact_mod_cast this
+   have he : 10 * (16 * 10 ^ 7 * d) + 2 * 200 + 2 ≤ 2 * 10 ^ 9 * d := by omega
+-  have hf : 10 * (31 * 10 ^ 14 * d) + 200 ≤ 4 * 10 ^ 16 * d := by omega
++  have hf : 10 * (4321 * 10 ^ 11 * d) + 200 ≤ 433 * 10 ^ 13 * d := by omega
+   generalize 16 * 10 ^ 7 * d = e at hT he
+   generalize 2 * 10 ^ 9 * d = e' at he ⊢
+-  generalize 31 * 10 ^ 14 * d = f at hT hf
+-  generalize 4 * 10 ^ 16 * d = f' at hf ⊢
++  generalize 4321 * 10 ^ 11 * d = f at hT hf
++  generalize 433 * 10 ^ 13 * d = f' at hf ⊢
+   have w896554 : (0 : ℝ) ≤ 15 * ((28 * δ ^ 9 : ℕ) : ℝ) * N * d := by positivity
+   have hY := (pow_le_pow_left₀ w896554 hsize e).trans_eq (pow_mul _ _ _).symm
+   have hB := (pow_le_pow_left₀ w896554 hsize f).trans_eq (pow_mul _ _ _).symm
+--- a/P/M04019.lean
++++ b/P/M04019.lean
+@@ -120,7 +120,7 @@
+   obtain ⟨w747676, w061305, -, htJ, w354342⟩ := h.w483221
+   set K := w942212 S b J t Q
+   have w146387 : (1 : ℝ) ≤ Q := by exact_mod_cast (le_trans (by norm_num) h.w118401 : 1 ≤ Q)
+-  have w717004 : ∀ i, i ≤ 200 → (Q : ℝ) ^ i ≤ t := fun i hi =>
++  have w717004 : ∀ i, i ≤ 180 → (Q : ℝ) ^ i ≤ t := fun i hi =>
+     (pow_le_pow_right₀ w146387 hi).trans h.w115822
+   have w038255 : (1 : ℝ) ≤ t := by linarith
+   have w942730 : (K.k : ℝ) = (Q : ℝ) ^ 122 := by simp [K, w942212]
+--- a/P/M06132.lean
++++ b/P/M06132.lean
+@@ -34,35 +34,35 @@
+   exact Nat.pow_le_pow_right two_pos (w008499 h x)
+ 
+ theorem w283457 (g : ℕ) : w289005 (fun g => w719260 6 (7 * (g + 4) ^ 4)) g ≤
+-    w719260 6 ((g + 2) ^ 27) := by
+-  show w719260 6 (7 * ((g + 1) ^ 3 + 4) ^ 4) ≤ w719260 6 ((g + 2) ^ 27)
++    w719260 6 ((g + 2) ^ 25) := by
++  show w719260 6 (7 * ((g + 1) ^ 3 + 4) ^ 4) ≤ w719260 6 ((g + 2) ^ 25)
+   refine w834081 ?_
+   have hy : 2 ≤ g + 2 := Nat.le_add_left 2 g
+   have h₁ : (g + 1) ^ 3 + 4 ≤ (g + 2) ^ 3 := by ring_nf; omega
+   have h₂ : 8 ≤ (g + 2) ^ 3 := by simpa using Nat.pow_le_pow_left hy 3
+-  have h₃ : (g + 2) ^ 15 ≤ (g + 2) ^ 24 := Nat.pow_le_pow_right (by omega) (by norm_num)
+   calc 7 * ((g + 1) ^ 3 + 4) ^ 4 ≤ (g + 2) ^ 3 * ((g + 2) ^ 3) ^ 4 :=
+         Nat.mul_le_mul (by omega) (Nat.pow_le_pow_left h₁ 4)
+     _ = (g + 2) ^ 15 := by ring
+-    _ ≤ (g + 2) ^ 27 := Nat.pow_le_pow_right (by omega) (by norm_num)
++    _ ≤ (g + 2) ^ 25 := Nat.pow_le_pow_right (by omega) (by norm_num)
+ 
+ theorem w444003 (g : ℕ) :
+-    w026530 (w289005 fun g => w719260 6 (7 * (g + 4) ^ 4)) g ≤ w719260 6 ((g + 2) ^ 27) := by
+-  show (g + 1) ^ (g + 3) * w719260 6 (7 * ((g ^ 2 + 1) ^ 3 + 4) ^ 4) ≤ w719260 6 ((g + 2) ^ 27)
++    w026530 (w289005 fun g => w719260 6 (7 * (g + 4) ^ 4)) g ≤ w719260 6 ((g + 2) ^ 25) := by
++  show (g + 1) ^ (g + 3) * w719260 6 (7 * ((g ^ 2 + 1) ^ 3 + 4) ^ 4) ≤ w719260 6 ((g + 2) ^ 25)
+   have hb : (g ^ 2 + 1) ^ 3 + 4 ≤ (g + 2) ^ 6 := by
+     have h₁ : (g ^ 2 + 1) ^ 3 + 4 ≤ (g ^ 2 + 4) ^ 3 := by ring_nf; omega
+     have h₂ : g ^ 2 + 4 ≤ (g + 2) ^ 2 := by ring_nf; omega
+     calc (g ^ 2 + 1) ^ 3 + 4 ≤ ((g + 2) ^ 2) ^ 3 := h₁.trans (Nat.pow_le_pow_left h₂ 3)
+       _ = (g + 2) ^ 6 := by ring
+-  have hx : 7 * ((g ^ 2 + 1) ^ 3 + 4) ^ 4 + 1 ≤ (g + 2) ^ 27 := by
+-    have hy : 2 ≤ g + 2 := Nat.le_add_left 2 g
+-    have h₂ : 8 ≤ (g + 2) ^ 3 := by simpa using Nat.pow_le_pow_left hy 3
+-    have h₃ : 1 ≤ (g + 2) ^ 24 := Nat.one_le_pow _ _ (by omega)
+-    calc 7 * ((g ^ 2 + 1) ^ 3 + 4) ^ 4 + 1 ≤ 7 * ((g + 2) ^ 6) ^ 4 + (g + 2) ^ 24 :=
+-          Nat.add_le_add (Nat.mul_le_mul_left 7 (Nat.pow_le_pow_left hb 4)) h₃
+-      _ = 8 * (g + 2) ^ 24 := by ring
+-      _ ≤ (g + 2) ^ 3 * (g + 2) ^ 24 := Nat.mul_le_mul_right _ h₂
+-      _ = (g + 2) ^ 27 := by ring
++  have hx : 7 * ((g ^ 2 + 1) ^ 3 + 4) ^ 4 + 1 ≤ (g + 2) ^ 25 := by
++    by_cases hg6 : 6 ≤ g
++    · have h₂ : 8 ≤ g + 2 := by omega
++      have h₃ : 1 ≤ (g + 2) ^ 24 := Nat.one_le_pow _ _ (by omega)
++      calc 7 * ((g ^ 2 + 1) ^ 3 + 4) ^ 4 + 1 ≤ 7 * ((g + 2) ^ 6) ^ 4 + (g + 2) ^ 24 :=
++            Nat.add_le_add (Nat.mul_le_mul_left 7 (Nat.pow_le_pow_left hb 4)) h₃
++        _ = 8 * (g + 2) ^ 24 := by ring
++        _ ≤ (g + 2) * (g + 2) ^ 24 := Nat.mul_le_mul_right _ h₂
++        _ = (g + 2) ^ 25 := by ring
++    · interval_cases g <;> norm_num
+   have ha : (g + 1) * (g + 3) ≤ 7 * ((g ^ 2 + 1) ^ 3 + 4) ^ 4 := by
+     have h₁ : g ^ 2 + 1 ≤ (g ^ 2 + 1) ^ 3 := Nat.le_self_pow (by norm_num) _
+     have h₂ : (g ^ 2 + 1) ^ 3 + 4 ≤ ((g ^ 2 + 1) ^ 3 + 4) ^ 4 := Nat.le_self_pow (by norm_num) _
+@@ -78,7 +78,7 @@
+   calc (g + 1) ^ (g + 3) * w719260 6 x ≤ w719260 6 x * w719260 6 x := Nat.mul_le_mul_right _ hp
+     _ = w719260 (4 + 2) x ^ 2 := (sq _).symm
+     _ ≤ w719260 (4 + 2) (x + 1) := w614129 4 x
+-    _ ≤ w719260 6 ((g + 2) ^ 27) := w834081 hx
++    _ ≤ w719260 6 ((g + 2) ^ 25) := w834081 hx
+ 
+ theorem w218012 {G G' : ℕ → ℕ} (hf : ∀ g, w289005 G g ≤ G' g)
+     (ht : ∀ g, w026530 (w289005 G) g ≤ G' g) (core : w077639 G) :
+--- a/P/M06157.lean
++++ b/P/M06157.lean
+@@ -28,15 +28,18 @@
+ 
+ theorem w146044 {c n E : ℕ} (hc : 0 < c) (hn : 0 < n) (hE : 0 < E) :
+     2 ^ n ^ 2 ≤ w885786 c n E := by
+-  have pos : 0 < w879222 (c * n) := Nat.succ_pos _
+-  have h : n ^ 2 ≤ c * (Nat.log 2 n + 2) * n ^ 2 * w879222 (c * n) ^ 2 :=
+-    (Nat.le_mul_of_pos_left _ (by positivity)).trans (Nat.le_mul_of_pos_right _ (by positivity))
++  have hA : 3 ≤ w879222 (c * n) := Nat.le_add_left 3 _
++  have h1 : 2 * n ^ 2 ≤ c * (Nat.log 2 n + 2) * n ^ 2 := Nat.mul_le_mul_right _ (by nlinarith)
++  have h : n ^ 2 ≤ (3 * (c * (Nat.log 2 n + 2) * n ^ 2 * w879222 (c * n) ^ 2) + 3) / 4 := by
++    have : 18 * n ^ 2 ≤ c * (Nat.log 2 n + 2) * n ^ 2 * w879222 (c * n) ^ 2 := by
++      nlinarith [Nat.mul_le_mul h1 (show 9 ≤ w879222 (c * n) ^ 2 by nlinarith)]
++    omega
+   exact ((Nat.pow_le_pow_right two_pos h).trans (Nat.le_mul_of_pos_left _ four_pos)).trans
+     (Nat.le_mul_of_pos_right _ (by positivity))
+ 
+ theorem w891601 {c n E j : ℕ} (hj : 2 ≤ j) (hc : c ≤ 2 ^ 17 * j) (hn : 65 ≤ n) (hn' : n < 2 ^ (4 * j - 1))
+-    (hE : E ≤ 2 ^ (7700 * (j * n))) :
+-    w885786 c n E ≤ 2 ^ (2 ^ 17 * ((160 * j + 31517) * (j * n * (j * n)))) := by
++    (hE : E ≤ 2 ^ (6160 * (j * n))) :
++    w885786 c n E ≤ 2 ^ (2 ^ 17 * ((120 * j + 25180) * (j * n * (j * n)))) := by
+   have w146211 : j * 65 ≤ j * n := Nat.mul_le_mul_left j hn
+   have hb : c * n ≤ 2 ^ (17 + j + (4 * j - 1)) :=
+     v908994 (hc.trans (v908994 (le_refl (2 ^ 17)) Nat.lt_two_pow_self.le)) hn'.le
+@@ -45,16 +48,24 @@
+   have hl : Nat.log 2 n + 2 ≤ 4 * j := by
+     have := Nat.log_lt_of_lt_pow (by omega) hn'
+     omega
+-  have h₁ : c * (Nat.log 2 n + 2) * n ^ 2 * w879222 (c * n) ^ 2 ≤ 2 ^ 17 * ((160 * j + 712) * (j * n * (j * n))) :=
++  have h₁_raw : c * (Nat.log 2 n + 2) * n ^ 2 * w879222 (c * n) ^ 2 ≤ 2 ^ 17 * (160 * (j * (j * n * (j * n))) + 712 * (j * n * (j * n))) :=
+     (Nat.mul_le_mul (Nat.mul_le_mul_right _ (Nat.mul_le_mul hc hl)) hd).trans_eq (by ring)
+-  have h₂ : 128 * n ^ 3 * w879222 (c * n) ^ 2 * (c * n) ^ 4 * E ^ 4 ≤ 2 ^ (30804 * (j * n)) :=
++  have h₁ : (3 * (c * (Nat.log 2 n + 2) * n ^ 2 * w879222 (c * n) ^ 2) + 3) / 4 ≤
++      2 ^ 17 * ((120 * j + 535) * (j * n * (j * n))) := by
++    have hpos : 0 < j * n * (j * n) := by positivity
++    rw [show (120 * j + 535) * (j * n * (j * n)) = 120 * (j * (j * n * (j * n))) + 535 * (j * n * (j * n)) by ring]
++    apply Nat.div_le_of_le_mul
++    rw [show (2 : ℕ) ^ 17 = 131072 by norm_num] at h₁_raw ⊢
++    zify at h₁_raw hpos ⊢
++    linarith
++  have h₂ : 128 * n ^ 3 * w879222 (c * n) ^ 2 * (c * n) ^ 4 * E ^ 4 ≤ 2 ^ (24644 * (j * n)) :=
+     w968797 (v908994 (v908994 (v908994 (v908994 (show 128 ≤ 2 ^ 7 by norm_num) (v315885 hn'.le 3))
+       (hd.trans Nat.lt_two_pow_self.le)) (v315885 hb 4)) (v315885 hE 4)) (by omega)
+-  have h₃ : 30804 * (j * n) * (c * n) ≤ 2 ^ 17 * (30804 * (j * n * (j * n))) :=
++  have h₃ : 24644 * (j * n) * (c * n) ≤ 2 ^ 17 * (24644 * (j * n * (j * n))) :=
+     (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right n hc)).trans_eq (by ring)
+   have h₄ : 0 < j * n * (j * n) := by positivity
+   refine w968797 (v908994 (v908994 (show 4 ≤ 2 ^ 2 by norm_num) (Nat.pow_le_pow_right two_pos h₁)) (v315885 h₂ _)) ?_
+-  have e : (160 * j + 31517) * (j * n * (j * n)) = (160 * j + 712) * (j * n * (j * n)) + 30805 * (j * n * (j * n)) := by
++  have e : (120 * j + 25180) * (j * n * (j * n)) = (120 * j + 535) * (j * n * (j * n)) + 24645 * (j * n * (j * n)) := by
+     ring
+   omega
+ 
+@@ -87,24 +98,29 @@
+     have h₂ : (4 * 2 + 14) * ((2 * 2 + 3) * a * n) + 10 * (2 + 2) ≤ 2776621 * (j * n) := by omega
+     exact w968797 (v315885 hX _) ((Nat.mul_le_mul_left _ h₂).trans_eq (by ring))
+   have hD := w891601 (c := (2 * 2 + 3) * a) (E := w673512 2 (1000 * k ^ 8)) hj (by omega) hn hn'
+-    (w968797 (v315885 hX (4 * 2 + 12)) (by omega))
++    (w968797 (v315885 hX (4 * 2 + 8)) (by omega))
+   have hD' := w146044 (c := (2 * 2 + 3) * a) (n := n) (E := w673512 2 (1000 * k ^ 8))
+     (by omega) (by omega) (Nat.pow_pos (by omega))
+   generalize w564828.w783123 a 2 n (1000 * k ^ 8) = R at *
+   generalize w885786 ((2 * 2 + 3) * a) n (w673512 2 (1000 * k ^ 8)) = D at *
+   have w916375 : j * n ≤ j * n * (j * n) := Nat.le_mul_self _
+-  have e₁ : 2 ^ 28 * j ^ 2 * (j + 300) * n ^ 2 * K = 2 ^ 28 * ((j * (j * n * (j * n)) + 300 * (j * n * (j * n))) * K) := by
+-    ring
+-  rw [show (160 * j + 31517) * (j * n * (j * n)) = 160 * (j * (j * n * (j * n))) + 31517 * (j * n * (j * n)) by ring] at hD
++  have e₁ : 2 ^ 26 * j ^ 2 * (j + 300) * n ^ 2 * K = 67108864 * (j * (j * n * (j * n)) * K) + 20132659200 * ((j * n * (j * n)) * K) := by
++    rw [show (2 : ℕ) ^ 26 = 67108864 by norm_num]; ring
++  rw [show (120 * j + 25180) * (j * n * (j * n)) = 120 * (j * (j * n * (j * n))) + 25180 * (j * n * (j * n)) by ring] at hD
+   generalize j * n * (j * n) = U at *
+-  have hm : (R + 1) * D ^ 2 ≤ 2 ^ (41943040 * (j * U + 300 * U)) := w968797 (v908994 (v330263 hR) (v315885 hD 2)) (by omega)
++  have hm : (R + 1) * D ^ 2 ≤ 2 ^ (31457280 * (j * U) + 7670000000 * U) := w968797 (v908994 (v330263 hR) (v315885 hD 2)) (by
++    rw [show (2 : ℕ) ^ 17 = 131072 by norm_num]
++    zify at hj w146211 w916375 ⊢
++    linarith)
+   have w169742 := (hL _ (hD'.trans ((Nat.le_self_pow two_ne_zero D).trans (Nat.le_mul_of_pos_left _ R.succ_pos)))).trans
+     (v315885 hm K)
+-  have hW : j * U + 300 * U ≤ (j * U + 300 * U) * K := Nat.le_mul_of_pos_right _ hK
+-  rw [mul_assoc] at w169742
++  have hWU : U ≤ U * K := Nat.le_mul_of_pos_right _ hK
++  have hWj : j * U ≤ j * U * K := Nat.le_mul_of_pos_right _ hK
++  rw [show (31457280 * (j * U) + 7670000000 * U) * K = 31457280 * (j * U * K) + 7670000000 * (U * K) by ring] at w169742
+   refine w968797 (v637389 (v315885 (v908994 (v908994 (show 10 ^ 4 ≤ 2 ^ 14 by norm_num) w670006)
+-    (v330263 (v908994 (v330263 w169742) hR))) 2) (show 2 ≤ 2 ^ 1 by norm_num) (by omega)) ?_
++    (v330263 (v908994 (v330263 w169742) hR))) 2) (show 2 ≤ 2 ^ 1 by norm_num) (Nat.succ_le_of_lt (by positivity))) ?_
+   rw [e₁]
+-  omega
++  have h0jUK : 0 ≤ j * U * K := Nat.zero_le _
++  linarith
+ 
+ end w439130.w873140
+--- a/P/M09518.lean
++++ b/P/M09518.lean
+@@ -9,7 +9,7 @@
+     (h : MvPolynomial.eval ![x, y] G = 0) :
+     max (ht x) (ht y) ≤ (15 * δ * finrank ℚ K : ℝ) ^ (2 * 10 ^ 9 * finrank ℚ K) *
+       (1 + η + Real.log |(discr K : ℝ)|) +
+-        (15 * δ * finrank ℚ K : ℝ) ^ (4 * 10 ^ 16 * finrank ℚ K) :=
++        (15 * δ * finrank ℚ K : ℝ) ^ (433 * 10 ^ 13 * finrank ℚ K) :=
+   have both := w284285 _ δ K i G η rfl hδ hG hη ![x, y] h
+   max_le (both 0) (both 1)
+ 
+--- a/P/M10611.lean
++++ b/P/M10611.lean
+@@ -143,16 +143,16 @@
+   exact w713276 (w573381 w161820 w779249)
+ 
+ theorem w137123 {X d k : ℕ} (hd : 1 ≤ d) (hX : 30 * d ≤ X) (hk : w098372 X 288 (2 * k + 2)) :
+-    w098372 X (3100000000000000 * d) (w873140.w257939 2 (w395421 (10 * d) 1 2 k)) ∧
++    w098372 X (432100000000000 * d) (w873140.w257939 2 (w395421 (10 * d) 1 2 k)) ∧
+       w098372 X (154000000 * d) (w338964 (10 * d) 1 2 k) := by
+   have w687945 : 30 ≤ X := by omega
+   have h2 : 2 ≤ X := by omega
+   have hR : w098372 X (527040 * d) (w564828.w783123
+       (10 * d) 1 2 k) :=
+       (hk.pow _).mono h2 (by omega)
+-  have hE : w098372 X 4608 (w873140.w673512 1 k) := (hk.pow _).mono h2 (by omega)
++  have hE : w098372 X 3456 (w873140.w673512 1 k) := (hk.pow _).mono h2 (by omega)
+   have hD := w682212 hd hX hE
+-  have ho : E.w969710.v533259 2 * 530 = 1198860 := by
++  have ho : E.w969710.v533259 2 * 260 = 240500 := by
+     unfold E.w969710.v533259 w847092
+     norm_num
+   unfold w338964 w395421 w482136 w400066 w873140.w257939
+@@ -160,7 +160,7 @@
+   generalize w564828.w783123 (10 * d) 1 2 k = R at hR ⊢
+   generalize w873140.w885786 (50 * d) 2 (w873140.w673512 1 k) = D at hD ⊢
+   have hm := (w098372.const (a := 100) w687945 2 (by norm_num)).mul (((hR.v639272 h2).mul (hD.pow 2)).pow 3)
+-  exact ⟨(((hm.pow 200).mul ((w098372.const (a := 3) w687945 1 (by norm_num)).pow _)).pow _).mono h2
++  exact ⟨(((hm.pow 180).mul ((w098372.const (a := 2) w687945 1 (by norm_num)).pow _)).pow _).mono h2
+       (by omega),
+     (((hm.pow 12).v639272 h2).mul hR).mono h2 (by omega)⟩
+ 
+@@ -220,11 +220,11 @@
+   have hc : ((m + 2 : ℕ) : ℝ) ≤ (15 * (m + 1) * d : ℝ) ^ 1 := by push_cast; nlinarith
+   have hX : (2 : ℝ) ≤ 15 * (m + 1) * d := by nlinarith
+   have he : 16 * 10 ^ 7 * d + 2 * 1 + 2 ≤ 2 * 10 ^ 8 * d := by omega
+-  have hf' : 31 * 10 ^ 14 * d + 1 ≤ 4 * 10 ^ 15 * d := by omega
++  have hf' : 4321 * 10 ^ 11 * d + 1 ≤ 4322 * 10 ^ 11 * d := by omega
+   generalize 16 * 10 ^ 7 * d = e at hT he
+   generalize 2 * 10 ^ 8 * d = e' at he ⊢
+-  generalize 31 * 10 ^ 14 * d = g at hT hf'
+-  generalize 4 * 10 ^ 15 * d = g' at hf' ⊢
++  generalize 4321 * 10 ^ 11 * d = g at hT hf'
++  generalize 4322 * 10 ^ 11 * d = g' at hf' ⊢
+   refine transfer hX hH (w564298 F) (by positivity)
+       (pow_le_pow_left₀ (by positivity) hbase e)
+     (pow_le_pow_left₀ (by positivity) hbase g) he hf'
+@@ -244,11 +244,11 @@
+   have w963372 : (15 : ℝ) * N ≤ 15 * N * d := le_mul_of_one_le_right (by positivity)
+       (by exact_mod_cast w110546)
+   have he : 16 * 10 ^ 7 * d + 2 * 6 + 2 ≤ 2 * 10 ^ 8 * d := by omega
+-  have hf' : 31 * 10 ^ 14 * d + 6 ≤ 4 * 10 ^ 15 * d := by omega
++  have hf' : 4321 * 10 ^ 11 * d + 6 ≤ 4322 * 10 ^ 11 * d := by omega
+   generalize 16 * 10 ^ 7 * d = e at hT he
+   generalize 2 * 10 ^ 8 * d = e' at he ⊢
+-  generalize 31 * 10 ^ 14 * d = g at hT hf'
+-  generalize 4 * 10 ^ 15 * d = g' at hf' ⊢
++  generalize 4321 * 10 ^ 11 * d = g at hT hf'
++  generalize 4322 * 10 ^ 11 * d = g' at hf' ⊢
+   generalize (15 : ℝ) * N * d = X at hT w963372 ⊢
+   have hX : (2 : ℝ) ≤ X := by linarith
+   have hc : ((100 * (N + 1) ^ 6 : ℕ) : ℝ) ≤ X ^ 6 := by
+--- a/P/M12451.lean
++++ b/P/M12451.lean
+@@ -3,20 +3,20 @@
+ import P.M32193
+ 
+ namespace w439130.w873140
+-def w257939 (n m : ℕ) : ℕ := ((100 * m ^ 3) ^ 200 * 3 ^ (100 * n ^ 2)) ^ (E.w969710.v533259 n * 530)
++def w257939 (n m : ℕ) : ℕ := ((100 * m ^ 3) ^ 180 * 2 ^ (96 * n ^ 2)) ^ (E.w969710.v533259 n * 260)
+ end w439130.w873140
+ 
+ noncomputable section
+ namespace w439130.w873140
+ open E w357961 w969710
+ 
+-def w086438 : Prop := ∀ {A : v746865} (d : v622112 A), d.w339979 2000 → ∀ (n : ℕ) (J t : ℝ) (𝔖 : Finset ℝ), 0 < n →
+-  10 ^ 6 * ((w403962.w847092 2000 n : ℝ) + 1) ^ 3 ≤ t → t ^ (v533259 n * 530) ≤ J → 5 * (2 * Real.log J + 4) ^ n ≤ √t →
++def w086438 : Prop := ∀ {A : v746865} (d : v622112 A), d.w339979 920 → ∀ (n : ℕ) (J t : ℝ) (𝔖 : Finset ℝ), 0 < n →
++  10 ^ 6 * ((w403962.w847092 920 n : ℝ) + 1) ^ 3 ≤ t → t ^ (v533259 n * 260) ≤ J → 5 * (2 * Real.log J + 4) ^ n ≤ √t →
+   (∀ z ∈ 𝔖, t ^ 2 ≤ z ∧ z ≤ 2 * J) → 100 * (n : ℝ) * 𝔖.card ≤ t ^ 3 → ∃ S : w403962.w361980 d n, w403962.w222001 S (v533259 n) J t ∧
+-    w403962.w799988 n (v533259 n) (v533259 n * 530) S.w888671 J t ∧ S.sizes = 𝔖
+-def w675897 : Prop := ∀ (n : ℕ) (Q J : ℝ), 0 < n → 1 ≤ Q → (Q * 3 ^ (100 * n ^ 2)) ^ (v533259 n * 530) ≤ J →
+-  ∃ t : ℝ, Q ≤ t ∧ t ^ (v533259 n * 530) ≤ J ∧ 5 * (2 * Real.log J + 4) ^ n ≤ √t
+-def w980052 : Prop := ∀ j : ℕ, 2 ≤ j → w564828.w710886 (w761092 w257939) j ≤ w351061.w719260 2 (12 * j + 65)
++    w403962.w799988 n (v533259 n) (v533259 n * 260) S.w888671 J t ∧ S.sizes = 𝔖
++def w675897 : Prop := ∀ (n : ℕ) (Q J : ℝ), 0 < n → 1 ≤ Q → (Q * 2 ^ (96 * n ^ 2)) ^ (v533259 n * 260) ≤ J →
++  ∃ t : ℝ, Q ≤ t ∧ t ^ (v533259 n * 260) ≤ J ∧ 5 * (2 * Real.log J + 4) ^ n ≤ √t
++def w980052 : Prop := ∀ j : ℕ, 2 ≤ j → w564828.w710886 (w761092 w257939) j ≤ w351061.w719260 2 (12 * j + 60)
+ 
+ def w396141 : Prop := w734085 → w086438
+ def w450963 : Prop := w675897 → w086438 → w904974 w257939
+@@ -31,11 +31,11 @@
+ variable (w570589 : ∀ j, 2 ≤ j → w564828.w252312 j (w564828.w710886 (w761092 w257939) j)) (w719260 : w980052)
+ include w570589 w719260
+ 
+-theorem w070138 (nat : w564828.w590723) (n : ℕ) : w351061.w481361 (1 / (n + 1)) (w351061.w719260 3 (12 * n + 90) : ℕ) :=
+-  nat n _ (12 * (n + 2) + 65) (w719260 _ (by omega)) (w570589 _ (by omega))
++theorem w070138 (nat : w564828.w590723) (n : ℕ) : w351061.w481361 (1 / (n + 1)) (w351061.w719260 3 (12 * n + 85) : ℕ) :=
++  nat n _ (12 * (n + 2) + 60) (w719260 _ (by omega)) (w570589 _ (by omega))
+ 
+-theorem w489035 (h : w564828.w925023) : w564828.w451474 (12 : ℕ) (78 : ℕ) :=
+-  h 12 65 (by norm_num) fun j hj => ⟨_, w719260 j hj, w570589 j hj⟩
++theorem w489035 (h : w564828.w925023) : w564828.w451474 (12 : ℕ) (73 : ℕ) :=
++  h 12 60 (by norm_num) fun j hj => ⟨_, w719260 j hj, w570589 j hj⟩
+ end
+ 
+ end w439130.w873140
+--- a/P/M14276.lean
++++ b/P/M14276.lean
+@@ -164,7 +164,7 @@
+   w118401 : 100 ≤ Q
+   w054410 : 0 < n
+   w804391 : n ≤ Q
+-  w115822 : (Q : ℝ) ^ 200 ≤ t
++  w115822 : (Q : ℝ) ^ 180 ≤ t
+   sizes : S.sizes = w799146 J t Q
+ 
+ end w403962.w816080
+--- a/P/M20073.lean
++++ b/P/M20073.lean
+@@ -13,12 +13,12 @@
+   rw [← Real.rpow_mul_natCast w513829]
+   ring_nf
+ 
+-private theorem w758621 {q t : ℝ} {a : ℕ} (hq : 1 ≤ q) (ha : a ≤ 200)
+-    (ht : q ^ 200 ≤ t) : q ^ a ≤ t :=
++private theorem w758621 {q t : ℝ} {a : ℕ} (hq : 1 ≤ q) (ha : a ≤ 180)
++    (ht : q ^ 180 ≤ t) : q ^ a ≤ t :=
+   (pow_le_pow_right₀ hq ha).trans ht
+ 
+-private theorem w923248 {c q t : ℝ} {a : ℕ} (hc : c ≤ q) (hq : 1 ≤ q) (ha : a < 200)
+-    (ht : q ^ 200 ≤ t) : c * q ^ a ≤ t :=
++private theorem w923248 {c q t : ℝ} {a : ℕ} (hc : c ≤ q) (hq : 1 ≤ q) (ha : a < 180)
++    (ht : q ^ 180 ≤ t) : c * q ^ a ≤ t :=
+   calc c * q ^ a ≤ q * q ^ a := by gcongr
+     _ = q ^ (a + 1) := (pow_succ' q a).symm
+     _ ≤ t := w758621 hq (by         omega) ht
+@@ -44,7 +44,7 @@
+   have w574991 : (4000 : ℝ) ≤ t :=
+     calc (4000 : ℝ) ≤ 100 ^ 2 := by norm_num
+       _ ≤ (Q : ℝ) ^ 2 := by gcongr
+-      _ ≤ (Q : ℝ) ^ 200 := pow_le_pow_right₀ (by linarith) (by norm_num)
++      _ ≤ (Q : ℝ) ^ 180 := pow_le_pow_right₀ (by linarith) (by norm_num)
+       _ ≤ t := h.w115822
+   have w038255 : (1 : ℝ) ≤ t := by linarith
+   have hb : 20 ≤ b := h.w641148.w376248
+@@ -91,7 +91,7 @@
+   generalize J ^ (1 / 20 : ℝ) = w at hu w573381 hD hpi w607588 hw0 w907243 w503834 w825814
+   have hq : (100 : ℝ) ≤ Q := by exact_mod_cast h.w118401
+   have w094685 : (1 : ℝ) ≤ Q := by linarith
+-  have ht : (Q : ℝ) ^ 200 ≤ t := h.w115822
++  have ht : (Q : ℝ) ^ 180 ≤ t := h.w115822
+   have w038255 : 1 ≤ t := by linarith
+   have w846707 : 0 ≤ t := by linarith
+   have hb : 20 ≤ b := h.w641148.w376248
+--- a/P/M21481.lean
++++ b/P/M21481.lean
+@@ -87,7 +87,7 @@
+   obtain ⟨W, hW⟩ : ∃ W, W = (d + 1) ^ 7 * (t + 1) ^ 6 * (Nat.log 2 ((d + 1) * (t + 1)) + 1) ^ 7 :=
+       ⟨_, rfl⟩
+   obtain ⟨G, hG⟩ : ∃ G, G = (16 * (n + R + 1)) ^ (3 * n + 38) * W := ⟨_, rfl⟩
+-  obtain ⟨y, hy⟩ : ∃ y, y = 109 + (Nat.log 2 G + 1) := ⟨_, rfl⟩
++  obtain ⟨y, hy⟩ : ∃ y, y = 94 + (Nat.log 2 G + 1) := ⟨_, rfl⟩
+   have W₁ : (d + 1) * (t + 1) ≤ W := hW ▸ (Nat.mul_le_mul (Nat.le_self_pow (by norm_num) _)
+     (Nat.le_self_pow (by norm_num) _)).trans (Nat.le_mul_of_pos_right _ (by positivity))
+   have W₂ : d + t + 1 ≤ W := le_trans (by nlinarith only [Nat.zero_le (d * t)]) W₁
+@@ -100,7 +100,7 @@
+       Nat.sub_add_cancel (Nat.succ_le_of_lt (by positivity))
+   have s₂ := Nat.sub_add_cancel (show 1 ≤ 2 * (n + R + 1) * (n ^ 2 * (t + 1)) from Nat.succ_le_of_lt
+       (by positivity))
+-  have G₁ : 2 ^ 109 * G ≤ 2 ^ y := by
++  have G₁ : 2 ^ 94 * G ≤ 2 ^ y := by
+     rw [hy, pow_add]
+     exact Nat.mul_le_mul_left _ (Nat.lt_pow_succ_log_self one_lt_two G).le
+   have h : ∀ N t' u, 1 ≤ N → N ≤ 2 ^ n → t' + 1 ≤ 2 * (n + R + 1) * (n ^ 2 * (t + 1)) →
+@@ -145,10 +145,10 @@
+         ((h₄.mul hn').mul
+     ((((c 2).mul hd).add hn').add (c 1)))) (by decide))
+     (Nat.pow_le_pow_right two_pos ?_)
+-  calc 2 ^ (y + 40) = (2 ^ 5) ^ 30 * 2 ^ Nat.log 2 G := by rw [hy]; ring
+-    _ ≤ (16 * (n + R + 1)) ^ 32 * G := Nat.mul_le_mul ((Nat.pow_le_pow_left (by omega) 30).trans
+-        (Nat.pow_le_pow_right (by omega) (by norm_num))) (Nat.pow_log_le_self 2 (by omega))
+-    _ = _ := by rw [hG, hW, ← mul_assoc, ← pow_add, add_comm 32]
++  calc 2 ^ (y + 40) = 2 ^ 135 * 2 ^ Nat.log 2 G := by rw [hy]; ring
++    _ ≤ (16 * (n + R + 1)) ^ 25 * G := Nat.mul_le_mul (le_trans (by norm_num : 2 ^ 135 ≤ 48 ^ 25)
++        (Nat.pow_le_pow_left (by omega) 25)) (Nat.pow_log_le_self 2 (by omega))
++    _ = _ := by rw [hG, hW, ← mul_assoc, ← pow_add, add_comm 25]
+ 
+ theorem w230480 (aux : w722405) (w667821 : w185718) : w937552 :=
+   fun n R d t hn K _ _ hd L T w254510 w461042 hF x hx h₁ h₂ =>
+--- a/P/M21906.lean
++++ b/P/M21906.lean
+@@ -70,20 +70,23 @@
+   omega
+ 
+ private theorem w966690 {X v c n E : ℕ} (w573381 : 2 ≤ v) (w992246 : v ≤ X)
+-    (hc : c ≤ 30 * v ^ 4) (hn : n ≤ v) (hE : E ≤ X ^ (3136 * v)) :
+-    w873140.w885786 c n E ≤ X ^ (400000 * v ^ 8) := by
++    (hc : c ≤ 30 * v ^ 4) (hn : n ≤ v) (hE : E ≤ X ^ (2352 * v)) :
++    w873140.w885786 c n E ≤ X ^ (75000 * v ^ 8) := by
+   have hX : 2 ≤ X := w573381.trans w992246
+   have w621878 : c * n ≤ 30 * v ^ 5 :=
+     (Nat.mul_le_mul hc hn).trans_eq (by ring)
+   have hd := w889284 w573381 w621878
+   have hl : Nat.log 2 n + 2 ≤ 2 * v := by have := Nat.log_le_self 2 n; omega
+-  have e₁ : c * (Nat.log 2 n + 2) * n ^ 2 * w873140.w879222 (c * n) ^ 2 ≤ 5100 * v ^ 8 :=
++  have e₁_raw : c * (Nat.log 2 n + 2) * n ^ 2 * w873140.w879222 (c * n) ^ 2 ≤ 5100 * v ^ 8 :=
+     (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hc hl) (Nat.pow_le_pow_left hn 2)) hd).trans_eq
+       (by ring)
++  have w503594 : 1 ≤ v ^ 8 := Nat.one_le_pow _ _ (by omega)
++  have e₁ : (3 * (c * (Nat.log 2 n + 2) * n ^ 2 * w873140.w879222 (c * n) ^ 2) + 3) / 4 ≤
++      3826 * v ^ 8 := by omega
+   have w685584 : v ≤ X ^ 1 := by simpa using w992246
+   have w755849 : n ≤ X ^ 1 := by simpa using hn.trans w992246
+-  have h₁ : 4 * 2 ^ (c * (Nat.log 2 n + 2) * n ^ 2 * w873140.w879222 (c * n) ^ 2) ≤
+-      X ^ (2 + 5100 * v ^ 8) :=
++  have h₁ : 4 * 2 ^ ((3 * (c * (Nat.log 2 n + 2) * n ^ 2 * w873140.w879222 (c * n) ^ 2) + 3) / 4) ≤
++      X ^ (2 + 3826 * v ^ 8) :=
+     w851172 (w296021 hX (show 4 ≤ 2 ^ 2 by norm_num))
+       (w296021 hX (Nat.pow_le_pow_right two_pos e₁))
+   have hd' : w873140.w879222 (c * n) ^ 2 ≤ X ^ (7 + 1) :=
+@@ -92,41 +95,44 @@
+   have w338332 : c * n ≤ X ^ (5 + 1 * 5) :=
+     w621878.trans (w851172 (w296021 hX (show 30 ≤ 2 ^ 5 by norm_num)) w496698)
+   have h₂ : 128 * n ^ 3 * w873140.w879222 (c * n) ^ 2 * (c * n) ^ 4 * E ^ 4 ≤
+-      X ^ (12600 * v) :=
++      X ^ (9460 * v) :=
+     w223104 hX (w851172 (w851172 (w851172 (w851172
+       (w296021 hX (show 128 ≤ 2 ^ 7 by norm_num)) (w003604 w755849 3)) hd')
+       (w003604 w338332 4)) (w003604 hE 4)) (by omega)
+-  have e₂ : 12600 * v * (c * n) ≤ 378000 * v ^ 6 :=
++  have e₂ : 9460 * v * (c * n) ≤ 283800 * v ^ 6 :=
+     (Nat.mul_le_mul_left _ w621878).trans_eq (by ring)
+   have h₃ := w223104 hX (w003604 h₂ (c * n)) e₂
+-  have w906876 : v ^ 6 ≤ v ^ 8 := Nat.pow_le_pow_right (by omega) (by norm_num)
+-  have w503594 : 1 ≤ v ^ 8 := Nat.one_le_pow _ _ (by omega)
++  have hv68 : 4 * v ^ 6 ≤ v ^ 8 := by
++    calc 4 * v ^ 6 ≤ v ^ 2 * v ^ 6 := Nat.mul_le_mul_right _ (by nlinarith)
++      _ = v ^ 8 := by ring
+   unfold w873140.w885786
+   exact w223104 hX (w851172 h₁ h₃) (by omega)
+ 
+ private theorem w742490 {X v n m : ℕ} (w573381 : 2 ≤ v) (w992246 : v ≤ X) (hn : n ≤ v)
+-    (hm : m ≤ X ^ (1000000 * v ^ 8)) :
+-    w873140.w257939 n m ≤ X ^ (816200000000000 * v ^ 9) := by
++    (hm : m ≤ X ^ (260000 * v ^ 8)) :
++    w873140.w257939 n m ≤ X ^ (16902000000000 * v ^ 9) := by
+   have hX : 2 ≤ X := w573381.trans w992246
+   have w614429 : v ^ 2 ≤ v ^ 8 := Nat.pow_le_pow_right (by omega) (by norm_num)
+   have w503594 : 1 ≤ v ^ 8 := Nat.one_le_pow _ _ (by omega)
+   have hn2 : n ^ 2 ≤ v ^ 2 := Nat.pow_le_pow_left hn 2
+-  have h₁ : (100 * m ^ 3) ^ 200 * 3 ^ (100 * n ^ 2) ≤ X ^ (700000000 * v ^ 8) :=
++  have h₁ : (100 * m ^ 3) ^ 180 * 2 ^ (96 * n ^ 2) ≤ X ^ (140401500 * v ^ 8) :=
+     w223104 hX (w851172 (w003604 (w851172
+-      (w296021 hX (show 100 ≤ 2 ^ 7 by norm_num)) (w003604 hm 3)) 200)
+-      (w003604 (w296021 hX (show 3 ≤ 2 ^ 2 by norm_num)) _)) (by omega)
+-  have ho : E.w969710.v533259 n * 530 ≤ 1166000 * v := by
++      (w296021 hX (show 100 ≤ 2 ^ 7 by norm_num)) (w003604 hm 3)) 180)
++      (w296021 hX (le_refl (2 ^ (96 * n ^ 2))))) (by omega)
++  have ho : E.w969710.v533259 n * 260 ≤ 120380 * v := by
+     unfold E.w969710.v533259 w847092
+     omega
+-  have e : 700000000 * v ^ 8 * (E.w969710.v533259 n * 530) ≤ 816200000000000 * v ^ 9 :=
+-    (Nat.mul_le_mul_left _ ho).trans_eq (by ring)
++  have e : 140401500 * v ^ 8 * (E.w969710.v533259 n * 260) ≤ 16902000000000 * v ^ 9 :=
++    (Nat.mul_le_mul_left _ ho).trans (by
++      calc 140401500 * v ^ 8 * (120380 * v) = 16901532570000 * v ^ 9 := by ring
++        _ ≤ 16902000000000 * v ^ 9 := Nat.mul_le_mul_right _ (by norm_num))
+   unfold w873140.w257939
+   exact w223104 hX (w003604 h₁ _) e
+ 
+ private theorem w744667 {y s n k : ℕ} (hs : s ≤ y) (hn : n ≤ y) (hyk : y ≤ k) :
+     (w873140.w761092 w873140.w257939 (y ^ 2 + 1) s n (w693281.w713114
+         k) + 1) * w693281.w713114 k ≤
+-      (k + 2) ^ (y + 2) ^ 100 := by
++      (k + 2) ^ (y + 2) ^ 54 := by
+   set X := k + 2 with w836095
+   set v := y + 2 with w826706
+   have hX : 2 ≤ X := by omega
+@@ -162,33 +168,33 @@
+       6) := by
+     unfold w564828.w783123
+     exact w223104 hX (w003604 hY _) eT
+-  have hE : w873140.w673512 s k₁ ≤ X ^ (3136 * v) := by
++  have hE : w873140.w673512 s k₁ ≤ X ^ (2352 * v) := by
+     unfold w873140.w673512
+     exact w223104 hX (w003604 hY _) (by omega)
+   have hD := w966690 (n := n) w573381 w992246 hc (by omega) hE
+   have hm : (w564828.w783123 a₁ s n k₁ + 1) *
+       w873140.w885786 ((2 * s + 3) * a₁) n (w873140.w673512 s k₁) ^ 2 ≤
+-      X ^ (1000000 * v ^ 8) :=
++      X ^ (260000 * v ^ 8) :=
+     w223104 hX (w851172 (w344285 hX hT) (w003604 hD 2)) (by omega)
+   have hL := w742490 (n := n) w573381 w992246 (by omega) hm
+   have hloc : w873140.w262951 (w873140.w693083 w873140.w257939) a₁ s n k₁ ≤
+-      X ^ (817000000000000 * v ^ 9) := by
++      X ^ (16903000000000 * v ^ 9) := by
+     unfold w873140.w262951 w873140.w693083
+-    exact w223104 hX (w851172 (w344285 hX hL) hT) (by omega)
++    exact w223104 hX (w851172 (w344285 hX hL) hT) (by linarith)
+   have hB : w873140.w761092 w873140.w257939 (y ^ 2 + 1) s n
+       (w693281.w713114 k) ≤
+-      X ^ (1636000000000000 * v ^ 9) := by
++      X ^ (33807000000000 * v ^ 9) := by
+     change (10 ^ 4 * w693281.w713114 k ^ 8 *
+       (w873140.w262951 (w873140.w693083 w873140.w257939) a₁ s n k₁ + 1)) ^ 2 ≤ _
+     exact w223104 hX (w003604 (w851172 (w851172
+       (w296021 hX (show 10 ^ 4 ≤ 2 ^ 14 by norm_num)) (w003604 hK 8))
+-      (w344285 hX hloc)) 2) (by omega)
+-  have hfin : 2 ^ 51 * v ^ 9 ≤ v ^ 100 :=
+-    calc 2 ^ 51 * v ^ 9 ≤ v ^ 91 * v ^ 9 := Nat.mul_le_mul_right _
+-          ((Nat.pow_le_pow_left w573381 51).trans (Nat.pow_le_pow_right (by omega) (by norm_num)))
+-      _ = v ^ 100 := by ring
++      (w344285 hX hloc)) 2) (by linarith)
++  have hfin : 2 ^ 45 * v ^ 9 ≤ v ^ 54 :=
++    calc 2 ^ 45 * v ^ 9 ≤ v ^ 45 * v ^ 9 := Nat.mul_le_mul_right _
++          (Nat.pow_le_pow_left w573381 45)
++      _ = v ^ 54 := by ring
+   norm_num at hfin
+-  exact w223104 hX (w851172 (w344285 hX hB) hK) (by omega)
++  exact w223104 hX (w851172 (w344285 hX hB) hK) (by linarith)
+ 
+ private theorem w211048 {a : ℕ} {G : ℕ → ℕ} (hG : w976274 a G) (b : ℕ) : b ≤ G b := by
+   have h : b ≤ w522146 a b := by
+@@ -203,10 +209,10 @@
+     exact (w194468 h m b).trans (h _)
+ 
+ private theorem w718078 {a : ℕ} {G G' : ℕ → ℕ} (h : v155653 a G G') (y : ℕ) :
+-    (y + 2) ^ 100 ≤ G' y := by
+-  have h₁ : (y + 2) ^ 100 ≤ w522146 a y := by
++    (y + 2) ^ 54 ≤ G' y := by
++  have h₁ : (y + 2) ^ 54 ≤ w522146 a y := by
+     unfold w522146
+-    exact (Nat.pow_le_pow_left (show y + 2 ≤ a + y + 2 by omega) 100).trans
++    exact (Nat.pow_le_pow_left (show y + 2 ≤ a + y + 2 by omega) 54).trans
+       (Nat.pow_le_pow_right (by omega)
+         (le_trans (by norm_num) (Nat.pow_le_pow_left (show 10 ≤ a + 10 by omega) 2)))
+   have h₂ : G y ≤ G^[9] y := by
+--- a/P/M23522.lean
++++ b/P/M23522.lean
+@@ -4,11 +4,11 @@
+ 
+ namespace w351061
+ 
+-def w773498 : Prop := ∀ n : ℕ, w481361 (1 / (n + 1)) (w719260 3 (12 * n + 90) : ℕ)
++def w773498 : Prop := ∀ n : ℕ, w481361 (1 / (n + 1)) (w719260 3 (12 * n + 85) : ℕ)
+ 
+ def w704086 : Prop := ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c → 4 ≤ c →
+-  78 < Real.logb 2 (Real.logb 2 (Real.logb 2 c)) →
+-  Real.log c - Real.log (w856042 (a * b * c)) ≤ 12 * Real.log c / (Real.logb 2 (Real.logb 2 (Real.logb 2 c)) - 78)
++  73 < Real.logb 2 (Real.logb 2 (Real.logb 2 c)) →
++  Real.log c - Real.log (w856042 (a * b * c)) ≤ 12 * Real.log c / (Real.logb 2 (Real.logb 2 (Real.logb 2 c)) - 73)
+ 
+ def w523620 : Prop := ∀ d t : ℕ, w588642 d (1 / (t + 1)) (w719260 2 (2500 * 2 ^ d * (t + 2)) : ℕ)
+ 
+--- a/P/M28597.lean
++++ b/P/M28597.lean
+@@ -25,12 +25,12 @@
+   exact mul_le_of_le_one_left (by positivity) (div_le_one_of_le₀ (by linarith) hs.le)
+ 
+ theorem v050269 {t X l : ℝ} {b : ℕ} (ht : 1 ≤ t) (h : 5 * X ≤ √t) (hl : 0 ≤ l) (hl' : l ≤ t ^ b)
+-    (hb : 1 ≤ b) : (2 * X - 1) * l ^ 256 ≤ t ^ (b * 530) := by
++    (hb : 1 ≤ b) : (2 * X - 1) * l ^ 256 ≤ t ^ (b * 260) := by
+   have h1 : 2 * X - 1 ≤ t := by linarith [v173848 ht]
+   calc (2 * X - 1) * l ^ 256 ≤ t * (t ^ b) ^ 256 :=
+         mul_le_mul h1 (pow_le_pow_left₀ hl hl' 256) (by positivity) (by linarith)
+     _ = t ^ (b * 256 + 1) := by rw [← pow_mul, pow_succ]; ring
+-    _ ≤ t ^ (b * 530) := pow_le_pow_right₀ ht (by omega)
++    _ ≤ t ^ (b * 260) := pow_le_pow_right₀ ht (by omega)
+ 
+ end w356724
+ 
+@@ -38,15 +38,15 @@
+ theorem w199827 : w356724 := by
+   intro sizes A d h n J t hn hT w513829 w578199
+   have hb : 1 ≤ v533259 n ∧ (12 * 6 + 12) * (n + 1) + 9 ≤ v533259 n - 1 ∧
+-      w403962.w847092 2000 n + 4 ≤ v533259 n - 1 ∧ 10 * ((n + 4) * 10 + 21) ≤ v533259 n * 530 := by
+-    unfold v533259; omega
+-  have m₁ : n ≤ w403962.w847092 2000 n := le_trans (le_max_left n 10) (le_max_left _ _)
+-  have m₂ : 2000 ≤ w403962.w847092 2000 n := le_max_right _ _
+-  have m₃ : 10 ≤ w403962.w847092 2000 n := le_trans (le_max_right n 10) (le_max_left _ _)
+-  let K : v080436 := ⟨w403962.w847092 2000 n, v533259 n - 1, 530, t, hb.2.2.1, le_rfl⟩
++      w403962.w847092 920 n + 4 ≤ v533259 n - 1 ∧ 10 * ((n + 4) * 10 + 21) ≤ v533259 n * 260 := by
++    unfold v533259 w403962.w847092; omega
++  have m₁ : n ≤ w403962.w847092 920 n := le_trans (le_max_left n 10) (le_max_left _ _)
++  have m₂ : 920 ≤ w403962.w847092 920 n := le_max_right _ _
++  have m₃ : 10 ≤ w403962.w847092 920 n := le_trans (le_max_right n 10) (le_max_left _ _)
++  let K : v080436 := ⟨w403962.w847092 920 n, v533259 n - 1, 260, t, hb.2.2.1, le_rfl⟩
+   have : w181769.w488775 (n : ℝ) := ⟨Nat.cast_le.2 m₁⟩
+   have : w181769.w488775 ((10 : ℕ) : ℝ) := ⟨Nat.cast_le.2 m₃⟩
+-  have : w181769.w488775 (2000 : ℝ) := ⟨by exact_mod_cast m₂⟩
++  have : w181769.w488775 (920 : ℝ) := ⟨by exact_mod_cast m₂⟩
+   have all := w412563.1 ((w439130.w181769.w537993 n (C₀ := 10) (by omega)).and (w439130.w181769.w580555.and
+     (w439130.w181769.w687751 2 1 (w056155 (by norm_num)) (w439130.w181769.v836415 (by intro _ _; omega)))))
+   have w023496 : (7 : ℝ) ≤ t := (w056155 (by norm_num)).trans hT
+@@ -63,7 +63,7 @@
+         _ = t ^ v533259 n / 2 := by rw [← pow_succ, Nat.sub_add_cancel hb.1]
+         _ ≤ l := hl
+     refine ⟨hT, w462571, ?_, w463900⟩
+-    calc l ^ 530 ≤ (t ^ v533259 n) ^ 530 := pow_le_pow_left₀ (le_trans (by positivity) w462571) hl' 530
++    calc l ^ 260 ≤ (t ^ v533259 n) ^ 260 := pow_le_pow_left₀ (le_trans (by positivity) w462571) hl' 260
+       _ ≤ J := by rwa [← pow_mul]
+   have H := fun l hl hl' => all ⟨J, l⟩ (ok l hl hl')
+   have e_t : ∀ s : Sc, v594492 s = t := fun _ => rfl
+@@ -83,7 +83,7 @@
+   obtain ⟨⟨-, hD, -⟩, ⟨k₁, k₂, -⟩, -⟩ := H l (hΛ l l.2).1 (hΛ l l.2).2
+   have hz₀ : 10 * Sc.w637976 ⟨J, l⟩ n 10 ≤ z := by
+     refine le_trans ?_ hz
+-    have : ((10 * ((n + 4) * 10 + 21) : ℕ) : ℝ) ≤ (v533259 n * 530 : ℕ) := by exact_mod_cast hb.2.2.2
++    have : ((10 * ((n + 4) * 10 + 21) : ℕ) : ℝ) ≤ (v533259 n * 260 : ℕ) := by exact_mod_cast hb.2.2.2
+     have h2 := mul_le_mul_of_nonneg_right this (show 0 ≤ t by linarith)
+     simp only [e_t] at hD
+     push_cast at h2 hD ⊢
+@@ -91,7 +91,7 @@
+   have hj : (j : ℕ) + 1 ≤ n := j.2
+   have hdj := v468783 (k := (j : ℕ) + 1) (by linarith) hj w578199
+   have adm : w999802.v732368 n 6 (⟨J, l⟩ : Sc) := ⟨hn, by norm_num, hb.2.1, w112801⟩
+-  obtain ⟨y, hy, hl⟩ := sizes (K := K) (d := d) (C := 2000) (s := ⟨J, l⟩) (fun p => S p.1 p.2.1 p.2.2 l) h adm
++  obtain ⟨y, hy, hl⟩ := sizes (K := K) (d := d) (C := 920) (s := ⟨J, l⟩) (fun p => S p.1 p.2.1 p.2.2 l) h adm
+     (fun p => hL p.1 p.2.1 p.2.2 l) w578199 ((j : ℕ) + 1) hj z hz₀ hz' L w240261
+   have w032394 := w266498 (show 1 ≤ t by linarith) hdj
+   obtain ⟨w757149, w373821, w926297⟩ := hl.mono (w424522 := w485201 ⟨J, l⟩ 5) (e' := w485201 ⟨J, l⟩ 5) w032394 w032394
+--- a/P/M29632.lean
++++ b/P/M29632.lean
+@@ -54,7 +54,7 @@
+   have w471809 : ∀ (x : ℝ) {a i j : ℕ}, j = i + a →
+       (Q : ℝ) ^ a * (x / (Q : ℝ) ^ j) = x / (Q : ℝ) ^ i :=
+     fun x _ _ _ e => hU.w889977 x e
+-  have w717004 : ∀ i ≤ 200, (Q : ℝ) ^ i ≤ t := fun i hi => (hU.w360916 hi).trans h.w115822
++  have w717004 : ∀ i ≤ 180, (Q : ℝ) ^ i ≤ t := fun i hi => (hU.w360916 hi).trans h.w115822
+   have w038255 : 1 ≤ t := (w453503 0).trans (w717004 0 (by norm_num))
+   have w217079 : 0 < t := by linarith
+   have hJ1 : 1 ≤ J := hU.w388164
+@@ -111,19 +111,19 @@
+       _ = 4 / 5 * ((Q : ℝ) ^ 29 * X) := by ring
+       _ ≤ (Q : ℝ) ^ 29 * X := by nlinarith [w891960 29]
+   have w321220 : d.D y ≤ K.w557612 z a + X / (Q : ℝ) ^ 60 := by
+-    have w977415 : (Q : ℝ) ^ 100 ≤ √t := Real.le_sqrt_of_sq_le (by rw [← pow_mul]; exact h.w115822)
+-    have e1 : 3 / √t * K.w557612 z a ≤ 3 * (X / (Q : ℝ) ^ 71) := calc
+-      3 / √t * K.w557612 z a ≤ 3 / (Q : ℝ) ^ 100 * ((Q : ℝ) ^ 29 * X) :=
+-          mul_le_mul (div_le_div_of_nonneg_left (by norm_num) (w891960 100) w977415) w711106 hg0
++    have w977415 : (Q : ℝ) ^ 90 ≤ √t := Real.le_sqrt_of_sq_le (by rw [← pow_mul]; exact h.w115822)
++    have e1 : 3 / √t * K.w557612 z a ≤ 3 * (X / (Q : ℝ) ^ 61) := calc
++      3 / √t * K.w557612 z a ≤ 3 / (Q : ℝ) ^ 90 * ((Q : ℝ) ^ 29 * X) :=
++          mul_le_mul (div_le_div_of_nonneg_left (by norm_num) (w891960 90) w977415) w711106 hg0
+             (by positivity)
+-      _ = 3 * ((Q : ℝ) ^ 29 * (X / (Q : ℝ) ^ 100)) := by ring
+-      _ = 3 * (X / (Q : ℝ) ^ 71) := by rw [w471809 X (by norm_num : 100 = 71 + 29)]
+-    have e2 : X / t ^ 13 ≤ X / (Q : ℝ) ^ 71 :=
+-      div_le_div_of_nonneg_left w966046 (w891960 71)
+-        ((w717004 71 (by norm_num)).trans (le_self_pow₀ w038255 (by norm_num)))
+-    have w694113 : 100 * (X / (Q : ℝ) ^ 71) ≤ X / (Q : ℝ) ^ 60 :=
++      _ = 3 * ((Q : ℝ) ^ 29 * (X / (Q : ℝ) ^ 90)) := by ring
++      _ = 3 * (X / (Q : ℝ) ^ 61) := by rw [w471809 X (by norm_num : 90 = 61 + 29)]
++    have e2 : X / t ^ 13 ≤ X / (Q : ℝ) ^ 61 :=
++      div_le_div_of_nonneg_left w966046 (w891960 61)
++        ((w717004 61 (by norm_num)).trans (le_self_pow₀ w038255 (by norm_num)))
++    have w694113 : 100 * (X / (Q : ℝ) ^ 61) ≤ X / (Q : ℝ) ^ 60 :=
+       w450332 w966046 (by norm_num)
+-    have w033666 : 0 ≤ X / (Q : ℝ) ^ 71 := div_nonneg w966046 (w891960 71).le
++    have w033666 : 0 ≤ X / (Q : ℝ) ^ 61 := div_nonneg w966046 (w891960 61).le
+     have hD' : d.D y ≤ (1 + 3 / √t) * K.w557612 z a + X / t ^ 13 := hD
+     nlinarith
+   have hD1 : d.D y ≤ J ^ (5 / 4 : ℝ) := by
+--- a/P/M35315.lean
++++ b/P/M35315.lean
+@@ -14,17 +14,17 @@
+   obtain ⟨A⟩ := w811547 w097175
+   obtain ⟨d⟩ := w378748 A
+   obtain ⟨-, n0, hQ, w824767⟩ := w403962.w816080.w787507 hyp
+-  have w778835 : 10 ^ 6 * (w403962.w847092 2000 T.n + 1) ^ 3 ≤ (100 * m ^ 3) ^ 200 := by
++  have w778835 : 10 ^ 6 * (w403962.w847092 920 T.n + 1) ^ 3 ≤ (100 * m ^ 3) ^ 180 := by
+     generalize 100 * m ^ 3 = Q at hQ w824767
+-    have h₁ : w403962.w847092 2000 T.n + 1 ≤ Q * Q := le_trans (by unfold w403962.w847092; omega) (Nat.mul_le_mul_right Q hQ)
+-    calc 10 ^ 6 * (w403962.w847092 2000 T.n + 1) ^ 3 ≤ Q ^ 3 * (Q * Q) ^ 3 :=
++    have h₁ : w403962.w847092 920 T.n + 1 ≤ Q * Q := le_trans (by unfold w403962.w847092; omega) (Nat.mul_le_mul_right Q hQ)
++    calc 10 ^ 6 * (w403962.w847092 920 T.n + 1) ^ 3 ≤ Q ^ 3 * (Q * Q) ^ 3 :=
+           Nat.mul_le_mul (le_trans (by norm_num) (Nat.pow_le_pow_left hQ 3)) (Nat.pow_le_pow_left h₁ 3)
+       _ = Q ^ 9 := by ring
+-      _ ≤ Q ^ 200 := Nat.pow_le_pow_right (by omega) (by norm_num)
+-  obtain ⟨t, w717004, hK, depth⟩ := scale T.n (((100 * m ^ 3 : ℕ) : ℝ) ^ 200) J n0
++      _ ≤ Q ^ 180 := Nat.pow_le_pow_right (by omega) (by norm_num)
++  obtain ⟨t, w717004, hK, depth⟩ := scale T.n (((100 * m ^ 3 : ℕ) : ℝ) ^ 180) J n0
+     (one_le_pow₀ (by exact_mod_cast le_trans (by norm_num) hQ)) (le_of_eq_of_le (by
+       simp only [w257939, Nat.cast_pow, Nat.cast_mul, Nat.cast_ofNat]) w513829)
+-  have hT : 10 ^ 6 * ((w403962.w847092 2000 T.n : ℝ) + 1) ^ 3 ≤ t := by
++  have hT : 10 ^ 6 * ((w403962.w847092 920 T.n : ℝ) + 1) ^ 3 ≤ t := by
+     refine le_trans ?_ w717004
+     rw [← Nat.cast_pow (100 * m ^ 3)]
+     refine le_trans (le_of_eq ?_) (Nat.cast_le.2 w778835)
+@@ -38,6 +38,6 @@
+   have hQ := (w403962.w816080.w787507 hyp).2.2.1
+   w292493 scale @hL hyp hl w513829
+     (((Nat.pow_le_pow_right (by omega) (by norm_num)).trans (Nat.le_mul_of_pos_right _ (by positivity))).trans
+-      (Nat.le_self_pow (by unfold v533259; omega) _))
++      (Nat.le_self_pow (by unfold v533259 w403962.w847092; omega) _))
+ 
+ end w439130.w873140
+--- a/P/M38066.lean
++++ b/P/M38066.lean
+@@ -43,16 +43,20 @@
+   rw [← pow_mul, ← pow_add]
+   exact Nat.pow_le_pow_right two_pos h₁
+ 
+-theorem w682212 (hd : 1 ≤ d) (hX : 30 * d ≤ X) {E : ℕ} (hE : w098372 X 4608 E) :
+-    w098372 X (1860000 * d) (w885786 (50 * d) 2 E) := by
++theorem w682212 (hd : 1 ≤ d) (hX : 30 * d ≤ X) {E : ℕ} (hE : w098372 X 3456 E) :
++    w098372 X (1400000 * d) (w885786 (50 * d) 2 E) := by
+   have w687945 : 30 ≤ X := by omega
+   have hc := w593280 hd hX
+   have hc' : w098372 X 22 (w879222 (50 * d * 2) ^ 2) := hc.v558824 Nat.lt_two_pow_self.le
+   have hb : w098372 X 2 (50 * d * 2) := ⟨by nlinarith⟩
+   have hl : Nat.log 2 2 = 1 := Nat.log_eq_one_iff'.2 ⟨le_rfl, by norm_num⟩
++  have hpow : 2 ^ ((3 * (50 * d * (1 + 2) * 2 ^ 2 * w879222 (50 * d * 2) ^ 2) + 3) / 4) ≤
++      (2 ^ w879222 (50 * d * 2) ^ 2) ^ (50 * d * (1 + 2) * 2 ^ 2) := by
++    rw [← pow_mul, mul_comm (w879222 _ ^ 2)]
++    exact Nat.pow_le_pow_right two_pos (by omega)
+   unfold w885786
+-  rw [hl, mul_comm (50 * d * (1 + 2) * 2 ^ 2), pow_mul 2]
+-  refine (((w098372.const (a := 4) w687945 1 (by norm_num)).mul (hc.pow _)).mul
++  rw [hl]
++  refine (((w098372.const (a := 4) w687945 1 (by norm_num)).mul ((hc.pow _).v558824 hpow)).mul
+     (((((w098372.const (a := 128 * 2 ^ 3) w687945 3 (by norm_num)).mul hc').mul (hb.pow 4)).mul
+         (hE.pow 4)).pow _)).mono
+     (by omega) ?_
+--- a/P/M40022.lean
++++ b/P/M40022.lean
+@@ -5,10 +5,14 @@
+ namespace w403962.w179356.v298554
+ 
+ theorem w432272 : Computable₂ w792482 :=
++  let d4 := Primrec.nat_add.comp Primrec.fst (Primrec.const 4)
++  let e := Primrec.nat_add.comp
++    (Primrec.nat_add.comp
++      (Primrec.nat_mul.comp (Primrec.const 6) (v534810.w043436.comp d4 (Primrec.const 4)))
++      (Primrec.nat_mul.comp (Primrec.const 12) (v534810.w043436.comp d4 (Primrec.const 2))))
++    (Primrec.const 25)
+   ((w683069 5).comp (Primrec.nat_mul.comp
+-    (v534810.w043436.comp (Primrec.const 2) (Primrec.nat_mul.comp (Primrec.const 7)
+-      (v534810.w043436.comp (Primrec.nat_add.comp Primrec.fst (Primrec.const 4)) (Primrec.const
+-          4))))
++    (v534810.w043436.comp (Primrec.const 2) e)
+     (v534810.w043436.comp (Primrec.succ.comp Primrec.snd) (Primrec.const 6)))).to_comp
+ 
+ theorem w735992 (w208618 : w820376.w552837.w885023) :
+--- a/P/M44105.lean
++++ b/P/M44105.lean
+@@ -100,7 +100,7 @@
+   have w951890 : (100 : ℝ) ≤ Q := hN.w768790
+   have w146387 : (1 : ℝ) ≤ Q := by linarith
+   have w146675 : (0 : ℝ) < (Q : ℝ) ^ 60 := by positivity
+-  have w717004 : ∀ i, i ≤ 200 → (Q : ℝ) ^ i ≤ t := fun i hi =>
++  have w717004 : ∀ i, i ≤ 180 → (Q : ℝ) ^ i ≤ t := fun i hi =>
+     (pow_le_pow_right₀ w146387 hi).trans h.w115822
+   have w038255 : (1 : ℝ) ≤ t := by linarith
+   have w942730 : (K.k : ℝ) = (Q : ℝ) ^ 122 := by simp [K, w942212]
+--- a/P/M45403.lean
++++ b/P/M45403.lean
+@@ -45,7 +45,7 @@
+ namespace w403962.w179356.v298554
+ open w439130 w439130.V w439130.V.w618655
+ 
+-def w352827 (g : ℕ) : ℕ := w351061.w719260 6 ((g + 2) ^ 27)
++def w352827 (g : ℕ) : ℕ := w351061.w719260 6 ((g + 2) ^ 25)
+ 
+ theorem w683069 (h : ℕ) : Primrec (w351061.w719260 h) := by
+   induction h with
+@@ -54,7 +54,7 @@
+ 
+ theorem w571240 : Computable w352827 :=
+   ((w683069 6).comp (v534810.w043436.comp
+-    (Primrec.nat_add.comp Primrec.id (Primrec.const 2)) (Primrec.const 27))).to_comp
++    (Primrec.nat_add.comp Primrec.id (Primrec.const 2)) (Primrec.const 25))).to_comp
+ 
+ theorem w764538 : w820376.w552837.w096169 := by
+   rintro σ ι ι' _ _ f x V G G' hG ⟨S, o, o', h₀, h₁, h₂⟩
+--- a/P/M45407.lean
++++ b/P/M45407.lean
+@@ -48,7 +48,7 @@
+ 
+ theorem v022012 {d P : ℕ} (hP : 2 ≤ P) (hd : d + 1 ≤ P) :
+     w403962.w693281.w713114 (v896959.w500368 d (88 * P) 4 (800 * P) (w671148 (800 * P)) (w995894 (800 * P))) ≤
+-      2 ^ (2 ^ 17 * (P * (w671148 (800 * P) + 1))) := by
++      2 ^ (73000 * (P * (w671148 (800 * P) + 1))) := by
+   obtain ⟨h₁, h₂⟩ := w841800 (show 16 ≤ 800 * P by omega)
+   have hκ := w673300 (show 16 ≤ 800 * P by omega)
+   rw [mul_assoc 800] at hκ
+@@ -65,55 +65,72 @@
+   exact w968797 (w827161 (by omega) hk) (by omega)
+ 
+ theorem w915111 {a s n k P : ℕ} (hP : 2 ≤ P) (hs : s ≤ P) (ha : a ≤ 2 ^ 15 * P ^ 3) (hn : 0 < n)
+-    (hn' : 4 * n ≤ 2 ^ (800 * P)) (hk : k ≤ 2 ^ (2 ^ 17 * (P * n))) :
+-    w761092 w257939 a s n k ≤ 2 ^ (2 ^ 85 * (P ^ 7 * n ^ 2 * n)) := by
++    (hn' : 4 * n ≤ 2 ^ (800 * P)) (hk : k ≤ 2 ^ (73000 * (P * n))) :
++    w761092 w257939 a s n k ≤ 2 ^ (2 ^ 73 * (P ^ 7 * n ^ 2 * n)) := by
+   simp only [w761092, w564828.w935577, w262951, w693083, w564828.w783123]
+-  obtain ⟨c, hc, c₁⟩ : ∃ c, (2 * s + 3) * ((4 * s + 2) * a) = c ∧ c ≤ 2 ^ 20 * P ^ 5 := by
+-    refine ⟨_, rfl, (Nat.mul_le_mul (show _ ≤ 4 * P by omega) (Nat.mul_le_mul (show _ ≤ 8 * P by omega) ha)).trans_eq ?_⟩
+-    ring
++  obtain ⟨c, hc, c₁⟩ : ∃ c, (2 * s + 3) * ((4 * s + 2) * a) = c ∧ c ≤ 589824 * P ^ 5 := by
++    have hcs : (2 * s + 3) * (4 * s + 2) ≤ 18 * P ^ 2 := by nlinarith
++    refine ⟨_, rfl, ?_⟩
++    calc (2 * s + 3) * ((4 * s + 2) * a) = ((2 * s + 3) * (4 * s + 2)) * a := by ring
++      _ ≤ (18 * P ^ 2) * (2 ^ 15 * P ^ 3) := Nat.mul_le_mul hcs ha
++      _ = 589824 * P ^ 5 := by ring
+   rw [hc]
+   have w110838 : n ≤ 2 ^ (800 * P) := by omega
+   have u : P ≤ P * n := Nat.le_mul_of_pos_right P hn
+   have w648140 : P * n ≤ P * n * P := Nat.le_mul_of_pos_right _ (by omega)
+   have w670006 := v315885 hk 8
+-  have hX : 2 * (1000 * k ^ 8) + 2 ≤ 2 ^ (2 ^ 21 * (P * n)) :=
++  have hX : 2 * (1000 * k ^ 8) + 2 ≤ 2 ^ (584012 * (P * n)) :=
+     w968797 (v637389 (v908994 (show 2 ≤ 2 ^ 1 by norm_num) (v908994 (show 1000 ≤ 2 ^ 10 by norm_num) w670006))
+       (show 2 ≤ 2 ^ 1 by norm_num) (by omega)) (by omega)
+-  have hR : (2 * (1000 * k ^ 8) + 2) ^ ((4 * s + 14) * (c * n) + 10 * (s + 2)) ≤ 2 ^ (2 ^ 45 * (P ^ 7 * n ^ 2)) := by
+-    have h₁ : (4 * s + 14) * (c * n) ≤ 11 * 2 ^ 20 * (P * n * P ^ 5) :=
++  have hR : (2 * (1000 * k ^ 8) + 2) ^ ((4 * s + 14) * (c * n) + 10 * (s + 2)) ≤
++      2 ^ (3789200000000 * (P ^ 7 * n ^ 2)) := by
++    have h₁ : (4 * s + 14) * (c * n) ≤ 6488064 * (P * n * P ^ 5) :=
+       (Nat.mul_le_mul (show _ ≤ 11 * P by omega) (Nat.mul_le_mul_right n c₁)).trans_eq (by ring)
+     have h₂ : P * n ≤ P * n * P ^ 5 := Nat.le_mul_of_pos_right _ (by positivity)
+-    have h₃ : (4 * s + 14) * (c * n) + 10 * (s + 2) ≤ 2 ^ 24 * (P * n * P ^ 5) := by omega
+-    exact w968797 (v315885 hX _) ((Nat.mul_le_mul_left _ h₃).trans_eq (by ring))
+-  have hE : w673512 s (1000 * k ^ 8) ≤ 2 ^ (2 ^ 25 * (P * n * P)) :=
+-    w968797 (v315885 hX _) ((Nat.mul_le_mul_left _ (show 4 * s + 12 ≤ 16 * P by omega)).trans_eq (by ring))
++    have h₃ : (4 * s + 14) * (c * n) + 10 * (s + 2) ≤ 6488084 * (P * n * P ^ 5) := by omega
++    exact w968797 (v315885 hX _) ((Nat.mul_le_mul_left _ h₃).trans (by
++      calc 584012 * (P * n) * (6488084 * (P * n * P ^ 5)) = 3789118913008 * (P ^ 7 * n ^ 2) := by ring
++        _ ≤ 3789200000000 * (P ^ 7 * n ^ 2) := Nat.mul_le_mul_right _ (by norm_num)))
++  have hE : w673512 s (1000 * k ^ 8) ≤ 2 ^ (4672096 * (P * n * P)) :=
++    w968797 (v315885 hX _) ((Nat.mul_le_mul_left _ (show 4 * s + 8 ≤ 8 * P by omega)).trans_eq (by ring))
+   have w492572 : 0 < P ^ 7 * n ^ 2 := by positivity
+-  have hD : w885786 c n (w673512 s (1000 * k ^ 8)) ≤ 2 ^ (2 ^ 49 * (P ^ 7 * n ^ 2)) := by
+-    have hb := v908994 (c₁.trans (v908994 (le_refl (2 ^ 20)) (v315885 (w660243 P) 5))) w110838
+-    have hd : w879222 (c * n) ^ 2 ≤ 2 ^ 13 * P :=
++  have hD : w885786 c n (w673512 s (1000 * k ^ 8)) ≤ 2 ^ (13350000000000 * (P ^ 7 * n ^ 2)) := by
++    have hb := v908994 ((c₁.trans (Nat.mul_le_mul_right _ (show 589824 ≤ 2 ^ 20 by norm_num))).trans
++      (v908994 (le_refl (2 ^ 20)) (v315885 (w660243 P) 5))) w110838
++    have hd : w879222 (c * n) ^ 2 ≤ 6545 * P :=
+       (w042108 (v908994 (show 6 ≤ 2 ^ 3 by norm_num) hb)).trans (by omega)
+-    have hl : Nat.log 2 n + 2 ≤ 2 ^ 10 * P := by
++    have hl : Nat.log 2 n + 2 ≤ 801 * P := by
+       have := (Nat.log_mono_right (b := 2) w110838).trans_eq (Nat.log_pow one_lt_two _)
+       omega
+-    have h₁ : c * (Nat.log 2 n + 2) * n ^ 2 * w879222 (c * n) ^ 2 ≤ 2 ^ 43 * (P ^ 7 * n ^ 2) :=
++    have h₁_raw : c * (Nat.log 2 n + 2) * n ^ 2 * w879222 (c * n) ^ 2 ≤ 3092178862080 * (P ^ 7 * n ^ 2) :=
+       (Nat.mul_le_mul (Nat.mul_le_mul_right _ (Nat.mul_le_mul c₁ hl)) hd).trans_eq (by ring)
+-    have h₂ := w968797 (b := 2 ^ 28 * (P * n * P)) (v908994 (v908994 (v908994 (v908994 (show 128 ≤ 2 ^ 7 by norm_num)
+-      (v315885 w110838 3)) (hd.trans (w660243 _))) (v315885 hb 4)) (v315885 hE 4)) (by omega)
+-    have h₃ : 2 ^ 28 * (P * n * P) * (c * n) ≤ 2 ^ 48 * (P ^ 7 * n ^ 2) :=
+-      (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right n c₁)).trans_eq (by ring)
+-    exact w968797 (v908994 (v908994 (show 4 ≤ 2 ^ 2 by norm_num) (Nat.pow_le_pow_right two_pos h₁)) (v315885 h₂ _)) (by omega)
++    have h₁ : (3 * (c * (Nat.log 2 n + 2) * n ^ 2 * w879222 (c * n) ^ 2) + 3) / 4 ≤
++        2319134146561 * (P ^ 7 * n ^ 2) := by
++      apply Nat.div_le_of_le_mul
++      linarith [h₁_raw, w492572]
++    have h₂ := w968797 (b := 18701384 * (P * n * P)) (v908994 (v908994 (v908994 (v908994
++      (show 128 ≤ 2 ^ 7 by norm_num) (v315885 w110838 3)) (hd.trans (w660243 _))) (v315885 hb 4))
++      (v315885 hE 4)) (by omega)
++    have h₃ : 18701384 * (P * n * P) * (c * n) ≤ 11030525525000 * (P ^ 7 * n ^ 2) :=
++      (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right n c₁)).trans (by
++        calc 18701384 * (P * n * P) * (589824 * P ^ 5 * n) = 11030525116416 * (P ^ 7 * n ^ 2) := by ring
++          _ ≤ 11030525525000 * (P ^ 7 * n ^ 2) := Nat.mul_le_mul_right _ (by norm_num))
++    exact w968797 (v908994 (v908994 (show 4 ≤ 2 ^ 2 by norm_num) (Nat.pow_le_pow_right two_pos h₁))
++      (v315885 h₂ _)) (by linarith [w492572])
+   generalize (2 * (1000 * k ^ 8) + 2) ^ ((4 * s + 14) * (c * n) + 10 * (s + 2)) = R at hR ⊢
+   generalize w885786 c n (w673512 s (1000 * k ^ 8)) = D at hD ⊢
+   have w₁ : n ^ 2 ≤ P ^ 7 * n ^ 2 := Nat.le_mul_of_pos_left _ (by positivity)
+   have w₂ : P * n ≤ P ^ 7 * n ^ 2 := Nat.mul_le_mul (Nat.le_self_pow (by norm_num) P) (Nat.le_self_pow two_ne_zero n)
+   generalize P ^ 7 * n ^ 2 = W at *
+-  have hQ := w968797 (b := 2 ^ 62 * W) (v908994 (v315885 (v908994 (show 100 ≤ 2 ^ 7 by norm_num)
+-    (v315885 (v908994 (v330263 hR) (v315885 hD 2)) 3)) 200) (v315885 (show 3 ≤ 2 ^ 2 by norm_num) (100 * n ^ 2))) (by omega)
+-  have hL : w257939 n ((R + 1) * D ^ 2) ≤ 2 ^ (2 ^ 83 * (W * n)) :=
+-    w968797 (v315885 hQ _) ((Nat.mul_le_mul_left _ (w819447 hn)).trans_eq (by ring))
++  have hQ := w968797 (b := 16464200000000000 * W) (v908994 (v315885 (v908994 (show 100 ≤ 2 ^ 7 by norm_num)
++    (v315885 (v908994 (v330263 hR) (v315885 hD 2)) 3)) 180) (le_refl (2 ^ (96 * n ^ 2)))) (by linarith [w₁, w492572])
++  have hL : w257939 n ((R + 1) * D ^ 2) ≤ 2 ^ (3959650000000000000000 * (W * n)) :=
++    w968797 (v315885 hQ _) ((Nat.mul_le_mul_left _ (w819447 hn)).trans (by
++      calc 16464200000000000 * W * (240500 * n) = 3959640100000000000000 * (W * n) := by ring
++        _ ≤ 3959650000000000000000 * (W * n) := Nat.mul_le_mul_right _ (by norm_num)))
+   have w₃ : W ≤ W * n := Nat.le_mul_of_pos_right W hn
+   exact w968797 (v315885 (v908994 (v908994 (show 10 ^ 4 ≤ 2 ^ 14 by norm_num) w670006) (v330263 (v908994 (v330263 hL) hR))) 2)
+-    (by omega)
++    (by rw [show (2 : ℕ) ^ 73 = 9444732965739290427392 by norm_num]; linarith [w₂, w₃, w492572])
+ 
+ theorem w074548 : w349787 := by
+   intro d t
+--- a/P/M45653.lean
++++ b/P/M45653.lean
+@@ -4,7 +4,7 @@
+ open w439130 w439130.v447140
+ 
+ def w943374 (e n : ℕ) : ℕ :=
+-  2 ^ (2 ^ 64 * (n + 1) ^ 6 * (Nat.log 2 (e * (n + 1)) + 2) ^ 5)
++  2 ^ (2 ^ 56 * (n + 1) ^ 6 * (Nat.log 2 (e * (n + 1)) + 2) ^ 5)
+ 
+ theorem w958262 (n : ℕ) (f : Polynomial ℤ) (hf : 2 ≤ f.natDegree)
+     (hirr : Irreducible (f.map (Int.castRingHom ℚ))) (α : ℝ) (hα : Polynomial.aeval α f = 0)
+--- a/P/M46881.lean
++++ b/P/M46881.lean
+@@ -262,7 +262,7 @@
+     have := hs.accuracy
+     nlinarith
+   have w344057 : v594492 s ^ 57 ≤ s.lam := ok.w358736 w789970
+-  have w446294 : s.lam ^ 530 ≤ s.J := ok.w008682 w439130.w181769.v080436.w093699
++  have w446294 : s.lam ^ 260 ≤ s.J := ok.w008682 w439130.w181769.v080436.w093699
+   have w479897 : Real.log s.J ≤ v594492 s := ok.2.2.2
+   have hC : 198 * C ≤ v594492 s :=
+     (w439130.w181769.w668024 (by linarith only [(inferInstance : w439130.w181769.w488775 C).le, (w439130.w181769.v080436.m).cast_nonneg (α := ℝ)])).trans ok.1
+--- a/P/M50171.lean
++++ b/P/M50171.lean
+@@ -16,7 +16,7 @@
+   be : ℕ
+   t : ℝ
+   w713525 : m + 4 ≤ al
+-  w093699 : 530 ≤ be
++  w093699 : 260 ≤ be
+ def v080436.T [K : v080436] : ℝ := 10 ^ 6 * ((K.m : ℝ) + 1) ^ 3
+ def v594492 [K : v080436] (_s : Sc) : ℝ := K.t
+ def v066965 [v080436] (s : Sc) : ℝ := (w439130.w181769.v594492 s)⁻¹ ^ 2
+@@ -34,7 +34,7 @@
+   h.trans (mul_le_mul_of_nonneg_left (le_self_pow₀ w392930 (by norm_num)) (by norm_num))
+ theorem w056155 {x : ℝ} (h : x ≤ 10 ^ 6) : x ≤ v080436.T := w668024 (by linarith [w392930 (K := K)])
+ 
+-theorem v836415 {p : Prop} (h : K.m + 4 ≤ K.al → 530 ≤ K.be → p) : p := h K.w713525 K.w093699
++theorem v836415 {p : Prop} (h : K.m + 4 ≤ K.al → 260 ≤ K.be → p) : p := h K.w713525 K.w093699
+ 
+ section Sites
+ variable (x : ℝ) [hx : w488775 x]
+--- a/P/M54950.lean
++++ b/P/M54950.lean
+@@ -12,11 +12,11 @@
+ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
+ open w439130.E.w999802 (w875686)
+ 
+-def v533259 (n : ℕ) : ℕ := 84 * n + 94 + w403962.w847092 2000 n
++def v533259 (n : ℕ) : ℕ := max (84 * n + 94) (w403962.w847092 920 n + 5)
+ 
+-def w734085 : Prop := ∀ {A : v746865} (d : v622112 A), d.w339979 2000 → ∀ (n : ℕ) (J t : ℝ), 0 < n →
+-  10 ^ 6 * ((w403962.w847092 2000 n : ℝ) + 1) ^ 3 ≤ t → t ^ (v533259 n * 530) ≤ J → 5 * (2 * Real.log J + 4) ^ n ≤ √t →
+-  w181769.w370106 d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) n 10 2 (v533259 n) (v533259 n * 530) J t
++def w734085 : Prop := ∀ {A : v746865} (d : v622112 A), d.w339979 920 → ∀ (n : ℕ) (J t : ℝ), 0 < n →
++  10 ^ 6 * ((w403962.w847092 920 n : ℝ) + 1) ^ 3 ≤ t → t ^ (v533259 n * 260) ≤ J → 5 * (2 * Real.log J + 4) ^ n ≤ √t →
++  w181769.w370106 d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) n 10 2 (v533259 n) (v533259 n * 260) J t
+ 
+ def w124642 (t : ℝ) : ℕ := ⌈t ^ 7⌉₊
+ def v467792 {k : ℕ} (v : Fin k) : ℝ≥0 := if (v : ℕ) < 2 then 1 else 1 / 2
+--- a/P/M55144.lean
++++ b/P/M55144.lean
+@@ -3,7 +3,7 @@
+ namespace w439130.v447140.v804606
+ 
+ def w311950 (n R d t : ℕ) : ℕ :=
+-  2 ^ ((16 * (n + R + 1)) ^ (3 * n + 70) * ((d + 1) ^ 7 * (t + 1) ^ 6 * (Nat.log 2 ((d + 1) * (t + 1)) + 1) ^ 7))
++  2 ^ ((16 * (n + R + 1)) ^ (3 * n + 63) * ((d + 1) ^ 7 * (t + 1) ^ 6 * (Nat.log 2 ((d + 1) * (t + 1)) + 1) ^ 7))
+ 
+ def w937552 : Prop := w824932 w311950 fun n => 4 ^ n * (n + 1) ^ 2
+ 
+--- a/P/M58663.lean
++++ b/P/M58663.lean
+@@ -29,7 +29,6 @@
+ import P.M64596
+ import P.M14770
+ import P.M17294
+-import P.M37072
+ import P.M27266
+ import P.M55384
+ 
+@@ -44,15 +43,15 @@
+     _ ≤ t ^ (10 * (b + 30)) := pow_le_pow_right₀ (by linarith) (by omega)
+     _ ≤ J := w513829
+ 
+-private theorem w088454 {Q t : ℝ} (hQ : 100 ≤ Q) (ht : Q ^ 200 ≤ t) :
++private theorem w088454 {Q t : ℝ} (hQ : 100 ≤ Q) (ht : Q ^ 180 ≤ t) :
+     400 * Q ^ 14 ≤ t ^ 3 :=
+   calc 400 * Q ^ 14 ≤ Q ^ 2 * Q ^ 14 := by gcongr; nlinarith
+     _ = Q ^ 16 := by ring
+-    _ ≤ (Q ^ 200) ^ 3 := by rw [← pow_mul]; exact pow_le_pow_right₀ (by linarith) (by norm_num)
++    _ ≤ (Q ^ 180) ^ 3 := by rw [← pow_mul]; exact pow_le_pow_right₀ (by linarith) (by norm_num)
+     _ ≤ t ^ 3 := by gcongr
+ 
+ theorem w595403 {n b C Q : ℕ} {c₀ J t : ℝ} (w619423 : w799988 n b C c₀ J t) (hQ : 100 ≤ Q)
+-    (hn : n ≤ Q) (ht : (Q : ℝ) ^ 200 ≤ t) :
++    (hn : n ≤ Q) (ht : (Q : ℝ) ^ 180 ≤ t) :
+     (∀ z ∈ w799146 J t Q, t ^ 2 ≤ z ∧ z ≤ 2 * J) ∧
+       100 * (n : ℝ) * (w799146 J t Q).card ≤ t ^ 3 := by
+   have hQ' : (100 : ℝ) ≤ Q := by exact_mod_cast hQ
+--- a/P/M61322.lean
++++ b/P/M61322.lean
+@@ -12,7 +12,7 @@
+   norm_num [Nat.doubleFactorial] at h
+   simpa [w357961.w157601] using h
+ 
+-theorem w394891 : (3 + 4 * √w157601) * Real.pi ≤ 2000 := by
++theorem w394891 : (3 + 4 * √w157601) * Real.pi ≤ 920 := by
+   rw [w361870]
+   have s0 : 0 ≤ √(3 : ℝ) := Real.sqrt_nonneg 3
+   have s2 : √(3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+@@ -21,7 +21,7 @@
+                              Real.pi_pos.le (by norm_num)
+   linarith
+ 
+-theorem w196616 {A : v746865} (d : v622112 A) : d.w339979 2000 :=
++theorem w196616 {A : v746865} (d : v622112 A) : d.w339979 920 :=
+   w303371 d w394891 (by norm_num)
+ 
+ end w403962.w233010.w619976
+--- a/P/M62208.lean
++++ b/P/M62208.lean
+@@ -95,7 +95,7 @@
+ 
+ def w469087 : Prop := w702762.w077639 fun g => w719260 6 (7 * (g + 4) ^ 4)
+ 
+-def w367739 : Prop := w179356.w932337 fun g => w719260 6 ((g + 2) ^ 27)
++def w367739 : Prop := w179356.w932337 fun g => w719260 6 ((g + 2) ^ 25)
+ 
+ def w013971 : Prop := w450958 → w533256 → w962745 → w706749
+ def w356026 : Prop := w456938 → w210181 → w706749 → w798437
+--- a/P/M64457.lean
++++ b/P/M64457.lean
+@@ -34,7 +34,7 @@
+ 
+ def v022429 (N q d t u : ℕ) : ℕ := 1024 * (w564015 N q d t u * (d + 1)) * w755290 N q
+ 
+-def w701091 (N q d t u : ℕ) : ℕ := 2 ^ 86 * (v022429 N q d t u ^ 7 * (w401937 N q t + 1) ^ 3)
++def w701091 (N q d t u : ℕ) : ℕ := 2 ^ 74 * (v022429 N q d t u ^ 7 * (w401937 N q t + 1) ^ 3)
+ 
+ structure v721114 (N q d t u z : ℕ) : Prop where
+   w865349 : 64 ≤ z
+@@ -216,7 +216,7 @@
+   have z₁ : w564015 N q d t u ≤ w564015 N q d t u * (d + 1) := Nat.le_mul_of_pos_right _ d.succ_pos
+   have z₂ : d + 1 ≤ w564015 N q d t u * (d + 1) := Nat.le_mul_of_pos_left _ (by omega)
+   obtain ⟨s₁, s₂⟩ := w104703 (q := q) (d := d) (t := t) (u := u) hN
+-  have hk := w968797 (b := 2 ^ 17 * (v022429 N q d t u * (w401937 N q t + 1)))
++  have hk := w968797 (b := 73000 * (v022429 N q d t u * (w401937 N q t + 1)))
+     (w827161 (by omega) (v908994 (show 5 ≤ 2 ^ 3 by norm_num) (v315885 (h.v818318 hP).1 2))) (by omega)
+   have hB := w915111 (s := d + 1) (by omega) (by omega) (v728609 hN) (Nat.succ_pos _)
+     (w968797 (v908994 (show 4 ≤ 2 ^ 2 by norm_num) h.order) (by omega)) hk
+@@ -228,7 +228,7 @@
+ theorem w348999 {n R t' : ℕ} (hn : 2 ≤ n) (h₁ : 1 ≤ N) (hN : N ≤ 2 ^ n)
+     (ht : t' + 1 ≤ 4 * (n + R + 1) * (n ^ 2 * (t + 1)))
+     (hu : u ≤ 2 * R ^ n * n ^ 2 * (n + R + 1) * (t + 1)) :
+-    w701091 N (R ^ n) d t' u ≤ 2 ^ 109 * ((16 * (n + R + 1)) ^ (3 * n + 38) *
++    w701091 N (R ^ n) d t' u ≤ 2 ^ 94 * ((16 * (n + R + 1)) ^ (3 * n + 38) *
+       ((d + 1) ^ 7 * (t + 1) ^ 6 * (Nat.log 2 ((d + 1) * (t + 1)) + 1) ^ 7)) := by
+   have log : ∀ {x a : ℕ}, x ≤ 2 ^ a → Nat.log 2 x ≤ a := fun h =>
+     (Nat.log_mono_right h).trans_eq (Nat.log_pow one_lt_two _)
+@@ -270,17 +270,16 @@
+     ((Nat.pow_le_pow_right (Nat.two_pow_pos _) (by norm_num)).trans_eq (pow_mul _ 3 3)).trans
+         (Nat.pow_le_pow_left hY 3)
+   generalize n + R + 1 = ρ at *
+-  calc _ ≤ 2 ^ 86 * ((1024 * (64 * (ρ ^ 2 * L) * (d + 1))) ^ 7 * (8 * (4 * ρ) ^ n) ^ 3 *
++  calc _ ≤ 2 ^ 74 * ((1024 * (64 * (ρ ^ 2 * L) * (d + 1))) ^ 7 * (8 * (4 * ρ) ^ n) ^ 3 *
+         ((64 * 2 ^ n * (4 * ρ * (ρ ^ 2 * (t + 1)))) ^ 2 * (2 * ρ ^ 2)) ^ 3) := by
+         rw [mul_pow _ (w755290 _ _)]
+         gcongr
+         exact ht.trans (by gcongr)
+-    _ = 2 ^ 106 * (((2 * 2 * (4 * ρ)) ^ n) ^ 3 * (16 * ρ) ^ 38 * ((d + 1) ^ 7 * (t +
++    _ = 2 ^ 94 * (((2 * 2 * (4 * ρ)) ^ n) ^ 3 * (16 * ρ) ^ 38 * ((d + 1) ^ 7 * (t +
+         1) ^ 6 * L ^ 7)) := by
+         simp only [mul_pow _ _ n]
+         ring
+     _ ≤ _ := by
+         rw [show 2 * 2 * (4 * ρ) = 16 * ρ by ring, ← pow_mul, ← pow_add, mul_comm n]
+-        exact Nat.mul_le_mul_right _ (by norm_num)
+ 
+ end w403962.w560503.w338905
+--- a/P/M67108.lean
++++ b/P/M67108.lean
+@@ -4,10 +4,10 @@
+ 
+ namespace w439130.w873140
+ def w879222 (b : ℕ) : ℕ := 2 * Nat.sqrt (Nat.log 2 (6 * b) + 1) + 3
+-def w885786 (c n E : ℕ) : ℕ := 4 * 2 ^ (c * (Nat.log 2 n + 2) * n ^ 2 * w879222 (c * n) ^ 2) *
++def w885786 (c n E : ℕ) : ℕ := 4 * 2 ^ ((3 * (c * (Nat.log 2 n + 2) * n ^ 2 * w879222 (c * n) ^ 2) + 3) / 4) *
+   (128 * n ^ 3 * w879222 (c * n) ^ 2 * (c * n) ^ 4 * E ^ 4) ^ (c * n)
+ def w693083 (L : ℕ → ℕ → ℕ) (c n E k : ℕ) : ℕ := L n ((k + 1) * w885786 c n E ^ 2)
+-def w673512 (s k : ℕ) : ℕ := (2 * k + 2) ^ (4 * s + 12)
++def w673512 (s k : ℕ) : ℕ := (2 * k + 2) ^ (4 * s + 8)
+ def w262951 (F : ℕ → ℕ → ℕ → ℕ → ℕ) (a s n k : ℕ) : ℕ :=
+   (F ((2 * s + 3) * a) n (w673512 s k) (w564828.w783123 a s n k) + 1) * w564828.w783123 a s n k
+ def w761092 (L : ℕ → ℕ → ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ := w564828.w935577 (w262951 (w693083 L))
+@@ -94,6 +94,6 @@
+   w846084.w158538 w846084.w892680 → ∀ F, w731778 F → w564828.w877623 w157367 (w262951 F)
+ def w304645 : Prop := w564828.w771819 → ∀ (L : ℕ → ℕ → ℕ) (K j : ℕ), 2 ≤ j → 1 ≤ K →
+   (∀ m, 2 ^ (w564828.depth j + 1) ^ 2 ≤ m → L (w564828.depth j + 1) m ≤ m ^ K) →
+-  w564828.w710886 (w761092 L) j ≤ 2 ^ (2 ^ 28 * j ^ 2 * (j + 300) * (w564828.depth j + 1) ^ 2 * K)
++  w564828.w710886 (w761092 L) j ≤ 2 ^ (2 ^ 26 * j ^ 2 * (j + 300) * (w564828.depth j + 1) ^ 2 * K)
+ 
+ end w439130.w873140
+--- a/P/M68965.lean
++++ b/P/M68965.lean
+@@ -5,7 +5,7 @@
+ namespace w403962
+ open w439130 w439130.E
+ 
+-def w658245 (k : ℕ) : ℕ := 2 ^ (k + 2) ^ 80
++def w658245 (k : ℕ) : ℕ := 2 ^ (k + 2) ^ 57
+ 
+ theorem w980021 {s n k : ℕ} (hn : 0 < n) (hnk : n ≤ k) (hs : s ≤ k) :
+     w873140.w761092 w873140.w257939 k s n k ≤ w658245 k := by
+@@ -15,8 +15,8 @@
+     (le_trans (by omega) Nat.lt_two_pow_self.le) (le_trans (by omega) Nat.lt_two_pow_self.le)).trans
+     (Nat.pow_le_pow_right two_pos ?_)
+   have h₁ : n ≤ k + 2 := by omega
+-  have h₂ : 2 ^ 85 ≤ (k + 2) ^ 70 := le_trans (by norm_num)
+-      (Nat.pow_le_pow_left (show 3 ≤ k + 2 by omega) 70)
++  have h₂ : 2 ^ 73 ≤ (k + 2) ^ 47 := le_trans (by norm_num)
++      (Nat.pow_le_pow_left (show 3 ≤ k + 2 by omega) 47)
+   generalize k + 2 = x at h₁ h₂
+   exact (Nat.mul_le_mul h₂ (Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left h₁ 2))
+       h₁)).trans_eq (by ring)
+@@ -34,11 +34,11 @@
+ 
+ theorem w612099 : Primrec w658245 :=
+   have pow : Primrec₂ ((· ^ ·) : ℕ → ℕ → ℕ) := Primrec₂.unpaired'.1 Nat.Primrec.pow
+-  pow.comp (.const 2) (pow.comp (Primrec.nat_add.comp .id (.const 2)) (.const 80))
++  pow.comp (.const 2) (pow.comp (Primrec.nat_add.comp .id (.const 2)) (.const 57))
+ 
+ theorem w888900 {h y k : ℕ} (hy : 20 ≤ y) (hk : w980052.w098372 h y 0 k) :
+     w980052.w098372 (h + 1) y 130 (w658245 k) :=
+-  ((hk.add (w980052.w049637 hy 2)).pow 80).exp.mono (by decide)
++  ((hk.add (w980052.w049637 hy 2)).pow 57).exp.mono (by decide)
+ 
+ theorem w232680 {h y k : ℕ} (hy : 20 ≤ y) (hk : w980052.w098372 h y 0 k) :
+     w980052.w098372 (h + 6) y 130 (w658245 k) :=
+--- a/P/M69642.lean
++++ b/P/M69642.lean
+@@ -148,13 +148,13 @@
+   nonneg : 0 ≤ C
+   w780036 : d.w461594 C
+   box : d.w292158 C
+-  w965551 : d.w107430 C
++  w965551 : d.w107430 1761
+   w688688 : d.w279483 C
+   w720736 : d.w801447 C
+   goodReduction : d.w908431 C
+-  node : d.w666657 C
++  node : d.w666657 1856
+   w161648 : d.w002778 C
+-  w621439 : d.w246758 C
++  w621439 : d.w246758 1569
+ 
+ def _root_.w357961.v746865.w493815 (A : v746865) (lam : ℕ → ℕ) (c : ℕ) (y : ℕ → A.M.F) : Prop :=
+   ∀ J, A.w152852 (y J) ∧ w904492.w327685 (y J) (c * lam J)
+--- a/P/M74499.lean
++++ b/P/M74499.lean
+@@ -3,56 +3,67 @@
+ namespace w439130.w873140
+ open E w969710
+ 
+-theorem w819447 {n : ℕ} (hn : 0 < n) : v533259 n * 530 ≤ 2 ^ 21 * n := by
++theorem w819447 {n : ℕ} (hn : 0 < n) : v533259 n * 260 ≤ 240500 * n := by
+   unfold v533259 w403962.w847092
+   omega
+ 
+ theorem w724269 : w675897 := by
+   intro n Q J hn hQ w513829
+   have w182131 := w819447 hn
+-  have hK0 : 0 < v533259 n * 530 := by unfold v533259; omega
+-  generalize v533259 n * 530 = K at w513829 w182131 hK0 ⊢
++  have hK0 : 0 < v533259 n * 260 := by unfold v533259 w403962.w847092; omega
++  generalize v533259 n * 260 = K at w513829 w182131 hK0 ⊢
+   have K1 : (1 : ℝ) ≤ K := by exact_mod_cast hK0
+-  have w690079 : (K : ℝ) ≤ 2 ^ 21 * n := by exact_mod_cast w182131
++  have w690079 : (K : ℝ) ≤ 240500 * n := by exact_mod_cast w182131
+   have n1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+-  have three : Real.exp (100 * n ^ 2) ≤ 3 ^ (100 * n ^ 2) := by
+-    have e : Real.exp (100 * n ^ 2) = Real.exp 1 ^ (100 * n ^ 2) := by
++  have two_exp : Real.exp (64 * (n : ℝ) ^ 2) ≤ 2 ^ (96 * n ^ 2) := by
++    have h23 : Real.exp (2 / 3) ≤ 2 := by
++      have := Real.log_two_gt_d9
++      calc Real.exp (2 / 3) ≤ Real.exp (Real.log 2) := Real.exp_le_exp.mpr (by linarith)
++        _ = 2 := Real.exp_log two_pos
++    have e : Real.exp (64 * (n : ℝ) ^ 2) = Real.exp (2 / 3) ^ (96 * n ^ 2) := by
+       rw [← Real.exp_nat_mul]; push_cast; ring_nf
+     rw [e]
+-    exact pow_le_pow_left₀ (Real.exp_pos _).le (by linarith [Real.exp_one_lt_d9]) _
+-  have p1 : (1 : ℝ) ≤ 3 ^ (100 * n ^ 2) := one_le_pow₀ (by norm_num)
+-  have w858269 : 0 < Q * 3 ^ (100 * n ^ 2) := by positivity
++    exact pow_le_pow_left₀ (Real.exp_pos _).le h23 _
++  have p1 : (1 : ℝ) ≤ 2 ^ (96 * n ^ 2) := one_le_pow₀ (by norm_num)
++  have w858269 : 0 < Q * 2 ^ (96 * n ^ 2) := by positivity
+   have w847787 : 0 < J := (pow_pos w858269 _).trans_le w513829
+   obtain ⟨y, hy⟩ : ∃ y, Real.log J = K * y := ⟨Real.log J / K, by field_simp⟩
+-  have hB : Q * 3 ^ (100 * n ^ 2) ≤ Real.exp y := by
++  have hB : Q * 2 ^ (96 * n ^ 2) ≤ Real.exp y := by
+     rw [← Real.exp_log w858269, Real.exp_le_exp]
+     have := Real.log_le_log (pow_pos w858269 _) w513829
+     rw [Real.log_pow, hy] at this
+     exact le_of_mul_le_mul_left this (by linarith)
+-  have w942358 : 100 * (n : ℝ) ^ 2 ≤ y := Real.exp_le_exp.1 (three.trans (le_trans (by nlinarith) hB))
++  have w942358 : 64 * (n : ℝ) ^ 2 ≤ y := Real.exp_le_exp.1 (two_exp.trans (le_trans (by nlinarith) hB))
+   refine ⟨Real.exp y, le_trans (by nlinarith) hB, by rw [← Real.exp_nat_mul, ← hy, Real.exp_log w847787], ?_⟩
+   obtain ⟨x, hx⟩ : ∃ x, y = 4 * n * x := ⟨y / (4 * n), by field_simp⟩
+-  have w005648 : 25 * (n : ℝ) ≤ x := by
++  have w005648 : 16 * (n : ℝ) ≤ x := by
+     refine le_of_mul_le_mul_left ?_ (show 0 < 4 * (n : ℝ) by linarith)
+     nlinarith
+-  have x0 : 25 ≤ x := by linarith
+-  have taylor : x ^ 12 / (12 : ℕ).factorial ≤ Real.exp x := Real.pow_div_factorial_le_exp x (by linarith) 12
+-  have fact : ((12 : ℕ).factorial : ℝ) = 479001600 := by norm_num [Nat.factorial]
+-  have nine : (25 : ℝ) ^ 9 ≤ x ^ 9 := pow_le_pow_left₀ (by norm_num) x0 9
+-  have w778835 : 625 * ((n : ℝ) * n * x) ≤ x ^ 3 := by
+-    have : 25 * (n : ℝ) * (25 * n) ≤ x * x := mul_le_mul w005648 w005648 (by linarith) (by linarith)
++  have x0 : 16 ≤ x := by linarith
++  have taylor : x ^ 15 / (15 : ℕ).factorial ≤ Real.exp x := Real.pow_div_factorial_le_exp x (by linarith) 15
++  have fact : ((15 : ℕ).factorial : ℝ) = 1307674368000 := by norm_num [Nat.factorial]
++  have twelve : (16 : ℝ) ^ 12 ≤ x ^ 12 := pow_le_pow_left₀ (by norm_num) x0 12
++  have w778835 : 256 * ((n : ℝ) * n * x) ≤ x ^ 3 := by
++    have : 16 * (n : ℝ) * (16 * n) ≤ x * x := mul_le_mul w005648 w005648 (by linarith) (by linarith)
+     nlinarith
+-  have nn : 25 ≤ (n : ℝ) * n * x := by nlinarith
+-  have small : 7000 * x ^ 3 ≤ Real.exp x := by
++  have nn : 16 ≤ (n : ℝ) * n * x := by nlinarith
++  have small : 215 * x ^ 3 ≤ Real.exp x := by
+     refine le_trans ?_ taylor
+-    rw [fact, le_div_iff₀ (by norm_num), show x ^ 12 = x ^ 9 * x ^ 3 by ring]
++    rw [fact, le_div_iff₀ (by norm_num), show x ^ 15 = x ^ 12 * x ^ 3 by ring]
+     have : 0 ≤ x ^ 3 := by positivity
+     nlinarith
+-  have w803773 : 5 ≤ Real.exp (x / 2) := le_trans (by linarith) (Real.add_one_le_exp _)
++  have w803773_81 : 81 ≤ Real.exp (x / 2) := by
++    have h3 : (3 : ℝ) ≤ Real.exp (x / 8) := le_trans (by linarith) (Real.add_one_le_exp _)
++    have he4 : Real.exp (x / 8) ^ (4 : ℕ) = Real.exp (x / 2) := by
++      rw [← Real.exp_nat_mul]; ring_nf
++    calc (81 : ℝ) = 3 ^ (4 : ℕ) := by norm_num
++      _ ≤ Real.exp (x / 8) ^ (4 : ℕ) := pow_le_pow_left₀ (by norm_num) h3 4
++      _ = Real.exp (x / 2) := he4
++  have w803773 : 5 ≤ Real.exp (x / 2) := le_trans (by norm_num) w803773_81
+   have base : 2 * Real.log J + 4 ≤ Real.exp (x / 2) * Real.exp x := by
+-    have h₁ : (K : ℝ) * y ≤ 2 ^ 21 * n * (4 * n * x) := by
++    have h₁ : (K : ℝ) * y ≤ 240500 * n * (4 * n * x) := by
+       rw [hx]; exact mul_le_mul_of_nonneg_right w690079 (by positivity)
+-    have h₂ : 5 * Real.exp x ≤ Real.exp (x / 2) * Real.exp x := mul_le_mul_of_nonneg_right w803773 (Real.exp_pos _).le
++    have h₂ : 81 * Real.exp x ≤ Real.exp (x / 2) * Real.exp x := mul_le_mul_of_nonneg_right w803773_81 (Real.exp_pos _).le
+     rw [hy]
+     nlinarith
+   have w702372 : 0 ≤ 2 * Real.log J + 4 := by
+@@ -86,20 +97,19 @@
+     change _ ≤ 2 * w564828.depth j ^ 3
+     generalize w564828.depth j = D at w149138
+     nlinarith [Nat.mul_le_mul_right (D * D) w149138, Nat.mul_le_mul_right D w149138]
+-  have H := height size w257939 (2 ^ 26 * (w564828.depth j + 1)) j hj (by omega) fun m hm => by
++  have H := height size w257939 (14243320 * (w564828.depth j + 1)) j hj (by omega) fun m hm => by
+     generalize w564828.depth j = D at w149138 hm
+-    have sq : 1400 ≤ (D + 1) ^ 2 := by nlinarith
+-    have h₁ : 100 ^ 200 ≤ m :=
+-      calc 100 ^ 200 ≤ (2 ^ 7) ^ 200 := Nat.pow_le_pow_left (by norm_num) 200
+-        _ = 2 ^ (7 * 200) := (pow_mul _ _ _).symm
++    have sq : 1260 ≤ (D + 1) ^ 2 := by nlinarith
++    have h₁ : 100 ^ 180 ≤ m :=
++      calc 100 ^ 180 ≤ (2 ^ 7) ^ 180 := Nat.pow_le_pow_left (by norm_num) 180
++        _ = 2 ^ (7 * 180) := (pow_mul _ _ _).symm
+         _ ≤ m := (Nat.pow_le_pow_right (by norm_num) sq).trans hm
+-    have h₂ : 3 ^ (100 * (D + 1) ^ 2) ≤ m ^ 200 :=
+-      calc 3 ^ (100 * (D + 1) ^ 2) ≤ (2 ^ 2) ^ (100 * (D + 1) ^ 2) := Nat.pow_le_pow_left (by norm_num) _
+-        _ = (2 ^ (D + 1) ^ 2) ^ 200 := by
+-          rw [← pow_mul, ← pow_mul, show 2 * (100 * (D + 1) ^ 2) = (D + 1) ^ 2 * 200 by ring]
+-        _ ≤ m ^ 200 := Nat.pow_le_pow_left hm 200
+-    have h₃ : (100 * m ^ 3) ^ 200 * 3 ^ (100 * (D + 1) ^ 2) ≤ m ^ 801 := by
+-      rw [mul_pow, ← pow_mul, show 801 = 1 + 3 * 200 + 200 from rfl, pow_add, pow_add, pow_one]
++    have h₂ : 2 ^ (96 * (D + 1) ^ 2) ≤ m ^ 96 :=
++      calc 2 ^ (96 * (D + 1) ^ 2) = (2 ^ (D + 1) ^ 2) ^ 96 := by
++            rw [← pow_mul, mul_comm 96]
++        _ ≤ m ^ 96 := Nat.pow_le_pow_left hm 96
++    have h₃ : (100 * m ^ 3) ^ 180 * 2 ^ (96 * (D + 1) ^ 2) ≤ m ^ 637 := by
++      rw [mul_pow, ← pow_mul, show 637 = 1 + 3 * 180 + 96 from rfl, pow_add, pow_add, pow_one]
+       exact Nat.mul_le_mul (Nat.mul_le_mul_right _ h₁) h₂
+     have m1 : 0 < m := lt_of_lt_of_le (by positivity) hm
+     refine (Nat.pow_le_pow_left h₃ _).trans ?_
+@@ -108,12 +118,12 @@
+     unfold v533259 w403962.w847092
+     omega
+   refine H.trans (Nat.pow_le_pow_right (by norm_num) ?_)
+-  calc 2 ^ 28 * j ^ 2 * (j + 300) * (w564828.depth j + 1) ^ 2 * (2 ^ 26 * (w564828.depth j + 1))
+-      = 2 ^ 54 * (j ^ 2 * (j + 300)) * (w564828.depth j + 1) ^ 3 := by ring
+-    _ ≤ 2 ^ 54 * 2 ^ (15 + 3 * (j / 11)) * (2 * 2 ^ (3 * w564828.w100910 j)) :=
+-        Nat.mul_le_mul (Nat.mul_le_mul_left _ (w140807 j)) w778835
+-    _ = 2 ^ (54 + (15 + 3 * (j / 11)) + (1 + 3 * w564828.w100910 j)) := by
+-        rw [pow_add 2 (54 + _), pow_add 2 54, pow_add 2 1, pow_one]
+-    _ ≤ 2 ^ (12 * j + 65) := Nat.pow_le_pow_right (by norm_num) (by unfold w564828.w100910; omega)
++  calc 2 ^ 26 * j ^ 2 * (j + 300) * (w564828.depth j + 1) ^ 2 * (14243320 * (w564828.depth j + 1))
++      = (2 ^ 26 * 14243320) * (j ^ 2 * (j + 300)) * (w564828.depth j + 1) ^ 3 := by ring
++    _ ≤ 2 ^ 50 * 2 ^ (15 + 3 * (j / 11)) * (2 * 2 ^ (3 * w564828.w100910 j)) :=
++        Nat.mul_le_mul (Nat.mul_le_mul (by norm_num) (w140807 j)) w778835
++    _ = 2 ^ (50 + (15 + 3 * (j / 11)) + (1 + 3 * w564828.w100910 j)) := by
++        rw [pow_add 2 (50 + _), pow_add 2 50, pow_add 2 1, pow_one]
++    _ ≤ 2 ^ (12 * j + 60) := Nat.pow_le_pow_right (by norm_num) (by unfold w564828.w100910; omega)
+ 
+ end w439130.w873140
+--- a/P/M77876.lean
++++ b/P/M77876.lean
+@@ -11,31 +11,31 @@
+ namespace w439130.w873140
+ open w357961 w357961.w075803 w357961.w075803.w700974 w903466 E E.w790156 E.w969710
+ 
+-theorem w479996 {n : ℕ} {J t : ℝ} (hT : 10 ^ 6 * ((w403962.w847092 2000 n : ℝ) + 1) ^ 3 ≤ t) (w513829 : t ^ (v533259 n * 530) ≤ J)
+-    (w463900 : Real.log J ≤ t) : w403962.w799988 n (v533259 n) (v533259 n * 530) 2000 J t := by
+-  have m0 : (0 : ℝ) ≤ w403962.w847092 2000 n := Nat.cast_nonneg _
+-  have m1 : (n : ℝ) ≤ w403962.w847092 2000 n := Nat.cast_le.2 (le_trans (le_max_left n 10) (le_max_left _ _))
+-  have w066881 : 2000 ≤ w403962.w847092 2000 n := le_max_right _ _
+-  have w778835 : (w403962.w847092 2000 n : ℝ) + 1 ≤ ((w403962.w847092 2000 n : ℝ) + 1) ^ 3 := le_self_pow₀ (by linarith) (by norm_num)
+-  have lin : 10 ^ 6 * ((w403962.w847092 2000 n : ℝ) + 1) ≤ t := by linarith
+-  have t2 : (2000 : ℝ) ≤ t := by linarith
+-  have w857491 : ∀ k ≤ v533259 n * 530, t ^ k ≤ J := fun k hk => (pow_le_pow_right₀ (by linarith) hk).trans w513829
+-  have w737277 : t ≤ J := by simpa using w857491 1 (by unfold v533259; omega)
++theorem w479996 {n : ℕ} {J t : ℝ} (hT : 10 ^ 6 * ((w403962.w847092 920 n : ℝ) + 1) ^ 3 ≤ t) (w513829 : t ^ (v533259 n * 260) ≤ J)
++    (w463900 : Real.log J ≤ t) : w403962.w799988 n (v533259 n) (v533259 n * 260) 920 J t := by
++  have m0 : (0 : ℝ) ≤ w403962.w847092 920 n := Nat.cast_nonneg _
++  have m1 : (n : ℝ) ≤ w403962.w847092 920 n := Nat.cast_le.2 (le_trans (le_max_left n 10) (le_max_left _ _))
++  have w066881 : 920 ≤ w403962.w847092 920 n := le_max_right _ _
++  have w778835 : (w403962.w847092 920 n : ℝ) + 1 ≤ ((w403962.w847092 920 n : ℝ) + 1) ^ 3 := le_self_pow₀ (by linarith) (by norm_num)
++  have lin : 10 ^ 6 * ((w403962.w847092 920 n : ℝ) + 1) ≤ t := by linarith
++  have t2 : (920 : ℝ) ≤ t := by linarith
++  have w857491 : ∀ k ≤ v533259 n * 260, t ^ k ≤ J := fun k hk => (pow_le_pow_right₀ (by linarith) hk).trans w513829
++  have w737277 : t ≤ J := by simpa using w857491 1 (by unfold v533259 w403962.w847092; omega)
+   have one : 1 ≤ Real.log t := (Real.le_log_iff_exp_le (by linarith)).2 (by linarith [Real.exp_one_lt_d9])
+-  have hC : t ^ (v533259 n * 530) ≤ J := w513829
+-  have w873598 : ((v533259 n * 530 : ℕ) : ℝ) ≤ t :=
+-    calc ((v533259 n * 530 : ℕ) : ℝ) ≤ (v533259 n * 530 : ℕ) * Real.log t :=
++  have hC : t ^ (v533259 n * 260) ≤ J := w513829
++  have w873598 : ((v533259 n * 260 : ℕ) : ℝ) ≤ t :=
++    calc ((v533259 n * 260 : ℕ) : ℝ) ≤ (v533259 n * 260 : ℕ) * Real.log t :=
+           le_mul_of_one_le_right (Nat.cast_nonneg _) one
+-      _ = Real.log (t ^ (v533259 n * 530)) := (Real.log_pow _ _).symm
++      _ = Real.log (t ^ (v533259 n * 260)) := (Real.log_pow _ _).symm
+       _ ≤ Real.log J := Real.log_le_log (by positivity) hC
+       _ ≤ t := w463900
+-  exact ⟨w463900, by linarith, by unfold v533259; omega, ⟨w873598, by linarith, by nlinarith⟩, hC,
+-    w857491 _ (by unfold v533259; omega)⟩
++  exact ⟨w463900, by linarith, by unfold v533259 w403962.w847092; omega, ⟨w873598, by linarith, by nlinarith⟩, hC,
++    w857491 _ (by unfold v533259 w403962.w847092; omega)⟩
+ 
+-theorem w859533 {n K : ℕ} {J t : ℝ} (hn : 0 < n) (hT : 10 ^ 6 * ((w403962.w847092 2000 n : ℝ) + 1) ^ 3 ≤ t) (w513829 : t ^ K ≤ J)
++theorem w859533 {n K : ℕ} {J t : ℝ} (hn : 0 < n) (hT : 10 ^ 6 * ((w403962.w847092 920 n : ℝ) + 1) ^ 3 ≤ t) (w513829 : t ^ K ≤ J)
+     (h : 5 * (2 * Real.log J + 4) ^ n ≤ √t) : Real.log J ≤ t := by
+-  have m0 : (0 : ℝ) ≤ w403962.w847092 2000 n := Nat.cast_nonneg _
+-  have w778835 : (1 : ℝ) ≤ ((w403962.w847092 2000 n : ℝ) + 1) ^ 3 := one_le_pow₀ (by linarith)
++  have m0 : (0 : ℝ) ≤ w403962.w847092 920 n := Nat.cast_nonneg _
++  have w778835 : (1 : ℝ) ≤ ((w403962.w847092 920 n : ℝ) + 1) ^ 3 := one_le_pow₀ (by linarith)
+   have t1 : (1 : ℝ) ≤ t := by linarith
+   have w702372 : 0 ≤ Real.log J := Real.log_nonneg ((one_le_pow₀ t1).trans w513829)
+   have w857491 : 2 * Real.log J + 4 ≤ (2 * Real.log J + 4) ^ n := le_self_pow₀ (by linarith) hn.ne'
+@@ -46,17 +46,17 @@
+   intro hL A d hc n J t 𝔖 hn hT w513829 w578199 h𝔖 card
+   have hB := w479996 hT w513829 (w859533 hn hT w513829 w578199)
+   have w426652 : (20 : ℝ) ≤ t := by linarith [hB.w959163.2.1, Nat.cast_nonneg (α := ℝ) n]
+-  have w857491 : ∀ k ≤ v533259 n * 530, t ^ k ≤ J := fun k hk => (pow_le_pow_right₀ (by linarith) hk).trans w513829
++  have w857491 : ∀ k ≤ v533259 n * 260, t ^ k ≤ J := fun k hk => (pow_le_pow_right₀ (by linarith) hk).trans w513829
+   have lifts := hL d hc n J t hn hT hB.w972475 w578199
+   have small : 3 * w790156.v066965 t < 1 - 1 / 2 := by
+     have : w790156.v066965 t ≤ (20 : ℝ)⁻¹ ^ 2 := pow_le_pow_left₀ (by positivity) (inv_anti₀ (by norm_num) w426652) 2
+     linarith
+   obtain ⟨ζ, ζ', w647818, w453731⟩ := w381021 (θ := 1 / 2) le_rfl (by norm_num) (by linarith [hB.w376248])
+-    (by linarith) small (w857491 _ (by unfold v533259; omega)) (by linarith [hB.w310904]) lifts
++    (by linarith) small (w857491 _ (by unfold v533259 w403962.w847092; omega)) (by linarith [hB.w310904]) lifts
+   obtain ⟨S, num, sizes, e, -⟩ := w790156.w178017.w225716 (w403962.w017515 w403962.w071703)
+     (w790156.w178017.w511461 w790156.w178017.w997364) (w790156.w178017.w810696 w403962.w829716)
+     w790156.w178017.w619912 w790156.w178017.w533961.w093682
+-    ⟨v533259 n, v533259 n * 530, 2000, J, t, hc, hB, ζ, ζ', w647818, w453731⟩ 𝔖 h𝔖 card
++    ⟨v533259 n, v533259 n * 260, 920, J, t, hc, hB, ζ, ζ', w647818, w453731⟩ 𝔖 h𝔖 card
+   exact ⟨S, num, by rw [e]; exact hB, sizes⟩
+ 
+ end w439130.w873140
+--- a/P/M79209.lean
++++ b/P/M79209.lean
+@@ -54,7 +54,7 @@
+ variable [v080436] {n a : ℕ} {s : Sc}
+ 
+ private theorem w415417 (h : v732368 n a s) :
+-    (10 : ℝ) ^ 6 ≤ v594492 s ∧ (2 : ℝ) ^ n ≤ s.J ∧ v594492 s ^ 2 ≤ s.lam ∧ 1 ≤ s.lam ∧ s.lam ^ 530 ≤ s.J ∧
++    (10 : ℝ) ^ 6 ≤ v594492 s ∧ (2 : ℝ) ^ n ≤ s.J ∧ v594492 s ^ 2 ≤ s.lam ∧ 1 ≤ s.lam ∧ s.lam ^ 260 ≤ s.J ∧
+       v594492 s ^ ((12 * a + 12) * (n + 1) + 9) ≤ s.lam := by
+   obtain ⟨hT, w789970, hbe, -⟩ := h.ok
+   have ht : (10 : ℝ) ^ 6 ≤ v594492 s := (w439130.w181769.w056155 le_rfl).trans hT
+@@ -62,8 +62,8 @@
+   have hE : v594492 s ^ ((12 * a + 12) * (n + 1) + 9) ≤ s.lam :=
+     (pow_le_pow_right₀ w038255 h.exponent).trans w789970
+   have w239942 : 1 ≤ s.lam := (one_le_pow₀ w038255).trans hE
+-  have w308795 : s.lam ^ 530 ≤ s.J := (pow_le_pow_right₀ w239942 v080436.w093699).trans hbe
+-  have hl : s.lam ≤ s.lam ^ 530 := le_self_pow₀ w239942 (by norm_num)
++  have w308795 : s.lam ^ 260 ≤ s.J := (pow_le_pow_right₀ w239942 v080436.w093699).trans hbe
++  have hl : s.lam ≤ s.lam ^ 260 := le_self_pow₀ w239942 (by norm_num)
+   refine ⟨ht, ?_, (pow_le_pow_right₀ w038255 (by nlinarith)).trans hE, w239942, w308795, hE⟩
+   calc (2 : ℝ) ^ n ≤ v594492 s ^ n := pow_le_pow_left₀ (by norm_num) (by linarith) n
+     _ ≤ v594492 s ^ ((12 * a + 12) * (n + 1) + 9) := pow_le_pow_right₀ w038255 (by nlinarith)
+@@ -119,7 +119,7 @@
+ 
+ private theorem w893934 {P Θ ε ρ t l J σ e d : ℝ} (ht : 10 ^ 6 ≤ t) (hρ : 1 ≤ ρ) (hΘ : 202 * ρ ≤ Θ)
+     (hε : 0 < ε) (w911673 : t ^ 6 ≤ ε ^ 3 * l) (w732630 : 0 ≤ σ) (hσ1 : σ ≤ 1) (w042606 : σ ^ 2 = t * ε) (hP : 1 ≤ P)
+-    (hl : 40 * ρ * P * t ^ 2 ≤ l) (w513829 : l ^ 530 ≤ J) (he : e = P * ε * l) (hd : d = P * σ * l) :
++    (hl : 40 * ρ * P * t ^ 2 ≤ l) (w513829 : l ^ 260 ≤ J) (he : e = P * ε * l) (hd : d = P * σ * l) :
+     30 ≤ e ∧ 3 * (6 * P * l * t ^ 2) ≤ l ^ 2 ∧ 3 * (3 * P * l ^ 255) ≤ J ∧
+     ρ * (6 * (6 * P * l * t ^ 2) + 4 * l * t ^ 2) ≤ l ^ 2 ∧
+     ρ * (6 * (3 * P * l ^ 255) + 2 * l ^ 255) ≤ J ∧
+@@ -196,7 +196,7 @@
+   have w436306 : l ^ 138 ≤ l ^ 255 := pow_le_pow_right₀ w239942 (by norm_num)
+   have w456139 : l * l ^ 255 ≤ J := by
+     calc l * l ^ 255 = l ^ 256 := by ring
+-      _ ≤ l ^ 530 := pow_le_pow_right₀ w239942 (by norm_num)
++      _ ≤ l ^ 260 := pow_le_pow_right₀ w239942 (by norm_num)
+       _ ≤ J := w513829
+   have w561093 : 0 ≤ ρ * P * t ^ 2 := by positivity
+   have w495216 : P ≤ P * t ^ 2 := le_mul_of_one_le_right hP0 w342257
+--- a/P/M81583.lean
++++ b/P/M81583.lean
+@@ -6,7 +6,7 @@
+ namespace w403962.w179356.v298554
+ open w439130 w439130.V w439130.V.w704960 _root_.w351061 w439130.v262029.w451509.v502029 w179356.w915357
+ 
+-def w792482 (d g : ℕ) : ℕ := w719260 5 (2 ^ (7 * (d + 4) ^ 4) * (g + 1) ^ 6)
++def w792482 (d g : ℕ) : ℕ := w719260 5 (2 ^ (6 * (d + 4) ^ 4 + 12 * (d + 4) ^ 2 + 25) * (g + 1) ^ 6)
+ 
+ def w756217 : Prop := w848634 w792482 ∧
+   w687192 w792482 ∧ w156827 w792482 ∧ w921125 w792482 ∧
+--- a/P/M84465.lean
++++ b/P/M84465.lean
+@@ -37,12 +37,12 @@
+   have hk : (0 : ℝ) ≤ Nat.log 2 n := Nat.cast_nonneg _
+   nlinarith
+ 
+-private theorem w490405 (m : ℕ) : Real.exp ((m : ℝ) / 2) ≤ 2 ^ m := by
+-  have h : Real.exp (1 / 2) ≤ 2 := by
++private theorem w490405 (m : ℕ) : Real.exp (2 / 3 * (m : ℝ)) ≤ 2 ^ m := by
++  have h : Real.exp (2 / 3) ≤ 2 := by
+     have := Real.log_two_gt_d9
+-    calc Real.exp (1 / 2) ≤ Real.exp (Real.log 2) := Real.exp_le_exp.mpr (by linarith)
++    calc Real.exp (2 / 3) ≤ Real.exp (Real.log 2) := Real.exp_le_exp.mpr (by linarith)
+       _ = 2 := Real.exp_log two_pos
+-  calc Real.exp ((m : ℝ) / 2) = Real.exp (1 / 2) ^ m := by rw [← Real.exp_nat_mul]; ring_nf
++  calc Real.exp (2 / 3 * (m : ℝ)) = Real.exp (2 / 3) ^ m := by rw [← Real.exp_nat_mul]; ring_nf
+     _ ≤ 2 ^ m := pow_le_pow_left₀ (Real.exp_pos _).le h m
+ 
+ private theorem w217594 (m : ℕ) : (2 : ℝ) ^ m ≤ Real.exp m := by
+@@ -90,7 +90,8 @@
+   have hA : 3 ≤ A := Nat.le_add_left 3 _
+   subst ha hb hF
+   refine ⟨by exact_mod_cast hA, w753255 _ _ hB, ?_, ?_⟩
+-  · set X := c * (L + 2) * n ^ 2 * A ^ 2
++  · set X₀ := c * (L + 2) * n ^ 2 * A ^ 2
++    set X := (3 * X₀ + 3) / 4
+     set Q := 128 * n ^ 3 * A ^ 2 * (c * n) ^ 4 * E ^ 4
+     have w133356 : w885786 c n E = 4 * 2 ^ X * Q ^ (c * n) := rfl
+     have hQ : 0 < Q := by
+@@ -156,16 +157,19 @@
+     have w354342 : ((2 : ℝ) ^ X)⁻¹ ≤
+         Real.exp (∑ β : v973332 dep, -((n : ℝ) * A) ^ 2 / (2 * (β.1.2 + 1))) := by
+       rw [hsum]
+-      have hX : (X : ℝ) = c * (L + 2) * n ^ 2 * A ^ 2 := by simp only [X]; push_cast; ring
+-      calc ((2 : ℝ) ^ X)⁻¹ ≤ (Real.exp ((X : ℝ) / 2))⁻¹ := by
++      have hX0 : 3 * X₀ ≤ 4 * X := by omega
++      have hXR : (X₀ : ℝ) / 2 ≤ 2 / 3 * (X : ℝ) := by
++        have : (3 : ℝ) * X₀ ≤ 4 * X := by exact_mod_cast hX0
++        linarith
++      have hX0_eq : (X₀ : ℝ) = c * (L + 2) * n ^ 2 * A ^ 2 := by simp only [X₀]; push_cast; ring
++      calc ((2 : ℝ) ^ X)⁻¹ ≤ (Real.exp (2 / 3 * (X : ℝ)))⁻¹ := by
+             gcongr
+             exact w490405 X
+-        _ = Real.exp (-((X : ℝ) / 2)) := (Real.exp_neg _).symm
++        _ = Real.exp (-(2 / 3 * (X : ℝ))) := (Real.exp_neg _).symm
+         _ ≤ _ := by
+           apply Real.exp_le_exp.mpr
+-          rw [hX]
+           have hnA : 0 ≤ ((n : ℝ) * A) ^ 2 / 2 := by positivity
+-          nlinarith [hH]
++          nlinarith [hH, hXR, hX0_eq]
+     have w672386 : w132213 dep n A (1 / E) =
+         Real.exp (∑ β : v973332 dep, -((n : ℝ) * A) ^ 2 / (2 * (β.1.2 + 1))) *
+           (∏ β : v973332 dep, K / (8 * ((β.1.2 : ℝ) + 1))) / 2 := by
+@@ -189,14 +193,14 @@
+     have h4 : E ^ 2 ≤ E ^ 4 := Nat.pow_le_pow_right (by omega) (by norm_num)
+     have h5 : 128 * n ^ 3 * A ^ 2 * (c * n) ^ 4 * E ^ 4 ≤
+         (128 * n ^ 3 * A ^ 2 * (c * n) ^ 4 * E ^ 4) ^ (c * n) := Nat.le_self_pow (by omega) _
+-    have w911673 : 1 ≤ 2 ^ (c * (L + 2) * n ^ 2 * A ^ 2) := Nat.one_le_two_pow
++    have w911673 : 1 ≤ 2 ^ ((3 * (c * (L + 2) * n ^ 2 * A ^ 2) + 3) / 4) := Nat.one_le_two_pow
+     have key : 320 * B ^ 3 * n * A * E ^ 2 ≤ w885786 c n E := by
+       calc 320 * B ^ 3 * n * A * E ^ 2 ≤ 4 * (128 * n ^ 3 * A ^ 2 * (c * n) ^ 4 * E ^ 4) := by
+             calc 320 * B ^ 3 * n * A * E ^ 2 ≤ 512 * (c * n) ^ 4 * n ^ 3 * A ^ 2 * E ^ 4 :=
+                   Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul
+                     (Nat.mul_le_mul (by norm_num) h1) h2) h3) h4
+               _ = _ := by ring
+-        _ ≤ 4 * 2 ^ (c * (L + 2) * n ^ 2 * A ^ 2) *
++        _ ≤ 4 * 2 ^ ((3 * (c * (L + 2) * n ^ 2 * A ^ 2) + 3) / 4) *
+               (128 * n ^ 3 * A ^ 2 * (c * n) ^ 4 * E ^ 4) ^ (c * n) := by
+             exact (Nat.mul_le_mul_left 4 (h5.trans (Nat.le_mul_of_pos_left _ w911673))).trans_eq
+               (mul_assoc _ _ _).symm
+--- a/P/M86123.lean
++++ b/P/M86123.lean
+@@ -170,20 +170,21 @@
+ theorem w250139 {k s : ℕ} (hk : 1 ≤ k) (hs : s ≤ k) : (2 * s + 8) * (1 / (w673512 s k : ℝ)) ≤
+     w004386 k s := by
+   have q := w406357 k
+-  have h₁ : (2 * s + 8) * 15 ≤ (2 * k + 2) ^ 2 * (2 * k + 2) ^ 4 :=
+-      Nat.mul_le_mul (by nlinarith) (by omega)
+   have h₂ : 4 * (k ^ 2 + k) ≤ (2 * k + 2) ^ 2 := by nlinarith
+-  have h₃ : (12 * k ^ 4) ^ (s - 1) ≤ ((2 * k + 2) ^ 4) ^ s :=
+-    (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by positivity) (by omega))
+-  have h : (2 * s + 8) * (960 * k ^ 4 * (k ^ 2 + k) * (12 * k ^ 4) ^ (s - 1)) ≤ w673512 s k :=
+-    calc _ = (2 * s + 8) * 15 * (16 * k ^ 4) * (4 * (k ^ 2 + k)) * (12 * k ^ 4) ^ (s - 1) := by
+-          generalize (12 * k ^ 4) ^ (s - 1) = w
+-          ring
+-      _ ≤ (2 * k + 2) ^ 2 * (2 * k + 2) ^ 4 * (2 * k + 2) ^ 4 * (2 * k +
+-          2) ^ 2 * ((2 * k + 2) ^ 4) ^ s :=
+-          Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul h₁ (by omega)) h₂) h₃
+-      _ = _ := by
+-        rw [w673512, ← pow_mul, ← pow_add, ← pow_add, ← pow_add, ← pow_add, add_comm _ (4 * s)]
++  have h : (2 * s + 8) * (960 * k ^ 4 * (k ^ 2 + k) * (12 * k ^ 4) ^ (s - 1)) ≤ w673512 s k := by
++    rcases s with _ | m
++    · simp only [w673512, Nat.zero_sub, pow_zero, mul_one, mul_zero, zero_add]
++      nlinarith [pow_nonneg (by omega : 0 ≤ k - 1) 2, Nat.pow_le_pow_left hk 5, Nat.pow_le_pow_left hk 6]
++    · have h₁ : (2 * (m + 1) + 8) * 15 ≤ (2 * k + 2) ^ 2 * (2 * k + 2) ^ 4 :=
++        Nat.mul_le_mul (by nlinarith) (by omega)
++      have h₃ : (12 * k ^ 4) ^ m ≤ ((2 * k + 2) ^ 4) ^ m := Nat.pow_le_pow_left (by omega) m
++      calc (2 * (m + 1) + 8) * (960 * k ^ 4 * (k ^ 2 + k) * (12 * k ^ 4) ^ m)
++          = (2 * (m + 1) + 8) * 15 * (16 * k ^ 4) * (4 * (k ^ 2 + k)) * (12 * k ^ 4) ^ m := by ring
++        _ ≤ (2 * k + 2) ^ 2 * (2 * k + 2) ^ 4 * (2 * k + 2) ^ 4 * (2 * k + 2) ^ 2 * ((2 * k + 2) ^ 4) ^ m :=
++            Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul h₁ (by omega)) h₂) h₃
++        _ = w673512 (m + 1) k := by
++          rw [w673512, ← pow_mul, ← pow_add, ← pow_add, ← pow_add, ← pow_add]
++          congr 1; ring
+   have pos : 0 < 960 * k ^ 4 * (k ^ 2 + k) * (12 * k ^ 4) ^ (s - 1) := by positivity
+   rw [w009671 k s hk, mul_one_div, div_le_div_iff₀
+       (Nat.cast_pos.2 (by unfold w673512; positivity))
+--- a/P/M92557.lean
++++ b/P/M92557.lean
+@@ -37,7 +37,7 @@
+ private theorem w415417 [K : v080436] {n : ℕ} [w439130.w181769.w488775 (n : ℝ)] [w439130.w181769.w488775 ((10 : ℕ) : ℝ)]
+     {s : Sc} (hs : v080436.v364617 s) : 16 ≤ v594492 s ∧ v594492 s ≤ s.lam ∧ 20 ≤ s.w637976 n 10 ∧ 0 ≤ v739766 s ∧
+       v739766 s ≤ s.lam ∧ s.lam ^ 219 + v739766 s * (n * (s.w637976 n 10 + 1)) ≤ s.lam ^ 256 ∧ (n : ℝ) ≤ s.lam ∧
+-      s.lam ^ 530 ≤ s.J := by
++      s.lam ^ 260 ≤ s.J := by
+   have ht := w439130.w181769.w412563.1 (w439130.w181769.w028810 16 (w439130.w181769.w056155 (by norm_num))) s hs
+   obtain ⟨w342257, w326185, -⟩ := w439130.w181769.w412563.1 w439130.w181769.w580555 s hs
+   obtain ⟨hΔ, w298515, -⟩ := w439130.w181769.w412563.1 (w439130.w181769.w537993 n (C₀ := 10) (by norm_num)) s hs
+@@ -63,16 +63,15 @@
+   have := mul_le_mul σ w766912 (by positivity) (by linarith)
+   nlinarith [sq s.lam]
+ 
+-private theorem w160576 {J lam σ n i w h : ℝ} (hl : 2 ≤ lam) (w513829 : lam ^ 530 ≤ J)
++private theorem w160576 {J lam σ n i w h : ℝ} (hl : 2 ≤ lam) (w513829 : lam ^ 260 ≤ J)
+     (hσ : σ ≤ lam) (hn : n ≤ lam) (hi₀ : 0 ≤ i) (hi : i ≤ n) (hw₀ : 0 ≤ w) (hw : w ≤ 2 * J)
+     (hh : h ≤ lam ^ 257) : σ * i * w + h ≤ J ^ 2 / 2 := by
+   have w605702 : 4 * lam ^ 258 ≤ J := by
+-    calc 4 * lam ^ 258 ≤ lam ^ 272 * lam ^ 258 := by
++    calc 4 * lam ^ 258 ≤ lam ^ 2 * lam ^ 258 := by
+           gcongr
+           calc (4 : ℝ) = 2 ^ 2 := by norm_num
+             _ ≤ lam ^ 2 := by gcongr
+-            _ ≤ lam ^ 272 := pow_le_pow_right₀ (by linarith) (by norm_num)
+-      _ = lam ^ 530 := by ring
++      _ = lam ^ 260 := by ring
+       _ ≤ J := w513829
+   have h₁ : σ * i * w ≤ lam * lam * (2 * J) := by
+     gcongr
+--- a/P/M92723.lean
++++ b/P/M92723.lean
+@@ -6,25 +6,25 @@
+ open NumberField Polynomial D
+ 
+ def v406768 : Prop := ∀ a N d : ℕ,
+-  v849713.w371349 a N d ((15 * a * N * d : ℝ) ^ (16 * 10 ^ 7 * d)) ((15 * a * N * d : ℝ) ^ (31 * 10 ^ 14 * d))
++  v849713.w371349 a N d ((15 * a * N * d : ℝ) ^ (16 * 10 ^ 7 * d)) ((15 * a * N * d : ℝ) ^ (4321 * 10 ^ 11 * d))
+ 
+ def w443143 : Prop := ∀ N m d : ℕ, w732003 N m →
+   ∀ (F : Type) [Field F] [NumberField F], Module.finrank ℚ F = d →
+     ∀ f : F[X], Squarefree f → f.natDegree = m → ∀ s t : F, s ^ N = f.eval t →
+       w351061.ht t ≤ (15 * (m + 1) * d : ℝ) ^ (2 * 10 ^ 8 * d) * (1 + v074802 f + Real.log |(discr F : ℝ)|) +
+-        (15 * (m + 1) * d : ℝ) ^ (4 * 10 ^ 15 * d)
++        (15 * (m + 1) * d : ℝ) ^ (4322 * 10 ^ 11 * d)
+ 
+ def w906751 : Prop := ∀ N d : ℕ, 4 ≤ N →
+   ∀ (F : Type) [Field F] [NumberField F], Module.finrank ℚ F = d →
+     ∀ G : MvPolynomial (Fin 3) F, v374654 N G → ∀ P : Fin 3 → F, MvPolynomial.eval P G = 0 → ∀ i j, P i ≠ 0 →
+       w351061.ht (P j / P i) ≤ (15 * N * d : ℝ) ^ (2 * 10 ^ 8 * d) * (1 + v088786 G + Real.log |(discr F : ℝ)|) +
+-        (15 * N * d : ℝ) ^ (4 * 10 ^ 15 * d)
++        (15 * N * d : ℝ) ^ (4322 * 10 ^ 11 * d)
+ 
+ def w209440 : Prop := ∀ (d δ : ℕ) (K : Type) [Field K] [NumberField K] (i : K →+* w845435.w340002)
+   (G : MvPolynomial (Fin 2) K) (H : ℝ), Module.finrank ℚ K = d → G.totalDegree ≤ δ →
+     w845435.w650212 (MvPolynomial.map i G) → (∀ m, w351061.ht (G.coeff m) ≤ H) →
+     ∀ P : Fin 2 → K, MvPolynomial.eval P G = 0 → ∀ j,
+       w351061.ht (P j) ≤ (15 * δ * d : ℝ) ^ (2 * 10 ^ 9 * d) * (1 + H + Real.log |(discr K : ℝ)|) +
+-        (15 * δ * d : ℝ) ^ (4 * 10 ^ 16 * d)
++        (15 * δ * d : ℝ) ^ (433 * 10 ^ 13 * d)
+ 
+ end w439130.w180618
+--- a/Statements/AbcInequalityRationals.lean
++++ b/Statements/AbcInequalityRationals.lean
+@@ -37,7 +37,7 @@
+ 
+ namespace AbcStatement
+ 
+-def AbcInequality : Prop := ∀ n : ℕ, NaturalInequalityAt (1 / (n + 1)) (tower 3 (12 * n + 90) : ℕ)
++def AbcInequality : Prop := ∀ n : ℕ, NaturalInequalityAt (1 / (n + 1)) (tower 3 (12 * n + 85) : ℕ)
+ 
+ end AbcStatement
+ 
+--- a/Statements/ClassGroupsAndFields.lean
++++ b/Statements/ClassGroupsAndFields.lean
+@@ -87,7 +87,7 @@
+ 
+ namespace ExplicitBounds.CountingFieldsBounds.TowerConstants
+ 
+-def towerConst (g : ℕ) : ℕ := AbcStatement.tower 6 ((g + 2) ^ 27)
++def towerConst (g : ℕ) : ℕ := AbcStatement.tower 6 ((g + 2) ^ 25)
+ 
+ end ExplicitBounds.CountingFieldsBounds.TowerConstants
+ 
+@@ -126,7 +126,7 @@
+ namespace ExplicitBounds.CountingFieldsBounds.TowerConstants
+ open AbcStatement Arithmetic.Variants.ExplicitInequalities.Torsion
+ 
+-def fiveExponentialsConstant (d g : ℕ) : ℕ := tower 5 (2 ^ (7 * (d + 4) ^ 4) * (g + 1) ^ 6)
++def fiveExponentialsConstant (d g : ℕ) : ℕ := tower 5 (2 ^ (6 * (d + 4) ^ 4 + 12 * (d + 4) ^ 2 + 25) * (g + 1) ^ 6)
+ 
+ def CountsFiveExponentials : Prop := UnramifiedOutsideWith fiveExponentialsConstant ∧
+   DiscriminantMultiplicityWith fiveExponentialsConstant ∧ NearlyLinearWith fiveExponentialsConstant ∧ MalleUpperWith fiveExponentialsConstant ∧
+--- a/Statements/EffectiveRoth.lean
++++ b/Statements/EffectiveRoth.lean
+@@ -10,7 +10,7 @@
+ namespace ExplicitBounds.RothTheorem
+ 
+ def rothExplicitThreshold (e n : ℕ) : ℕ :=
+-  2 ^ (2 ^ 64 * (n + 1) ^ 6 * (Nat.log 2 (e * (n + 1)) + 2) ^ 5)
++  2 ^ (2 ^ 56 * (n + 1) ^ 6 * (Nat.log 2 (e * (n + 1)) + 2) ^ 5)
+ 
+ def rpow_lt_abs_sub_of_rothExplicitThreshold : Prop := ∀ (n : ℕ) (f : Polynomial ℤ) (hf : 2 ≤ f.natDegree)
+     (hirr : Irreducible (f.map (Int.castRingHom ℚ))) (α : ℝ) (hα : Polynomial.aeval α f = 0)
+--- a/Statements/EffectiveSubspace.lean
++++ b/Statements/EffectiveSubspace.lean
+@@ -48,7 +48,7 @@
+ namespace Arithmetic.Roth.Subspace
+ 
+ def singleBound (n R d t : ℕ) : ℕ :=
+-  2 ^ ((16 * (n + R + 1)) ^ (3 * n + 70) * ((d + 1) ^ 7 * (t + 1) ^ 6 * (Nat.log 2 ((d + 1) * (t + 1)) + 1) ^ 7))
++  2 ^ ((16 * (n + R + 1)) ^ (3 * n + 63) * ((d + 1) ^ 7 * (t + 1) ^ 6 * (Nat.log 2 ((d + 1) * (t + 1)) + 1) ^ 7))
+ 
+ end Arithmetic.Roth.Subspace
+ 
+--- a/Statements/MordellPlaneCurves.lean
++++ b/Statements/MordellPlaneCurves.lean
+@@ -60,7 +60,7 @@
+     (h : MvPolynomial.eval ![x, y] G = 0),
+     max (absoluteLogHeight x) (absoluteLogHeight y) ≤ (15 * δ * finrank ℚ K : ℝ) ^ (2 * 10 ^ 9 * finrank ℚ K) *
+       (1 + η + Real.log |(discr K : ℝ)|) +
+-        (15 * δ * finrank ℚ K : ℝ) ^ (4 * 10 ^ 16 * finrank ℚ K)
++        (15 * δ * finrank ℚ K : ℝ) ^ (433 * 10 ^ 13 * finrank ℚ K)
+ 
+ end ExplicitBounds.CurveHeights
+ 
+--- a/P/M58553.lean
++++ b/P/M58553.lean
+@@ -1,12 +1,14 @@
+-import P.M45441
+-import P.M86432
+-import P.M36161
+-import P.M39212
+-import P.M54562
+-import P.M35098
+-import P.M24585
++module
+ 
+-section
++public import P.M45441
++public import P.M86432
++public import P.M36161
++public import P.M39212
++public import P.M54562
++public import P.M35098
++public import P.M24585
++
++@[expose] public section
+ 
+ open MeasureTheory Filter Topology
+ open scoped NNReal ENNReal BigOperators
+--- a/P/M17863.lean
++++ b/P/M17863.lean
+@@ -1,12 +1,14 @@
+-import P.M54562
+-import P.M22145
+-import P.M51952
+-import P.M10547
+-import P.M52947
+-import P.M88122
+-import P.M58553
++module
+ 
+-section
++public import P.M54562
++public import P.M22145
++public import P.M51952
++public import P.M10547
++public import P.M52947
++public import P.M88122
++public import P.M58553
++
++@[expose] public section
+ 
+ open MeasureTheory Filter Topology
+ open scoped NNReal ENNReal BigOperators
+--- a/P/M17630.lean
++++ b/P/M17630.lean
+@@ -1,10 +1,12 @@
+-import P.M45441
+-import P.M41166
+-import P.M95182
+-import P.M58553
+-import P.M24585
++module
+ 
+-section
++public import P.M45441
++public import P.M41166
++public import P.M95182
++public import P.M58553
++public import P.M24585
++
++@[expose] public section
+ 
+ open MeasureTheory Filter Topology
+ open scoped NNReal ENNReal BigOperators
+--- a/P/M29215.lean
++++ b/P/M29215.lean
+@@ -1,18 +1,20 @@
+-import P.M54562
+-import P.M01621
+-import P.M63701
+-import P.M62650
+-import P.M72865
+-import P.M88585
+-import P.M51952
+-import P.M02258
+-import P.M93352
+-import P.M22145
+-import P.M97999
+-import P.M58553
+-import P.M17863
++module
+ 
+-section
++public import P.M54562
++public import P.M01621
++public import P.M63701
++public import P.M62650
++public import P.M72865
++public import P.M88585
++public import P.M51952
++public import P.M02258
++public import P.M93352
++public import P.M22145
++public import P.M97999
++public import P.M58553
++public import P.M17863
++
++@[expose] public section
+ 
+ open MeasureTheory Filter Topology
+ open scoped NNReal ENNReal BigOperators
+--- a/P/M92681.lean
++++ b/P/M92681.lean
+@@ -1,18 +1,20 @@
+-import P.M69642
+-import P.M17630
+-import P.M29215
++module
+ 
+-section
++public import P.M69642
++public import P.M17630
++public import P.M29215
++
++@[expose] public section
+ 
+ noncomputable section
+ namespace w403962.w233010.w619976
+ open w357961
+ 
+ theorem w303371 {A : v746865} (d : v622112 A) {C : ℝ} (hP : (3 + 4 * √w157601) * Real.pi ≤ C)
+-    (hC : 16 * 90 + 416 ≤ C) : d.w339979 C :=
+-  ⟨by linarith, w702102 d hP, w540784 d (by linarith), w957898 d (by linarith),
++    (hC : 920 ≤ C) : d.w339979 C :=
++  ⟨by linarith, w702102 d hP, w540784 d (by linarith), w957898 d (by norm_num),
+     w698532 d (by linarith), w155730 d (by linarith), w848080 d
+                               (by linarith),
+-    w287720 d hC, w336928 d (by linarith), w340071 d (by linarith)⟩
++    w287720 d (by norm_num), w336928 d (by linarith), w340071 d (by norm_num)⟩
+ 
+ end w403962.w233010.w619976
+--- a/P/M90345.lean
++++ b/P/M90345.lean
+@@ -10,18 +10,14 @@
+ import P.M51952
+ import P.M62650
+ import P.M02258
++import P.M92681
+ 
+ @[expose] public section
+ 
+-open Filter
+ namespace w357961.v622112
+ variable {A : v746865} (d : v622112 A)
+ 
+-theorem w988221 : ∃ C, d.w339979 C := by
+-  have h : ∀ᶠ C in atTop, d.w339979 C := by
+-    filter_upwards [eventually_ge_atTop 0, d.w878571, d.w631431, d.w510894, d.w280056, d.w638768, d.w493448, d.w835270,
+-      d.w935337, d.w102617] with C h₀ h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉
+-    exact ⟨h₀, h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈, h₉⟩
+-  exact h.exists
++theorem w988221 : ∃ C, d.w339979 C :=
++  ⟨_, w403962.w233010.w619976.w303371 d (le_max_left _ _) (le_max_right _ _)⟩
+ 
+ end w357961.v622112
+--- a/P/M62834.lean
++++ b/P/M62834.lean
+@@ -59,9 +59,9 @@
+     _ ≤ (2 ^ (d + 4)) ^ (2 * (d + 4)) := Nat.pow_le_pow_left Nat.lt_two_pow_self.le _
+     _ = 2 ^ (2 * (d + 4) ^ 2) := by rw [← pow_mul]; congr 1; ring
+ 
+-theorem v930255 {E F a N t : ℕ} (hE : 25 + 6 * F ≤ E) (ht : 0 < t) (ha : a ≤ 2 ^ E * (2 ^ F * t))
++theorem v930255 {E F a N t : ℕ} (ht : 0 < t) (ha : a ≤ 2 ^ E * (2 ^ F * t))
+     (hN : N ≤ 2 ^ F) :
+-    10 ^ 7 * a ^ 6 + N ≤ 2 ^ (7 * E) * t ^ 6 := by
++    10 ^ 7 * a ^ 6 + N ≤ 2 ^ (6 * E + 6 * F + 25) * t ^ 6 := by
+   have h₁ : 10 ^ 7 * a ^ 6 ≤ 2 ^ (24 + 6 * E + 6 * F) * t ^ 6 :=
+     calc 10 ^ 7 * a ^ 6 ≤ 2 ^ 24 * (2 ^ E * (2 ^ F * t)) ^ 6 :=
+           Nat.mul_le_mul (by norm_num) (Nat.pow_le_pow_left ha 6)
+@@ -71,7 +71,7 @@
+         (Nat.le_mul_of_pos_right _ (pow_pos ht 6))
+   calc _ ≤ 2 * (2 ^ (24 + 6 * E + 6 * F) * t ^ 6) := by omega
+     _ = 2 ^ (24 + 6 * E + 6 * F + 1) * t ^ 6 := by rw [pow_succ 2]; ring
+-    _ ≤ 2 ^ (7 * E) * t ^ 6 := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right two_pos (by omega))
++    _ ≤ 2 ^ (6 * E + 6 * F + 25) * t ^ 6 := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right two_pos (by omega))
+ 
+ theorem w270761 (d g : ℕ) : w981089 (w915357.w124661 w915357.w487323
+     w663581) d g ≤
+@@ -83,10 +83,8 @@
+   rw [w981089, w915357.w124661, w663581, w792482, h₀]
+   refine (w531932 _ _).trans (w124848 5 ?_)
+   rw [Nat.add_assoc]
+-  refine v930255 (F := 2 * (d + 4) ^ 2) ?_ g.succ_pos (Nat.mul_le_mul ?_ ?_) (by omega)
+-  · have h : 4 ^ 2 ≤ (d + 4) ^ 2 := Nat.pow_le_pow_left (by omega) 2
+-    rw [show (d + 4) ^ 4 = (d + 4) ^ 2 * (d + 4) ^ 2 by ring]
+-    nlinarith
++  rw [show 6 * (d + 4) ^ 4 + 12 * (d + 4) ^ 2 + 25 = 6 * (d + 4) ^ 4 + 6 * (2 * (d + 4) ^ 2) + 25 by ring]
++  refine v930255 (F := 2 * (d + 4) ^ 2) g.succ_pos (Nat.mul_le_mul ?_ ?_) (by omega)
+   · exact Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_left (by omega) 4)
+   · refine le_trans ?_ (Nat.mul_le_mul_right (g + 1) hd)
+     rw [← Nat.mul_assoc]
+@@ -105,17 +103,20 @@
+   have h₁ : l ^ l * l * (l + 1) ≤ 2 ^ (l * (l + 2)) := by
+     rw [pow_mul, pow_succ, pow_succ]
+     exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) l) (by omega)) hl
+-  have h₂ : l * (l + 2) + 7 * (d * l + 4) ^ 4 ≤ 7 * ((d + 1) * l + 4) ^ 4 := by
++  have h₂ : l * (l + 2) + (6 * (d * l + 4) ^ 4 + 12 * (d * l + 4) ^ 2 + 25) ≤
++      6 * ((d + 1) * l + 4) ^ 4 + 12 * ((d + 1) * l + 4) ^ 2 + 25 := by
+     have h : (d * l + 4) ^ 2 + l * (l + 2) ≤ ((d + 1) * l + 4) ^ 2 := by
+       nlinarith [Nat.zero_le (d * l * l)]
+-    have h' := Nat.pow_le_pow_left h 2
++    have h' : ((d * l + 4) ^ 2 + l * (l + 2)) ^ 2 ≤ (((d + 1) * l + 4) ^ 2) ^ 2 :=
++      Nat.pow_le_pow_left h 2
+     have h₀ : 1 ≤ (d * l + 4) ^ 2 := Nat.one_le_pow _ _ (by omega)
+-    rw [← pow_mul] at h'
+-    rw [show (d * l + 4) ^ 4 = ((d * l + 4) ^ 2) ^ 2 by ring]
+-    generalize (d * l + 4) ^ 2 = u at h' h₀
+-    generalize l * (l + 2) = t at h'
++    rw [show (d * l + 4) ^ 4 = ((d * l + 4) ^ 2) ^ 2 by ring,
++        show ((d + 1) * l + 4) ^ 4 = (((d + 1) * l + 4) ^ 2) ^ 2 by ring]
++    generalize (d * l + 4) ^ 2 = u at h h' h₀ ⊢
++    generalize ((d + 1) * l + 4) ^ 2 = w at h h' ⊢
++    generalize l * (l + 2) = t at h h' ⊢
+     have h₃ : t ≤ u * t := Nat.le_mul_of_pos_left t h₀
+-    rw [show (u + t) ^ 2 = u ^ 2 + 2 * (u * t) + t ^ 2 by ring, show 2 * 2 = 4 from rfl] at h'
++    rw [show (u + t) ^ 2 = u ^ 2 + 2 * (u * t) + t ^ 2 by ring] at h'
+     omega
+   calc w303549 w792482 d l g ≤ l ^ l * l * ((l + 1) * w792482 (d * l) g) :=
+         Nat.mul_le_mul_left _ ((Finset.sum_le_card_nsmul _ _ _ mono).trans (by simp))

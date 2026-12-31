@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use these formal-verification witnesses, statement-implication bridges, or engineering note, please cite this release."
+title: "Independent Transitive-Axiom Verification and Unconditional Top-Level Constant Tightening on Two Frontier Lean 4.34.1 Formalizations"
+type: software
+version: "1.0.0"
+date-released: "2026-12-31"
+authors:
+  - family-names: "Herbin"
+    given-names: "Timothy"
+    affiliation: "Scuba Research Collective"
+    orcid: "https://orcid.org/0009-0003-3707-1216"
+    email: "research@scubaresearchcollective.com"
+contact:
+  - name: "Scuba Research Collective (Technical & Research)"
+    email: "research@scubaresearchcollective.com"
+  - name: "Scuba Research Collective (Commercial Audits)"
+    email: "information@scubaresearchcollective.com"
+    website: "https://scubaresearchcollective.com/services"
+url: "https://scubaresearchcollective.com"
+license:
+  - MIT
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - Lean 4
+  - formal verification
+  - leanchecker
+  - lattice cryptography
+  - Diophantine approximation
+  - axiom audit

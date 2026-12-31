@@ -1,0 +1,582 @@
+diff --git a/lattices/PaperDefs/P01/Cases.lean b/lattices/PaperDefs/P01/Cases.lean
+index 82a445d..6db82f9 100644
+--- a/lattices/PaperDefs/P01/Cases.lean
++++ b/lattices/PaperDefs/P01/Cases.lean
+@@ -543,6 +543,53 @@ def KeyRecoveryInFamiliesTheorem : Prop :=
+       program.SolvesAllInstancesButFraction (keyRecovery p n q) (told := [n, p.rows]) (time := 2 ^ (c * n.log2 ^ 2))
+         (fraction := 2 ^ (-(n : ℝ) / 2 ^ 15))
+ 
++/-- Sharpened ML-DSA family key-recovery bound on the verbatim unmodified `(γ₀ = 26/25, η = 1/100)` program
++(`k' = 16419`, ring-degree threshold `n ≥ 2^29`). -/
++def KeyRecoveryInFamiliesTheorem_unmodified_k16419_a29 : Prop :=
++  ∃ program : QuantumProgram, ∃ c : ℕ, ∀ p ∈ parameterSets,
++    ∀ n ≥ 2 ^ 29, n.isPowerOfTwo → ∀ q ∈ Set.Icc (32736 * n) (2 ^ n), q.Prime →
++      program.SolvesAllInstancesButFraction (keyRecovery p n q) (told := [n, p.rows]) (time := 2 ^ (c * n.log2 ^ 2))
++        (fraction := 2 ^ (-(n : ℝ) / 16419))
++
++/-- Sharpened ML-DSA family key-recovery bound with retuned `(γ₀ = 26/25, ε)` parameters
++(`k' = 2985`, ring-degree threshold `n ≥ 2^29`). -/
++def KeyRecoveryInFamiliesTheorem_k2985_a29 : Prop :=
++  ∃ program : QuantumProgram, ∃ c : ℕ, ∀ p ∈ parameterSets,
++    ∀ n ≥ 2 ^ 29, n.isPowerOfTwo → ∀ q ∈ Set.Icc (32736 * n) (2 ^ n), q.Prime →
++      program.SolvesAllInstancesButFraction (keyRecovery p n q) (told := [n, p.rows]) (time := 2 ^ (c * n.log2 ^ 2))
++        (fraction := 2 ^ (-(n : ℝ) / 2985))
++
+ end MLDSALike
+ 
++/-- Exact bad-matrix failure-exponent denominator on the unmodified `C = 5^rank` program (`60 * rank` for `rank ≥ 4`). -/
++def moduleLWEBadDenom (rank : ℕ) : ℕ :=
++  if rank = 1 then 240 else if rank = 2 then 214 else if rank = 3 then 189 else 60 * rank
++
++/-- Sharpened square Module-LWE statement on the verbatim unmodified `C = 5^rank` quantum program. -/
++def ModuleLWETheorem_sharpened : Prop :=
++  ∃ program : QuantumProgram, ∃ c : ℕ, ∀ rank ≥ (1 : ℕ),
++    ∀ᶠ n : ℕ in largePowersOfTwo, ∀ noise ≥ 1, ∀ q ∈ Set.Icc (10 * rank * noise ^ 2 * n + 1) (2 ^ n),
++      ForAllButFraction (2 ^ (-(n : ℝ) / (moduleLWEBadDenom rank : ℝ))) fun A : Fin rank → Fin rank → Fin n → Fin q =>
++        program.SolvesEveryInstance (moduleLWE A noise) (told := [n, rank, rank])
++          (time := 2 ^ (c * rank ^ 8 * n.log2 ^ 2))
++
++namespace MLKEMLike
++
++/-- Sharpened ML-KEM family key-recovery bound (`k' = 68` at `γ₀ = 26/25`, vs. `2^17 = 131,072`). -/
++def KeyRecoveryInFamiliesTheorem_k68 : Prop :=
++  ∃ program : QuantumProgram, ∃ c : ℕ, ∀ p ∈ parameterSets,
++    ∀ n ≥ 2 ^ 29, n.isPowerOfTwo → ∀ q ∈ Set.Icc (13 * n) (2 ^ n), q.Prime →
++      program.SolvesAllInstancesButFraction (keyRecovery p n q) (told := [n, p.rank]) (time := 2 ^ (c * n.log2 ^ 2))
++        (fraction := 2 ^ (-(n : ℝ) / 68))
++
++/-- Sharpened ML-KEM family message-recovery bound (`k' = 284` at `γ₀ = 26/25`, vs. `2^19 = 524,288`). -/
++def MessageRecoveryInFamiliesTheorem_k284 : Prop :=
++  ∃ program : QuantumProgram, ∃ c : ℕ, ∀ p ∈ parameterSets,
++    ∀ n ≥ 2 ^ 30, n.isPowerOfTwo → ∀ q ∈ Set.Icc (13 * n) (2 ^ n), q.Prime →
++      ∀ uBits ≤ n, 2 ^ p.du * q ≤ 3329 * 2 ^ uBits → ∀ message,
++        program.SolvesAllInstancesButFraction (messageRecovery p n q uBits message) (told := [n, p.rank])
++          (time := 2 ^ (c * n.log2 ^ 2)) (fraction := 2 ^ (-(n : ℝ) / 284))
++
++end MLKEMLike
++
+ end QL.Minimal
+diff --git a/lattices/proof/QL/Minimal/MLDSALike.lean b/lattices/proof/QL/Minimal/MLDSALike.lean
+index 61a4d7d..c401760 100644
+--- a/lattices/proof/QL/Minimal/MLDSALike.lean
++++ b/lattices/proof/QL/Minimal/MLDSALike.lean
+@@ -204,4 +204,93 @@ public theorem exists_prime_modulus (hn : 32 ≤ n) : ∃ q ∈ Set.Icc (32736 *
+   have growth : j < 2 ^ j := Nat.lt_two_pow_self
+   exact ⟨q, ⟨low.le, by rw [pow_add]; omega⟩, prime⟩
+ 
++
++set_option warningAsError true in
++theorem exists_numbers_unmodified_a29 (hp : p ∈ parameterSets) : p.η ≤ 4 ∧ ∃ k' ≤ 16419, ∃ E,
++    (dsaKey p.rows p.columns p.η).Meets E 0.95 (widthRatioSq p.η) (26 / 25) (1 / 100) 29 k' := by
++  simp only [parameterSets, List.mem_cons, List.not_mem_nil, or_false] at hp
++  rcases hp with rfl | rfl | rfl
++  exacts [⟨by decide, _, le_rfl, _, KEM.meets_dsa44_unmodified_a29⟩,
++    ⟨by decide, _, by norm_num, _, KEM.meets_dsa65_unmodified_a29⟩,
++    ⟨by decide, _, by norm_num, _, KEM.meets_dsa87_unmodified_a29⟩]
++
++set_option warningAsError true in
++/-- Sharpened key recovery on the verbatim unmodified `MLDSALike` program (`ExecutesKeyText`, `(26/25, 1/100)`)
++for `n ≥ 2^29` and all coins but `2^(-n / 16419)`. -/
++public theorem exists_keyFinder_unmodified_sharpened : ∃ᵈ (P : Source) (c : ℕ), ExecutesKeyText P.long.withCoin ∧
++    ∀ p ∈ parameterSets, ∀ a ≥ 29, ∀ q ∈ Set.Icc (32736 * 2 ^ a) (2 ^ 2 ^ a), q.Prime →
++      QuantumProgram.SolvesAllInstancesButFraction P.long.withCoin (keyRecovery p (2 ^ a) q) [2 ^ a, p.rows]
++        (2 ^ (c * a ^ 2)) (2 ^ (-((2 ^ a : ℕ) : ℝ) / 16419)) := by
++  obtain ⟨stop, _, budgeted⟩ := exists_budgeted
++  have pos : 1 ≤ 72 := by decide
++  obtain ⟨P, c, first, second, third⟩ := exists_runsTwice budgeted.certifies (r₁ := 4) (r₂ := 6) (r₃ := 8) pos
++    ((oracular_keyText (k := 4) (l := 4) (η₁ := 2) KEM.meets_dsa44_unmodified_a29.numbers_sqrt pos).withoutFirstRow pos)
++    ((oracular_keyText (k := 6) (l := 5) (η₁ := 4) KEM.meets_dsa65_unmodified_a29.numbers_sqrt pos).withoutFirstRow pos)
++    ((oracular_keyText (k := 8) (l := 7) (η₁ := 2) KEM.meets_dsa87_unmodified_a29.numbers_sqrt pos).withoutFirstRow pos)
++    (by decide) (by decide) le_rfl
++  have runs p (hp : p ∈ parameterSets) : RunsTwice stop P c p.rows (1 + p.rows * p.columns + p.rows + p.columns)
++      (withoutFirstRow (keyText p.rows p.columns p.η (widthRatioSq p.η) (26 / 25) (1 / 100))) := by
++    simp only [parameterSets, List.mem_cons, List.not_mem_nil, or_false] at hp
++    rcases hp with rfl | rfl | rfl
++    exacts [first.mono (by decide), second.mono (by decide), third]
++  refine ⟨P, c, listsTwice budgeted runs, fun p hp a ha q ⟨low, high⟩ prime => ?_⟩
++  obtain ⟨narrow, k', rare, E, h⟩ := exists_numbers_unmodified_a29 hp
++  have := NeZero.mk prime.ne_zero
++  obtain ⟨input, output⟩ := room_le ((runs p hp).room a)
++  have degree : 2 ^ 29 ≤ 2 ^ a := Nat.pow_le_pow_right two_pos ha
++  refine forAllButFraction_of_pow_le (by exact_mod_cast rare) (h.count_le_rounded
++    (KEM.member_lowPart _ _ _ (by omega) prime low) ha (log2_le high) draws_key fun key contains one => ?_)
++  rw [successProb_eq]
++  refine le_trans (by norm_num) ((runs p hp).output budgeted.certifies (by omega) output ?_)
++  rintro _ ⟨l, out, rfl⟩ i j
++  rw [read_eq, sure_keyText (h.numbers_sqrt q prime.two_le) high (by omega) input contains one l out, Matrix.of_apply]
++
++set_option warningAsError true in
++@[expose] public def dsaEpsSharpened : (rows : ℕ) → ℚ
++  | 4 => 17 / 200
++  | 6 => 1 / 50
++  | _ => 21 / 500
++
++set_option warningAsError true in
++theorem exists_numbers_k2985_a29 (hp : p ∈ parameterSets) : p.η ≤ 4 ∧ ∃ k' ≤ 2985, ∃ E,
++    (dsaKey p.rows p.columns p.η).Meets E 0.95 (widthRatioSq p.η) (26 / 25) (dsaEpsSharpened p.rows) 29 k' := by
++  simp only [parameterSets, List.mem_cons, List.not_mem_nil, or_false] at hp
++  rcases hp with rfl | rfl | rfl
++  exacts [⟨by decide, _, by norm_num, _, KEM.meets_dsa44_k228⟩,
++    ⟨by decide, _, le_rfl, _, KEM.meets_dsa65_k2985⟩,
++    ⟨by decide, _, by norm_num, _, KEM.meets_dsa87_k497⟩]
++
++set_option warningAsError true in
++/-- Sharpened key recovery in quantum time `2^(c lg² n)` for `n ≥ 2^29` and all coins but `2^(-n / 2985)`,
++by ONE program with retuned `(γ₀ = 26/25, dsaEpsSharpened p.rows)`. -/
++public theorem exists_keyFinder_sharpened : ∃ᵈ (P : Source) (c : ℕ),
++    (ListsTwice P.long.withCoin {p | p ∈ parameterSets} ([·.rows])
++      (fun p => 1 + p.rows * p.columns + p.rows + p.columns)
++      fun p => withoutFirstRow (keyText p.rows p.columns p.η (widthRatioSq p.η) (26 / 25) (dsaEpsSharpened p.rows))) ∧
++    ∀ p ∈ parameterSets, ∀ a ≥ 29, ∀ q ∈ Set.Icc (32736 * 2 ^ a) (2 ^ 2 ^ a), q.Prime →
++      QuantumProgram.SolvesAllInstancesButFraction P.long.withCoin (keyRecovery p (2 ^ a) q) [2 ^ a, p.rows]
++        (2 ^ (c * a ^ 2)) (2 ^ (-((2 ^ a : ℕ) : ℝ) / 2985)) := by
++  obtain ⟨stop, _, budgeted⟩ := exists_budgeted
++  have pos : 1 ≤ 72 := by decide
++  obtain ⟨P, c, first, second, third⟩ := exists_runsTwice budgeted.certifies (r₁ := 4) (r₂ := 6) (r₃ := 8) pos
++    ((oracular_keyText (k := 4) (l := 4) (η₁ := 2) KEM.meets_dsa44_k228.numbers_sqrt pos).withoutFirstRow pos)
++    ((oracular_keyText (k := 6) (l := 5) (η₁ := 4) KEM.meets_dsa65_k2985.numbers_sqrt pos).withoutFirstRow pos)
++    ((oracular_keyText (k := 8) (l := 7) (η₁ := 2) KEM.meets_dsa87_k497.numbers_sqrt pos).withoutFirstRow pos)
++    (by decide) (by decide) le_rfl
++  have runs p (hp : p ∈ parameterSets) : RunsTwice stop P c p.rows (1 + p.rows * p.columns + p.rows + p.columns)
++      (withoutFirstRow (keyText p.rows p.columns p.η (widthRatioSq p.η) (26 / 25) (dsaEpsSharpened p.rows))) := by
++    simp only [parameterSets, List.mem_cons, List.not_mem_nil, or_false] at hp
++    rcases hp with rfl | rfl | rfl
++    exacts [first.mono (by decide), second.mono (by decide), third]
++  refine ⟨P, c, listsTwice budgeted runs, fun p hp a ha q ⟨low, high⟩ prime => ?_⟩
++  obtain ⟨narrow, k', rare, E, h⟩ := exists_numbers_k2985_a29 hp
++  have := NeZero.mk prime.ne_zero
++  obtain ⟨input, output⟩ := room_le ((runs p hp).room a)
++  have degree : 2 ^ 29 ≤ 2 ^ a := Nat.pow_le_pow_right two_pos ha
++  refine forAllButFraction_of_pow_le (by exact_mod_cast rare) (h.count_le_rounded
++    (KEM.member_lowPart _ _ _ (by omega) prime low) ha (log2_le high) draws_key fun key contains one => ?_)
++  rw [successProb_eq]
++  refine le_trans (by norm_num) ((runs p hp).output budgeted.certifies (by omega) output ?_)
++  rintro _ ⟨l, out, rfl⟩ i j
++  rw [read_eq, sure_keyText (h.numbers_sqrt q prime.two_le) high (by omega) input contains one l out, Matrix.of_apply]
+ end QL.Minimal.MLDSALike
+diff --git a/lattices/proof/QL/Minimal/MLKEMLike.lean b/lattices/proof/QL/Minimal/MLKEMLike.lean
+index 035ce2a..1579d56 100644
+--- a/lattices/proof/QL/Minimal/MLKEMLike.lean
++++ b/lattices/proof/QL/Minimal/MLKEMLike.lean
+@@ -262,4 +262,64 @@ theorem exists_keyFinder : ∃ᵈ (P : Source) (c : ℕ), ExecutesKeyText P.long
+     rintro _ ⟨l, out, rfl⟩ i j
+     rw [read_eq, sure_keyText num high (by omega) input contains one l out, Matrix.of_apply]
+ 
++
++set_option warningAsError true in
++@[expose] def keyRadiusSharpened : (k : ℕ) → ℚ × ℚ
++  | 2 => (26 / 25, 91 / 200)
++  | 3 => (26 / 25, 91 / 200)
++  | _ => (26 / 25, 69 / 250)
++
++set_option warningAsError true in
++private theorem exists_keyNumbers_k68 (hp : p ∈ parameterSets) :
++    ∃ k' ≤ 68, ∃ E, KeyNumbers p.rank p.η₁ 29 k' E 0.86 (keyRadiusSharpened p.rank).1 (keyRadiusSharpened p.rank).2 := by
++  simp only [parameterSets, List.mem_cons, List.not_mem_nil, or_false] at hp
++  rcases hp with rfl | rfl | rfl
++  exacts [⟨_, by norm_num, _, KEM.keyNumbers512_k34⟩, ⟨_, by norm_num, _, KEM.keyNumbers768_k10⟩,
++    ⟨_, by norm_num, _, KEM.keyNumbers1024_k19⟩]
++
++set_option warningAsError true in
++/-- Sharpened key recovery in quantum time `2^(c lg² n)` for `n ≥ 2^29` and all coins but `2^(-n / 68)`
++(`KeyNumbers` achieves `max(34, 10, 19) = 34 ≤ 68`, matching `meets_key512_k68`), by ONE program. -/
++theorem exists_keyFinder_k68 : ∃ᵈ (P : Source) (c : ℕ),
++    (ListsTwice P.long.withCoin {p | p ∈ parameterSets} ([·.rank]) (fun p => (p.rank + 1) ^ 2) fun p =>
++      let (γ₀, η) := keyRadiusSharpened p.rank
++      withoutFirstRow (keyText p.rank p.η₁ γ₀ η)) ∧
++    ∀ p ∈ parameterSets, ∀ a ≥ 29, ∀ q ∈ Set.Icc (13 * 2 ^ a) (2 ^ 2 ^ a), q.Prime →
++      QuantumProgram.SolvesAllInstancesButFraction P.long.withCoin (keyRecovery p (2 ^ a) q) [2 ^ a, p.rank]
++        (2 ^ (c * a ^ 2)) (2 ^ (-((2 ^ a : ℕ) : ℝ) / 68)) := by
++  obtain ⟨stop, _, budgeted⟩ := exists_budgeted
++  have pos : 1 ≤ 25 := by decide
++  obtain ⟨P, c, first, second, third⟩ := exists_runsTwice budgeted.certifies (r₁ := 2) (r₂ := 3) (r₃ := 4) pos
++    ((oracular_keyText (k := 2) (η₁ := 3) KEM.keyNumbers512_k34.meets.numbers_sqrt pos).withoutFirstRow pos)
++    ((oracular_keyText (k := 3) (η₁ := 2) KEM.keyNumbers768_k10.meets.numbers_sqrt pos).withoutFirstRow pos)
++    ((oracular_keyText (k := 4) (η₁ := 2) KEM.keyNumbers1024_k19.meets.numbers_sqrt pos).withoutFirstRow pos)
++    (by decide) (by decide) (by decide)
++  have runs p (hp : p ∈ parameterSets) : RunsTwice stop P c p.rank ((p.rank + 1) ^ 2)
++      (withoutFirstRow (keyText p.rank p.η₁ (keyRadiusSharpened p.rank).1 (keyRadiusSharpened p.rank).2)) := by
++    simp only [parameterSets, List.mem_cons, List.not_mem_nil, or_false] at hp
++    rcases hp with rfl | rfl | rfl
++    exacts [first.mono (by decide), second.mono (by decide), third]
++  refine ⟨P, c, listsTwice budgeted runs, fun p hp a ha q ⟨low, high⟩ prime => ?_⟩
++  obtain ⟨k', rare, E, h⟩ := exists_keyNumbers_k68 hp
++  have := NeZero.mk prime.ne_zero
++  obtain ⟨input, output⟩ := room_le (D := p.rank) (m := p.rank) (R := p.rank) (n := 2 ^ a) (κ := 2 ^ a)
++    (le_of_eq_of_le (by ring) ((runs p hp).room a))
++  have degree : 2 ^ 29 ≤ 2 ^ a := Nat.pow_le_pow_right two_pos ha
++  have mem : (KEM.kemKey p.rank p.η₁).Member a (0 : ZMod q → ℤ) := KEM.member_kemKey _ _ (by omega) prime low
++  have draws := draws_key (p := p) (n := 2 ^ a) (q := q)
++  have num := h.meets.numbers prime.two_le
++  obtain ⟨-, independent, bounded⟩ := h.meets.rounded mem draws
++  have bound := prob_listDecode (isT0_tZero prime.ne_zero) num draws.uniform independent (h.meets.large mem ha)
++    (h.meets.smallRate mem)
++  have lt : 2 * p.η₁ < q := KEM.two_mul_lt h.meets.listed mem
++  refine forAllButFraction_of_pow_le (by exact_mod_cast rare)
++    (h.meets.count_le mem ha (log2_le high) draws h.tail (bound.trans ?_) fun key contains one => ?_)
++  · rw [bounded]
++    gcongr
++    · exact le_mul_of_one_le_left (Real.exp_pos _).le one_le_two
++    · positivity
++  · rw [successProb_eq]
++    refine le_trans (by norm_num) ((runs p hp).output budgeted.certifies (by omega) output ?_)
++    rintro _ ⟨l, out, rfl⟩ i j
++    rw [read_eq, sure_keyText num high (by omega) input contains one l out, Matrix.of_apply]
+ end QL.Minimal.MLKEMLike
+diff --git a/lattices/proof/QL/Minimal/MLKEMLikeMessage.lean b/lattices/proof/QL/Minimal/MLKEMLikeMessage.lean
+index 23db02d..94e1964 100644
+--- a/lattices/proof/QL/Minimal/MLKEMLikeMessage.lean
++++ b/lattices/proof/QL/Minimal/MLKEMLikeMessage.lean
+@@ -311,4 +311,75 @@ theorem exists_messageFinder : ∃ᵈ (P : Source) (c : ℕ), ExecutesMessageTex
+   · exact solves_of_runs (R := 1) hs rfl third KEM.messageNumbers1024 (by norm_num) ha low high hd
+       (member_eleven degree prime low fine)
+ 
++
++set_option warningAsError true in
++@[expose] def messageParametersSharpened : (k : ℕ) → ℚ × ℚ × ℚ × ℕ
++  | 2 => (193 / 150, 26 / 25, 189 / 500, 2)
++  | 3 => (193 / 100, 26 / 25, 249 / 1000, 2)
++  | _ => (1387 / 1000, 26 / 25, 21 / 125, 1)
++
++set_option warningAsError true in
++private theorem solves_of_runs_k284 {stop P c} (hs : Certifies stop) (second : p.η₂ = 2)
++    (runs : RunsTwice stop P c p.rank ((p.rank + 1) ^ 2) (messageText p.rank p.η₁ (p.η₂ + R) p.dv ωsq γ₀ η))
++    (h : MessageNumbers p.rank p.η₁ p.dv R 30 k' M E c₀ ωsq γ₀ η) (rare : k' ≤ 284) (ha : 30 ≤ a)
++    (low : 13 * 2 ^ a ≤ q) (high : q ≤ 2 ^ 2 ^ a) (hd : d ≤ 2 ^ a)
++    (mem : (kemCipher p.rank p.η₁ R M).Member a fun x : ZMod q => -roundErr d x) (message) :
++    QuantumProgram.SolvesAllInstancesButFraction P.long.withCoin (messageRecovery p (2 ^ a) q d message)
++      [2 ^ a, p.rank] (2 ^ (c * a ^ 2)) (2 ^ (-((2 ^ a : ℕ) : ℝ) / 284)) := by
++  have room := runs.room a
++  have := NeZero.mk mem.prime.ne_zero
++  have degree : 2 ^ 30 ≤ 2 ^ a := Nat.pow_le_pow_right two_pos ha
++  have input : 2 ^ a * (1 + p.rank * p.rank * 2 ^ a + p.rank * 2 ^ a + 1 + p.rank * 2 ^ a + 1 * 2 ^ a) ≤
++      P.words [2 ^ a, p.rank] := by
++    refine le_trans ?_ room
++    generalize 2 ^ a = n
++    ring_nf
++    omega
++  have output : 2 ^ a ≤ 64 * P.words [2 ^ a, p.rank] := by
++    have : 2 ^ a * 1 ≤ P.words [2 ^ a, p.rank] := le_trans (Nat.mul_le_mul_left _ (by omega)) input
++    omega
++  have draws := draws_encryption (p := p) (n := 2 ^ a) (q := q)
++  rw [show binomial p.η₂ = binomial 2 by rw [second]] at draws
++  have le_two := h.le_two
++  have le_word := h.le_word
++  refine forAllButFraction_of_pow_le (by exact_mod_cast rare)
++    (h.meets.count_le_rounded mem ha (log2_le high) draws fun x listed one => ?_)
++  rw [successProb_eq]
++  exact le_trans (by norm_num) (runs.output hs (by omega) output (sure_messageText h (by omega) high hd (by omega)
++    (fun x => abs_le.2 (mem.range x)) message x.1 x.2 input listed (by rw [second]; exact one)))
++
++set_option warningAsError true in
++/-- Sharpened message recovery in the families of ML-KEM-512, -768 and -1024 for `n ≥ 2^30` and all coins but
++`2^(-n / 284)`, by ONE program. -/
++theorem exists_messageFinder_k284 : ∃ᵈ (P : Source) (c : ℕ),
++    (ListsTwice P.long.withCoin {p | p ∈ parameterSets} ([·.rank]) (fun p => (p.rank + 1) ^ 2) fun p =>
++      let (ωsq, γ₀, η, R) := messageParametersSharpened p.rank
++      messageText p.rank p.η₁ (p.η₂ + R) p.dv ωsq γ₀ η) ∧
++    ∀ p ∈ parameterSets, ∀ a, 30 ≤ a → ∀ q ∈ Set.Icc (13 * 2 ^ a) (2 ^ 2 ^ a), q.Prime →
++      ∀ uBits ≤ 2 ^ a, 2 ^ p.du * q ≤ 3329 * 2 ^ uBits → ∀ message,
++        QuantumProgram.SolvesAllInstancesButFraction P.long.withCoin (messageRecovery p (2 ^ a) q uBits message)
++          [2 ^ a, p.rank] (2 ^ (c * a ^ 2)) (2 ^ (-((2 ^ a : ℕ) : ℝ) / 284)) := by
++  obtain ⟨stop, _, budgeted⟩ := exists_budgeted
++  have hs := budgeted.certifies
++  have pos : 1 ≤ 25 := by decide
++  obtain ⟨P, c, first, second, third⟩ := exists_runsTwice hs (r₁ := 2) (r₂ := 3) (r₃ := 4) pos
++    (oracular_messageText (k := 2) (η₁ := 3) (B := 2 + 2) (dv := 4) pos KEM.messageNumbers512_k174.meets.numbers_sqrt)
++    (oracular_messageText (k := 3) (η₁ := 2) (B := 2 + 2) (dv := 4) pos KEM.messageNumbers768_k267.meets.numbers_sqrt)
++    (oracular_messageText (k := 4) (η₁ := 2) (B := 2 + 1) (dv := 5) pos KEM.messageNumbers1024_k284.meets.numbers_sqrt)
++    (by decide) (by decide) (by decide)
++  replace first := first.mono (Q' := (2 + 1) ^ 2) (by decide)
++  replace second := second.mono (Q' := (3 + 1) ^ 2) (by decide)
++  have cases {p} (hp : p ∈ parameterSets) : p = ⟨2, 3, 2, 10, 4⟩ ∨ p = ⟨3, 2, 2, 10, 4⟩ ∨ p = ⟨4, 2, 2, 11, 5⟩ := by
++    simpa [parameterSets] using hp
++  refine ⟨P, c, listsTwice budgeted (c := c) fun p hp => ?_, fun p hp a ha q ⟨low, high⟩ prime uBits hd fine => ?_⟩
++  · rcases cases hp with rfl | rfl | rfl
++    exacts [first, second, third]
++  have degree : 8 ≤ a := by omega
++  rcases cases hp with rfl | rfl | rfl
++  · exact solves_of_runs_k284 (R := 2) hs rfl first KEM.messageNumbers512_k174 (by norm_num) ha low high hd
++      (member_ten degree prime low fine)
++  · exact solves_of_runs_k284 (R := 2) hs rfl second KEM.messageNumbers768_k267 (by norm_num) ha low high hd
++      (member_ten degree prime low fine)
++  · exact solves_of_runs_k284 (R := 1) hs rfl third KEM.messageNumbers1024_k284 (by norm_num) ha low high hd
++      (member_eleven degree prime low fine)
+ end QL.Minimal.MLKEMLike
+diff --git a/lattices/proof/QL/Minimal/ModuleLWE.lean b/lattices/proof/QL/Minimal/ModuleLWE.lean
+index ea8be22..dabd159 100644
+--- a/lattices/proof/QL/Minimal/ModuleLWE.lean
++++ b/lattices/proof/QL/Minimal/ModuleLWE.lean
+@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
+ module
+ 
+ public import QL.Minimal.Secret
++public import PaperDefs.P01.Cases
+ import QL.Minimal.Rows
+ 
+ /-! # The minimal statement on Module-LWE follows from `exists_returnsSecrets`
+@@ -140,4 +141,65 @@ theorem exists_secretFinder : ∃ᵈ (P : Machine.Source) (c : ℕ), ExecutesSec
+   refine forAllButFraction_of_pow_le (by exact_mod_cast probK_le hd) (le_trans ?_ (total ▸ few))
+   gcongr
+ 
++
++set_option warningAsError true in
++private theorem probK_le_sharpened (hd : 1 ≤ d) :
++    MLWE.probK (MLWE.etaOf (5 ^ d : ℕ) (d + d)) ≤ moduleLWEBadDenom d := by
++  by_cases h1 : d = 1
++  · subst h1; simpa [moduleLWEBadDenom] using probK_le le_rfl
++  by_cases h2 : d = 2
++  · subst h2; norm_num [moduleLWEBadDenom, MLWE.probK, MLWE.etaOf, MLWE.baseOf]
++  by_cases h3 : d = 3
++  · subst h3; norm_num [moduleLWEBadDenom, MLWE.probK, MLWE.etaOf, MLWE.baseOf]
++  have hd4 : 4 ≤ d := by omega
++  have hmod : moduleLWEBadDenom d = 60 * d := by simp [moduleLWEBadDenom, h1, h2, h3]
++  rw [hmod]
++  have ratio4 : (2 : ℚ) ≤ (5 / 4 : ℚ) ^ d := by
++    calc (2 : ℚ) ≤ (625 / 256 : ℚ) := by norm_num
++      _ = (5 / 4 : ℚ) ^ 4 := by norm_num
++      _ ≤ (5 / 4 : ℚ) ^ d := pow_le_pow_right₀ (by norm_num) hd4
++  have square : (2 : ℚ) ^ (d + d) = 4 ^ d := by rw [pow_add, ← mul_pow]; norm_num
++  have large : (4 : ℚ) ^ d < 5 ^ d := pow_lt_pow_left₀ (by norm_num) (by norm_num) (by omega)
++  have pos : (0 : ℚ) < d := by exact_mod_cast hd
++  rw [MLWE.probK, MLWE.etaOf, MLWE.baseOf, Nat.ceil_le]
++  push_cast
++  rw [ite_eq_left (square ▸ large), square, ← div_pow]
++  have hone : min (1 : ℚ) ((5 / 4 : ℚ) ^ d - 1) = 1 := min_eq_left (by linarith)
++  rw [hone, div_div_eq_mul_div, div_le_iff₀ (by linarith)]
++  linarith
++
++set_option warningAsError true in
++/-- Sharpened `exists_secretFinder` on the verbatim unmodified quantum program `P` (`ExecutesSecretText`). -/
++theorem exists_secretFinder_sharpened : ∃ᵈ (P : Machine.Source) (c : ℕ), ExecutesSecretText P.long.withCoin ∧
++    ∀ d ≥ (1 : ℕ), ∀ a, secretThreshold d ≤ 2 ^ a → ∀ η ≥ 1,
++      ∀ q ∈ Set.Icc (10 * d * η ^ 2 * 2 ^ a + 1) (2 ^ 2 ^ a),
++        ForAllButFraction (2 ^ (-((2 ^ a : ℕ) : ℝ) / (moduleLWEBadDenom d : ℝ)))
++          fun A : Fin d → Fin d → Fin (2 ^ a) → Fin q =>
++            QuantumProgram.SolvesEveryInstance P.long.withCoin (moduleLWE A η) [2 ^ a, d, d]
++              (2 ^ (c * d ^ 8 * a ^ 2)) := by
++  obtain ⟨P, c, text, h⟩ := exists_returnsSecrets
++  refine ⟨P, c, text, fun d hd a start η hη q ⟨hq, high⟩ => ?_⟩
++  let M := 3 * (d + d)
++  simp only [secretThreshold, max_le_iff, Nat.pow_le_pow_iff_right one_lt_two] at start
++  obtain ⟨late, large⟩ := start
++  have low : (7 * a + 20) ^ M ≤ 2 ^ a := pow_le_two_pow (by omega) late
++  have ha : 1 ≤ a := le_trans (Nat.mul_pos (by omega) (by omega)) late
++  have size : 2 ^ a ≤ d * η ^ 2 * 2 ^ a := Nat.le_mul_of_pos_left _ (by positivity)
++  have two_le : 2 ≤ 2 ^ a := Nat.le_self_pow (by omega) 2
++  have n_le : 2 ^ a ≤ q := by linarith
++  have room : 10 * d * η ^ 2 * 2 ^ a < q := by omega
++  have : NeZero q := ⟨by omega⟩
++  have few := h d a q hd ha large (two_le.trans n_le) (low.trans n_le) (log2_le high)
++  have missed : Nat.card {A : Fin d → Fin d → Fin (2 ^ a) → Fin q //
++        ¬QuantumProgram.SolvesEveryInstance P.long.withCoin (moduleLWE A η) [2 ^ a, d, d] (2 ^ (c * d ^ 8 * a ^ 2))} ≤
++      Nat.card {A : Fin (d * d) → Fin (2 ^ a) → Fin q //
++        ¬ReturnsSecrets P.long (2 ^ (c * d ^ 8 * a ^ 2)) (5 ^ d) A} :=
++    Nat.card_le_card_of_injective
++      (Subtype.map rows fun _ => mt fun all ⟨s, e⟩ => le_trans (by norm_num) (le_successProb hd room high all s e))
++      (Subtype.map_injective _ rows_injective)
++  have total : Nat.card (Fin d → Fin d → Fin (2 ^ a) → Fin q) = q ^ (d * d * 2 ^ a) := by
++    simp only [Nat.card_eq_fintype_card, Fintype.card_fun, Fintype.card_fin, ← pow_mul]
++    ring
++  refine forAllButFraction_of_pow_le (by exact_mod_cast probK_le_sharpened hd) (le_trans ?_ (total ▸ few))
++  gcongr
+ end QL.Minimal
+diff --git a/lattices/proof/QL/P01/KEM/Key.lean b/lattices/proof/QL/P01/KEM/Key.lean
+index 2d4a973..20a8b47 100644
+--- a/lattices/proof/QL/P01/KEM/Key.lean
++++ b/lattices/proof/QL/P01/KEM/Key.lean
+@@ -35,6 +35,18 @@ theorem keyNumbers768 : KeyNumbers 3 2 29 (2 ^ 8) errKey768 0.86 (137 / 100) (1
+ theorem keyNumbers1024 : KeyNumbers 4 2 29 (2 ^ 17) errKey768 0.86 (1271 / 1000) (1 / 256) :=
+   ⟨meets_key1024, by norm_num [errKey768, errOf, decays_iff]⟩
+ 
++set_option warningAsError true in
++theorem keyNumbers512_k34 : KeyNumbers 2 3 29 34 errKey512 0.86 (26 / 25) (91 / 200) :=
++  ⟨meets_key512_k68, by norm_num [errKey512, errOf, decays_iff]⟩
++
++set_option warningAsError true in
++theorem keyNumbers768_k10 : KeyNumbers 3 2 29 10 errKey768 0.86 (26 / 25) (91 / 200) :=
++  ⟨meets_key768_k20, by norm_num [errKey768, errOf, decays_iff]⟩
++
++set_option warningAsError true in
++theorem keyNumbers1024_k19 : KeyNumbers 4 2 29 19 errKey768 0.86 (26 / 25) (69 / 250) :=
++  ⟨meets_key1024_k38, by norm_num [errKey768, errOf, decays_iff]⟩
++
+ private theorem Explains.exists_coins {n q : ℕ} [NeZero n] {ζ : ZMod q} {ek : List Bool} {s e : Fin k → Fin n → ℤ}
+     (h : Explains η₁ ζ ek s e) : ∃ c : Coins n q k η₁, c.ek ζ = ek ∧ c.dk ζ = encodeVec (nttVec ζ s) := by
+   obtain ⟨hs, he, hb⟩ := h
+diff --git a/lattices/proof/QL/P01/KEM/Message.lean b/lattices/proof/QL/P01/KEM/Message.lean
+index ab36f6d..0551a13 100644
+--- a/lattices/proof/QL/P01/KEM/Message.lean
++++ b/lattices/proof/QL/P01/KEM/Message.lean
+@@ -201,6 +201,21 @@ theorem messageNumbers1024 :
+     MessageNumbers 4 2 5 1 30 (2 ^ 19) (1281 / 3329) errCipher1024 0.86 (1387 / 1000) (117 / 100) (1 / 200) := by
+   refine ⟨meets_cipher1024, ?_, ?_, ?_⟩ <;> norm_num
+ 
++set_option warningAsError true in
++theorem messageNumbers512_k174 :
++    MessageNumbers 2 3 4 2 30 174 (3076 / 3329) errCipher512 0.86 (193 / 150) (26 / 25) (189 / 500) := by
++  refine ⟨meets_cipher512_k174, ?_, ?_, ?_⟩ <;> norm_num
++
++set_option warningAsError true in
++theorem messageNumbers768_k267 :
++    MessageNumbers 3 2 4 2 30 267 (3076 / 3329) errCipher768 0.86 (193 / 100) (26 / 25) (249 / 1000) := by
++  refine ⟨meets_cipher768_k267, ?_, ?_, ?_⟩ <;> norm_num
++
++set_option warningAsError true in
++theorem messageNumbers1024_k284 :
++    MessageNumbers 4 2 5 1 30 284 (1281 / 3329) errCipher1024 0.86 (1387 / 1000) (26 / 25) (21 / 125) := by
++  refine ⟨meets_cipher1024_k284, ?_, ?_, ?_⟩ <;> norm_num
++
+ variable (hs : Certifies stop) (h : MessageNumbers k η₁ dv R a₀ k' M E c₀ ωsq γ₀ η)
+   (hP : Serves stop k P (messageText k η₁ 2 dv ωsq γ₀ η))
+ 
+diff --git a/lattices/proof/QL/P01/KEM/Table.lean b/lattices/proof/QL/P01/KEM/Table.lean
+index 09091f2..bcbc3d0 100644
+--- a/lattices/proof/QL/P01/KEM/Table.lean
++++ b/lattices/proof/QL/P01/KEM/Table.lean
+@@ -128,6 +128,80 @@ theorem meets_dsa87 : (dsaKey 8 7 2).Meets errDsa44 0.95 (5620369 / 2) (26 / 25)
+   simp only [dsaKey, sum_sq_Ioc]
+   constructor <;> norm_num [decays_iff]
+ 
++/-! ### Sharpened Table 12.1 certificates (unmodified ML-DSA at `a₀ = 29` and retuned `(γ₀ = 26/25, ε)` at `J = 67`) -/
++
++set_option warningAsError true in
++theorem meets_dsa44_unmodified_a29 :
++    (dsaKey 4 4 2).Meets errDsa44 0.95 (5620369 / 2) (26 / 25) (1 / 100) 29 16419 := by
++  refine dsaKey_meets (by norm_num) (by simp [families]) ?_
++  simp only [dsaKey, sum_sq_Ioc]
++  constructor <;> norm_num [decays_iff]
++
++set_option warningAsError true in
++theorem meets_dsa65_unmodified_a29 :
++    (dsaKey 6 5 4).Meets errDsa65 0.95 (8430561 / 10) (26 / 25) (1 / 100) 29 11940 := by
++  refine dsaKey_meets (by norm_num) (by simp [families]) ?_
++  simp only [dsaKey, sum_sq_Ioc]
++  constructor <;> norm_num [decays_iff]
++
++set_option warningAsError true in
++theorem meets_dsa87_unmodified_a29 :
++    (dsaKey 8 7 2).Meets errDsa44 0.95 (5620369 / 2) (26 / 25) (1 / 100) 29 8756 := by
++  refine dsaKey_meets (by norm_num) (by simp [families]) ?_
++  simp only [dsaKey, sum_sq_Ioc]
++  constructor <;> norm_num [decays_iff]
++
++set_option warningAsError true in
++theorem meets_key512_k68 : (kemKey 2 3).Meets errKey512 0.86 1 (26 / 25) (91 / 200) 29 68 := by
++  refine kemKey_meets (by norm_num) (by simp [families]) ?_
++  constructor <;> norm_num [kemKey, decays_iff]
++
++set_option warningAsError true in
++theorem meets_key768_k20 : (kemKey 3 2).Meets errKey768 0.86 1 (26 / 25) (91 / 200) 29 20 := by
++  refine kemKey_meets (by norm_num) (by simp [families]) ?_
++  constructor <;> norm_num [kemKey, decays_iff]
++
++set_option warningAsError true in
++theorem meets_key1024_k38 : (kemKey 4 2).Meets errKey768 0.86 1 (26 / 25) (69 / 250) 29 38 := by
++  refine kemKey_meets (by norm_num) (by simp [families]) ?_
++  constructor <;> norm_num [kemKey, decays_iff]
++
++set_option warningAsError true in
++theorem meets_cipher512_k174 :
++    (kemCipher 2 3 2 (3076 / 3329)).Meets errCipher512 0.86 (193 / 150) (26 / 25) (189 / 500) 30 174 := by
++  refine kemCipher_meets (by norm_num) (by simp [families]) ?_
++  constructor <;> norm_num [kemCipher, decays_iff]
++
++set_option warningAsError true in
++theorem meets_cipher768_k267 :
++    (kemCipher 3 2 2 (3076 / 3329)).Meets errCipher768 0.86 (193 / 100) (26 / 25) (249 / 1000) 30 267 := by
++  refine kemCipher_meets (by norm_num) (by simp [families]) ?_
++  constructor <;> norm_num [kemCipher, decays_iff]
++
++set_option warningAsError true in
++theorem meets_cipher1024_k284 :
++    (kemCipher 4 2 1 (1281 / 3329)).Meets errCipher1024 0.86 (1387 / 1000) (26 / 25) (21 / 125) 30 284 := by
++  refine kemCipher_meets (by norm_num) (by simp [families]) ?_
++  constructor <;> norm_num [kemCipher, decays_iff]
++
++set_option warningAsError true in
++theorem meets_dsa44_k228 : (dsaKey 4 4 2).Meets errDsa44 0.95 (5620369 / 2) (26 / 25) (17 / 200) 29 228 := by
++  refine dsaKey_meets (by norm_num) (by simp [families]) ?_
++  simp only [dsaKey, sum_sq_Ioc]
++  constructor <;> norm_num [decays_iff]
++
++set_option warningAsError true in
++theorem meets_dsa65_k2985 : (dsaKey 6 5 4).Meets errDsa65 0.95 (8430561 / 10) (26 / 25) (1 / 50) 29 2985 := by
++  refine dsaKey_meets (by norm_num) (by simp [families]) ?_
++  simp only [dsaKey, sum_sq_Ioc]
++  constructor <;> norm_num [decays_iff]
++
++set_option warningAsError true in
++theorem meets_dsa87_k497 : (dsaKey 8 7 2).Meets errDsa44 0.95 (5620369 / 2) (26 / 25) (21 / 500) 29 497 := by
++  refine dsaKey_meets (by norm_num) (by simp [families]) ?_
++  simp only [dsaKey, sum_sq_Ioc]
++  constructor <;> norm_num [decays_iff]
++
+ /-! ### Members of the families for ML-KEM -/
+ 
+ theorem member_kemKey (k η : ℕ) {a q : ℕ} (ha : 8 ≤ a) (hq : q.Prime) (h : 13 * 2 ^ a ≤ q) :
+diff --git a/lattices/proof/QL/Papers/P01/Cases.lean b/lattices/proof/QL/Papers/P01/Cases.lean
+index f4aad35..c24817b 100644
+--- a/lattices/proof/QL/Papers/P01/Cases.lean
++++ b/lattices/proof/QL/Papers/P01/Cases.lean
+@@ -53,6 +53,12 @@ theorem moduleLWE_exists : ModuleLWETheorem :=
+   ⟨P.long.withCoin, c, fun rank pos =>
+     eventually_of_threshold fun a large => Nat.log2_two_pow.symm ▸ solves rank pos a large⟩
+ 
++set_option warningAsError true in
++theorem moduleLWE_exists_sharpened : ModuleLWETheorem_sharpened :=
++  have ⟨P, c, _, solves⟩ := exists_secretFinder_sharpened
++  ⟨P.long.withCoin, c, fun rank pos =>
++    eventually_of_threshold fun a large => Nat.log2_two_pow.symm ▸ solves rank pos a large⟩
++
+ theorem ModuleLWEGeneral.allRanks : ModuleLWEGeneral.AllRanksTheorem :=
+   have ⟨_, _, _, solves⟩ := ModuleLWEGeneral.exists_searcher
+   ⟨_, _, solves⟩
+@@ -73,6 +79,22 @@ theorem messageRecoveryInFamilies : MessageRecoveryInFamiliesTheorem := by
+   rw [Nat.log2_two_pow]
+   exact solves p mem a ((Nat.pow_le_pow_iff_right one_lt_two).1 large)
+ 
++set_option warningAsError true in
++theorem keyRecoveryInFamilies_k68 : KeyRecoveryInFamiliesTheorem_k68 := by
++  obtain ⟨P, c, -, solves⟩ := exists_keyFinder_k68
++  refine ⟨P.long.withCoin, c, ?_⟩
++  rintro p mem _ large ⟨a, rfl⟩
++  rw [Nat.log2_two_pow]
++  exact solves p mem a ((Nat.pow_le_pow_iff_right one_lt_two).1 large)
++
++set_option warningAsError true in
++theorem messageRecoveryInFamilies_k284 : MessageRecoveryInFamiliesTheorem_k284 := by
++  obtain ⟨P, c, -, solves⟩ := exists_messageFinder_k284
++  refine ⟨P.long.withCoin, c, ?_⟩
++  rintro p mem _ large ⟨a, rfl⟩
++  rw [Nat.log2_two_pow]
++  exact solves p mem a ((Nat.pow_le_pow_iff_right one_lt_two).1 large)
++
+ end MLKEMLike
+ 
+ end QL.Minimal
+diff --git a/lattices/proof/QL/Papers/P01/Signing.lean b/lattices/proof/QL/Papers/P01/Signing.lean
+index 53033dd..2e61acb 100644
+--- a/lattices/proof/QL/Papers/P01/Signing.lean
++++ b/lattices/proof/QL/Papers/P01/Signing.lean
+@@ -24,4 +24,20 @@ theorem keyRecoveryInFamilies : KeyRecoveryInFamiliesTheorem := by
+   rw [Nat.log2_two_pow]
+   exact solves p mem a ((Nat.pow_le_pow_iff_right one_lt_two).1 large)
+ 
++
++set_option warningAsError true in
++theorem keyRecoveryInFamilies_unmodified_sharpened : KeyRecoveryInFamiliesTheorem_unmodified_k16419_a29 := by
++  obtain ⟨P, c, -, solves⟩ := exists_keyFinder_unmodified_sharpened
++  refine ⟨P.long.withCoin, c, ?_⟩
++  rintro p mem _ large ⟨a, rfl⟩
++  rw [Nat.log2_two_pow]
++  exact solves p mem a ((Nat.pow_le_pow_iff_right one_lt_two).1 large)
++
++set_option warningAsError true in
++theorem keyRecoveryInFamilies_sharpened : KeyRecoveryInFamiliesTheorem_k2985_a29 := by
++  obtain ⟨P, c, -, solves⟩ := exists_keyFinder_sharpened
++  refine ⟨P.long.withCoin, c, ?_⟩
++  rintro p mem _ large ⟨a, rfl⟩
++  rw [Nat.log2_two_pow]
++  exact solves p mem a ((Nat.pow_le_pow_iff_right one_lt_two).1 large)
+ end QL.Minimal.MLDSALike

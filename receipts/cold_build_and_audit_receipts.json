@@ -1,0 +1,360 @@
+{
+  "schema": "scubarc.public_formal_math_audit_receipt.v2.3",
+  "generated_utc": "2026-12-31T01:45:00Z",
+  "toolchain": {
+    "lean_version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+    "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "sibling_leanchecker_required": true
+  },
+  "end_to_end_full_fresh_run_log_disclosure": {
+    "file": "receipts/full_verify_calling_card_run.log",
+    "bytes": 19967,
+    "sha256": "20407d8440298c058a885c3ffb16c115f7a40aa404234e4edb3937b351076f1a",
+    "classification": "offline_full_end_to_end_all_five_targets_leanchecker_fresh_verified",
+    "log_attribution_and_cone_equivalence": "Preserved v1.1.1 full 4-gate offline (unshare -n) 5/5 leanchecker --fresh execution log over 100% byte-identical .lean proof/bridge/checker modules (6/6) and byte-identical .patch overlays (2/2). Direct static-and-dynamic execution of v1.1.2's hardened .lean-only unified-diff target parser and character-level nested-block-comment pre+post import-graph scanner against anthropics/formal-math (6bb031d7ecd6f25331359cd20e5d4333f389da9b, 4,327 lattices .lean files) and MIT project-11 (3,435 stock .lean files) confirms 100% target reverse-cone identity: 22/22 Anthropic QL.Papers.P01.{Cases,Signing} target reverse-cone modules (0 modules outside the static 22-entry purge list; 77 total repo-wide reverse-cone modules including 55 out-of-cone sibling modules) and 1,302/1,302 MIT project-11 statement-cone reverse-dependent modules (0 symmetric difference; 1,306 total repo-wide purged modules).",
+    "dynamic_reverse_cone_verification_v1_1_2": {
+      "patch_parser_guards": [
+        "strips_optional_trailing_tab_timestamp_metadata",
+        "checks_both_minus_a_and_plus_b_unified_diff_headers",
+        "fails_closed_on_any_non_lean_build_or_config_file",
+        "fails_closed_on_zero_matched_lean_targets"
+      ],
+      "import_lexer_mode": "character_level_nested_block_comment_line_comment_and_string_literal_lexer_pre_union_post_patch",
+      "anthropics_lattices_total_lean_modules_scanned": 4327,
+      "anthropics_patched_lean_files": 10,
+      "anthropics_target_cone_dynamic_reverse_cone_count": 22,
+      "anthropics_target_cone_uncovered_by_static_22_count": 0,
+      "anthropics_target_cone_dynamic_reverse_cone_modules": [
+        "PaperDefs.P01.Cases",
+        "PaperDetails.P01.Cases",
+        "QL.Minimal.Compression",
+        "QL.Minimal.Executes",
+        "QL.Minimal.Lift",
+        "QL.Minimal.MLDSALike",
+        "QL.Minimal.MLKEMLike",
+        "QL.Minimal.MLKEMLikeMessage",
+        "QL.Minimal.ModuleLWE",
+        "QL.Minimal.ModuleLWEGeneral",
+        "QL.Minimal.ModuleSIS",
+        "QL.Minimal.Rotation",
+        "QL.Minimal.Rows",
+        "QL.Minimal.Secret",
+        "QL.Minimal.UnitVectorsFromGram",
+        "QL.Minimal.Units",
+        "QL.P01.KEM.Key",
+        "QL.P01.KEM.Message",
+        "QL.P01.KEM.Table",
+        "QL.Papers.P01.Cases",
+        "QL.Papers.P01.Signing",
+        "QLStatement.P01.Witnesses"
+      ],
+      "anthropics_repo_wide_reverse_cone_purged_count": 77,
+      "mit_project11_total_lean_modules_scanned": 3435,
+      "mit_project11_patched_lean_files": 53,
+      "mit_project11_post_patch_statement_cone_count": 3431,
+      "mit_project11_repo_wide_pre_union_post_reverse_cone_purged_count": 1306,
+      "mit_project11_statement_cone_freshly_compiled_reverse_cone_count": 1302,
+      "mit_project11_symmetric_difference_vs_v1_1_1_fresh_run": 0
+    },
+    "execution_isolation": "unshare -n env -i (network disabled, clean disposable worktrees/overlays, --require-original-archives)",
+    "build_and_warning_accounting": {
+      "is_cold_all_rebuild": false,
+      "is_upstream_warning_free": false,
+      "anthropics_base_cache_oleans_verified": 2433,
+      "anthropics_lake_total_jobs": 6938,
+      "anthropics_freshly_built_modules": 22,
+      "anthropics_unmodified_upstream_replayed_warning_modules": 16,
+      "anthropics_unmodified_upstream_replayed_warnings_count": 23,
+      "bridge_and_axiom_checkers_warning_as_error": true,
+      "mit_project11_base_cache_oleans_verified": 3434,
+      "mit_project11_statement_cone_modules": 3431,
+      "mit_project11_stock_source_files": 3435,
+      "mit_project11_unpatched_base_cone_oleans_retained": 2129,
+      "mit_project11_purged_and_freshly_compiled_reverse_cone_modules": 1302,
+      "mit_project11_patched_modules_in_reverse_cone": 53,
+      "mit_project11_unmodified_reverse_dependent_modules": 1249,
+      "mit_project11_core_statement_supplier_proved_warning_as_error_modules": 16,
+      "mit_project11_auxiliary_patched_warning_modules": 4,
+      "mit_project11_auxiliary_patched_warnings_count": 5,
+      "mit_project11_unmodified_upstream_warning_modules": 153,
+      "mit_project11_unmodified_upstream_warnings_count": 642,
+      "mit_project11_parallel_compile_workers": 3,
+      "mit_project11_solo_oom_retries": 0,
+      "mit_project11_reverse_cone_compile_elapsed_sec": 31111.7
+    },
+    "replay_and_provenance_scope": "Executed scripts/verify_calling_card.sh end-to-end offline (unshare -n env -i) with --require-original-archives. Verified source-tree pins (clean anthropics/formal-math git HEAD 6bb031d7ecd6f25331359cd20e5d4333f389da9b, clean mathlib/.git HEAD d13f23b723b8a846827a245b89c10fc7d3f11612, and all 3,435 MIT project-11 .lean files against mit_project11_stock_manifest.sha256), base-cache .olean SHA-256 provenance manifests (2,433 Anthropic .oleans and 3,434 MIT .oleans), and both reference archive digests (--anthropics-git-tar 8927432fe803fe9fc21ea427fa62b5b4084ce24a9c5e004b1c46739083dbdacf exported deterministically via git archive --format=tar 6bb031d7... and --mit-p11-tar-gz d2cef27a4339fd50c92153af5da89cd0a80a2a4b7ee61324eca3b7dd3fbc1d62 verified directly against original/Arithmetic_part11of14.tar.gz). Purged and rebuilt all 22 Anthropic reverse-cone modules over the base cache and all 1,302 MIT project-11 patch/reverse-cone modules over the 2,129 unpatched base cone .oleans, and executed full transitive leanchecker --fresh kernel replay (rc = 0) across all five targets: NarrowWaistAndLatticeConstantAudit (71.77s), QL.Papers.P01.Cases (1,753.44s), QL.Papers.P01.Signing (1,637.05s), AnthropicLatticesCasesBridge (1,727.47s), and MitProject11StatementBridge (3,807.55s)."
+  },
+  "standalone_constructive_audit": {
+    "module": "lean/NarrowWaistAndLatticeConstantAudit.lean",
+    "checker_module": "lean/CheckStandaloneAxioms.lean",
+    "scope_classification": "partial_standalone_companion_arithmetic_only_not_upstream_witness_replay",
+    "warning_as_error": true,
+    "declarations": 40,
+    "kernel_theorems": 28,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "classical_choice_hits": 0,
+    "sorryAx_hits": 0,
+    "compile_elapsed_sec": 2.04,
+    "compile_max_rss_kb": 481512,
+    "leanchecker_fresh_rc": 0,
+    "leanchecker_fresh_elapsed_sec": 71.77,
+    "leanchecker_fresh_max_rss_kb": 512456,
+    "axiom_check_elapsed_sec": 8.56,
+    "axiom_check_max_rss_kb": 1554496
+  },
+  "anthropics_formal_math_lattices_audit": {
+    "upstream_repo": "https://github.com/anthropics/formal-math",
+    "upstream_main_commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+    "reference_git_archive_tar_sha256": "8927432fe803fe9fc21ea427fa62b5b4084ce24a9c5e004b1c46739083dbdacf",
+    "provenance_verified_in_run": "git_checkout_head_6bb031d7ecd6f25331359cd20e5d4333f389da9b_plus_git_archive_tar_sha256_and_2433_olean_base_manifest",
+    "archive_tar_verified_by_script_when": "--anthropics-git-tar <path> (verified in this run with --require-original-archives)",
+    "lattices_merge_commit": "487d55985d80f85f6b749248c513ec43eae38336",
+    "patch_file": "patches/anthropics_formal_math_lattices_p01_tightening.patch",
+    "patch_sha256": "14e45d4011d5ae215884b4a00d4c59331465621ad97293967647c4b3d94c86ae",
+    "patch_git_apply_check_rc": 0,
+    "build_regime_in_run": "incremental_lake_build_over_manifest_verified_base_cache_not_cold_all",
+    "base_cache_oleans_verified": 2433,
+    "full_cone_lake_jobs": 6938,
+    "freshly_built_modules_in_run": 22,
+    "lake_build_elapsed_sec": 81.67,
+    "lake_build_max_rss_kb": 2285904,
+    "unmodified_upstream_replayed_warning_modules": 16,
+    "unmodified_upstream_replayed_warnings_count": 23,
+    "lake_global_warning_as_error": false,
+    "patched_decls_and_bridge_warning_as_error": true,
+    "cases_bridge_module": "lean/AnthropicLatticesCasesBridge.lean",
+    "cases_bridge_compile_elapsed_sec": 30.94,
+    "cases_bridge_compile_max_rss_kb": 5626656,
+    "axiom_checker_module": "lean/CheckAnthropicsWitnessAxioms.lean",
+    "axiom_checker_elapsed_sec": 13.63,
+    "axiom_checker_max_rss_kb": 6050140,
+    "discharged_top_level_theorems": [
+      {
+        "name": "QL.Minimal.moduleLWE_exists_sharpened",
+        "module": "QL.Papers.P01.Cases",
+        "proposition": "Crypto.ModuleLWETheorem_sharpened",
+        "program_regime": "verbatim_unmodified_program (ExecutesSecretText, C = 5^rank)",
+        "implies_stock_theorem": "FormalMathAudit.AnthropicLatticesBridge.moduleLWE_sharpened_implies_stock",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      },
+      {
+        "name": "QL.Minimal.MLDSALike.keyRecoveryInFamilies_unmodified_sharpened",
+        "module": "QL.Papers.P01.Signing",
+        "proposition": "Crypto.MLDSALike.KeyRecoveryInFamiliesTheorem_unmodified_k16419_a29",
+        "program_regime": "verbatim_unmodified_program (MLDSALike.ExecutesKeyText, gamma0 = 26/25, eta = 1/100)",
+        "implies_stock_theorem": "FormalMathAudit.AnthropicLatticesBridge.mldsa_key_unmodified_k16419_a29_implies_stock",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      },
+      {
+        "name": "QL.Minimal.MLKEMLike.keyRecoveryInFamilies_k68",
+        "module": "QL.Papers.P01.Cases",
+        "proposition": "Crypto.MLKEMLike.KeyRecoveryInFamiliesTheorem_k68",
+        "program_regime": "upstream_oracular_keyText_compiler_retuned (gamma0 = 26/25, eps in {91/200, 69/250})",
+        "implies_stock_theorem": "FormalMathAudit.AnthropicLatticesBridge.mlkem_key_k68_implies_stock",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      },
+      {
+        "name": "QL.Minimal.MLKEMLike.messageRecoveryInFamilies_k284",
+        "module": "QL.Papers.P01.Cases",
+        "proposition": "Crypto.MLKEMLike.MessageRecoveryInFamiliesTheorem_k284",
+        "program_regime": "upstream_oracular_messageText_compiler_retuned (gamma0 = 26/25, eps in {189/500, 249/1000, 21/125})",
+        "implies_stock_theorem": "FormalMathAudit.AnthropicLatticesBridge.mlkem_message_k284_implies_stock",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      },
+      {
+        "name": "QL.Minimal.MLDSALike.keyRecoveryInFamilies_sharpened",
+        "module": "QL.Papers.P01.Signing",
+        "proposition": "Crypto.MLDSALike.KeyRecoveryInFamiliesTheorem_k2985_a29",
+        "program_regime": "upstream_oracular_keyText_compiler_retuned (gamma0 = 26/25, eps in {17/200, 1/50, 21/500})",
+        "implies_stock_theorem": "FormalMathAudit.AnthropicLatticesBridge.mldsa_key_k2985_a29_implies_stock",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      },
+      {
+        "name": "FormalMathAudit.AnthropicLatticesBridge.all_sharpened_and_stock_cases_proved_unconditionally",
+        "module": "AnthropicLatticesCasesBridge",
+        "proposition": "conjunction_of_all_5_sharpened_and_4_stock_PaperDefs_P01_Cases_propositions",
+        "program_regime": "zero_hypothesis_top_level_bridge",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      }
+    ],
+    "leanchecker_fresh": {
+      "QL.Papers.P01.Cases": {
+        "mode": "--fresh (full transitive 6,937-module environment kernel replay)",
+        "rc": 0,
+        "elapsed_sec": 1753.44,
+        "max_rss_kb": 6331644
+      },
+      "QL.Papers.P01.Signing": {
+        "mode": "--fresh (full transitive environment kernel replay)",
+        "rc": 0,
+        "elapsed_sec": 1637.05,
+        "max_rss_kb": 6220460
+      },
+      "AnthropicLatticesCasesBridge": {
+        "mode": "--fresh (full transitive Cases + Signing + Bridge environment kernel replay)",
+        "rc": 0,
+        "elapsed_sec": 1727.47,
+        "max_rss_kb": 6279932
+      }
+    }
+  },
+  "mit_project_11_verification": {
+    "upstream_archive_repo": "https://github.com/AndrewVSutherland/alpoge-anon-claude",
+    "upstream_archive_commit": "d4095ece07abc1a29b3b774a14932f72dc158b13",
+    "upstream_project11_tarball": "original/Arithmetic_part11of14.tar.gz",
+    "reference_project11_tarball_sha256": "d2cef27a4339fd50c92153af5da89cd0a80a2a4b7ee61324eca3b7dd3fbc1d62",
+    "provenance_verified_in_run": "3435_stock_lean_files_verified_against_mit_project11_stock_manifest_plus_part11of14_tar_gz_and_3434_olean_base_manifest",
+    "archive_tar_gz_verified_by_script_when": "--mit-p11-tar-gz <path> (verified in this run with --require-original-archives)",
+    "upstream_all_14_arithmetic_tarballs_sha256": {
+      "Arithmetic_part1of14.tar.gz": "da4b01cfbdbbf320fd141933a33f5334154f95b62f0b72a9c8f19d246fbb6180",
+      "Arithmetic_part2of14.tar.gz": "a21c642f909036f3fac05939bd00107906876ef12da9418b71fd67f7151eebbf",
+      "Arithmetic_part3of14.tar.gz": "4ce776c7c7aa7874e4425d5743c053ffdbe333d9acdfe96e3aad317213ca82ac",
+      "Arithmetic_part4of14.tar.gz": "2643141a539f1c9f9d21b97081d998a94dd85813c9edccdcc083c35690f131ef",
+      "Arithmetic_part5of14.tar.gz": "4babb6295a00d8ff4cfefddf096520d65634ef1d2355ed2f6ebe92f8b182b61a",
+      "Arithmetic_part6of14.tar.gz": "a815d8d127bf509d214a280e3ea23ef8b2837ab097872fd6442f25d440bde2cb",
+      "Arithmetic_part7of14.tar.gz": "cc06dc1c962f630d2ba1e245543e52f4e15fc0015298c1797317c3977b692ea5",
+      "Arithmetic_part8of14.tar.gz": "0cd3c09281effb05278b92b1b5ba99eac6683aa2649873fc8d4794abb8aabc2a",
+      "Arithmetic_part9of14.tar.gz": "2b7d50fa5566b997136edb1049bc09c027391863e7e8e3134dc9ff9fe72cd6db",
+      "Arithmetic_part10of14.tar.gz": "2806b4b5ab3f7917e134ec6f0e3a9e38f3cd87bc96474a455afed7efe46a40bc",
+      "Arithmetic_part11of14.tar.gz": "d2cef27a4339fd50c92153af5da89cd0a80a2a4b7ee61324eca3b7dd3fbc1d62",
+      "Arithmetic_part12of14.tar.gz": "824760f2607481c851d00aa8c5c52718ac53d715400694bda23120e6219d9334",
+      "Arithmetic_part13of14.tar.gz": "5ceffdf3e88272b03279575cdaa49d3f1ca27f0e8f9e2b16728a29fc29d44082",
+      "Arithmetic_part14of14.tar.gz": "9b63fb31bda2ae4f7b75dc930bd2264aeda842e34a2d6317429a74ce0baec8d8"
+    },
+    "stock_file_count": 3435,
+    "stock_manifest_file": "receipts/mit_project11_stock_manifest.sha256",
+    "stock_manifest_sha256": "81b9a5b633d3738f3076d5db208e8c39ed5e77eae53daef264a70852fae99359",
+    "patch_file": "patches/p11_r5_carry_pump_tightening.patch",
+    "patch_sha256": "fc57e60b867f386ce81d17901c4de64283ba9c76d08fd6b917afa858a6ace480",
+    "build_regime_in_run": "full_1302_module_patch_reverse_cone_fresh_recompile_over_2129_unpatched_base_oleans_plus_full_transitive_leanchecker_fresh",
+    "base_cache_oleans_verified": 3434,
+    "statement_cone_modules": 3431,
+    "unpatched_base_cone_oleans_retained": 2129,
+    "freshly_compiled_reverse_cone_modules_in_run": 1302,
+    "patched_modules_in_reverse_cone": 53,
+    "unmodified_reverse_dependent_modules": 1249,
+    "parallel_compile_workers": 3,
+    "solo_oom_retries": 0,
+    "reverse_cone_compile_elapsed_sec": 31111.7,
+    "core_16_statement_supplier_proved_warning_as_error": true,
+    "bridge_and_axiom_checker_warning_as_error": true,
+    "auxiliary_patched_warning_modules": {
+      "P.M54950": 2,
+      "P.M64457": 1,
+      "P.M74499": 1,
+      "P.M86123": 1
+    },
+    "unmodified_upstream_reverse_cone_warning_modules_count": 153,
+    "unmodified_upstream_reverse_cone_warnings_count": 642,
+    "statement_bridge_module": "lean/MitProject11StatementBridge.lean",
+    "statement_bridge_compile_elapsed_sec": 13.88,
+    "statement_bridge_compile_max_rss_kb": 6622060,
+    "axiom_checker_module": "lean/CheckMitP11WitnessAxioms.lean",
+    "axiom_checker_elapsed_sec": 273.78,
+    "axiom_checker_max_rss_kb": 5763280,
+    "discharged_top_level_theorems": [
+      {
+        "name": "w072955.w765667",
+        "module": "Statements.AbcInequalityRationalsProved",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      },
+      {
+        "name": "w193900.w765667",
+        "module": "Statements.ClassGroupsAndFieldsProved",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      },
+      {
+        "name": "w363960.w765667",
+        "module": "Statements.MordellPlaneCurvesProved",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      },
+      {
+        "name": "w310549.w765667",
+        "module": "Statements.EffectiveRothProved",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      },
+      {
+        "name": "w546447.w765667",
+        "module": "Statements.EffectiveSubspaceProved",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      },
+      {
+        "name": "MitProject11StatementBridge.all_five_stock_project11_statements_proved",
+        "module": "MitProject11StatementBridge",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "sorryAx_hits": 0
+      }
+    ],
+    "leanchecker_fresh": {
+      "MitProject11StatementBridge": {
+        "mode": "--fresh (full transitive 3,432-module + Mathlib cone kernel replay)",
+        "rc": 0,
+        "elapsed_sec": 3807.55,
+        "max_rss_kb": 6105644
+      }
+    }
+  }
+}

@@ -1,0 +1,217 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.64in,top=0.56in,bottom=0.58in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\hypersetup{
+  pdfauthor={Timothy Herbin (Scuba Research Collective)},
+  pdftitle={Independent Transitive-Axiom Verification and Unconditional Top-Level Constant Tightening on Two Frontier Lean 4.34.1 Formalizations},
+  pdfsubject={Lean 4.34.1 Formal Verification Engineering Note (v1.0.0)},
+  pdfcreator={LaTeX with hyperref},
+  pdfproducer={pdfTeX}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.1pt}
+\setlength{\leftmargini}{1.35em}
+\emergencystretch=1.8em
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.15ex \@plus -0.25ex \@minus -0.15ex}{0.45ex \@plus 0.1ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-0.9ex \@plus -0.2ex \@minus -0.1ex}{0.3ex \@plus 0.1ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\title{\vspace{-1.75em}\textbf{Independent Transitive-Axiom Verification and Unconditional Top-Level Constant Tightening on Two Frontier Lean~4.34.1 Formalizations}\\
+{\normalsize\normalfont\textit{Offline \texttt{leanchecker -{}-fresh} Kernel-Replay \& Pinned Base-Cache Reverse-Cone Verification Receipts (\texttt{v1.0.0})}}\vspace{-0.55em}}
+\author{\textbf{Timothy Herbin} --- \emph{Scuba Research Collective} \quad (\href{https://orcid.org/0009-0003-3707-1216}{ORCID: 0009-0003-3707-1216})\\
+{\small Technical \& Research: \texttt{research@scubaresearchcollective.com}}\\
+{\small Commercial Audits: \texttt{information@scubaresearchcollective.com} $\cdot$ \url{https://scubaresearchcollective.com/services}}\vspace{-0.55em}}
+\date{December 31, 2026\vspace{-1.15em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+\vspace{-0.35em}
+Recent large-scale Lean~4.34.1 developments---including Anthropic's quantum word-RAM lattice formalization (\path{anthropics/formal-math/lattices}, commit \texttt{6bb031d7ec}, $4{,}327$ stock \texttt{.lean} files under \texttt{lattices/} [+$1$ local audit bridge module $= 4{,}328$ modules]) and the public MIT \texttt{project-11} Diophantine approximation archive of Alp\"oge, Anonymous, and Claude ($3{,}435$ stock \texttt{.lean} files, archived by A.~V.~Sutherland at commit \texttt{d4095ece07})---demonstrate that multi-thousand-module research developments can be machine-checked end-to-end against Mathlib (\texttt{d13f23b7}). In this collegial engineering note, we report offline \texttt{leanchecker -\/-fresh} kernel-replay and pinned base-cache reverse-cone verification receipts in which every sharpened statement is \emph{unconditionally discharged} as a compiled top-level theorem and formally proven to imply the verbatim upstream theorem statement (\texttt{-DwarningAsError=true} is enforced on all local audit/bridge declarations while unmodified/auxiliary upstream reverse-cone modules retain upstream warning settings: $23$ warnings across $16$ unmodified Anthropic modules; $642$ across $153$ unmodified + $5$ across $4$ auxiliary MIT modules). First, in \path{anthropics/formal-math/lattices} (\path{QL/Papers/P01/Cases.lean} and \path{Signing.lean}), complementary to Komissarov's step-bound exponent reduction ($\mathrm{rank}^8 \to \mathrm{rank}^4$, Issue~\#70), we prove on the \emph{verbatim unmodified} quantum program ($C=5^d$) that the bad-matrix failure-exponent denominator in \texttt{ModuleLWETheorem} tightens from $240\,\mathrm{rank}$ to $60\,\mathrm{rank}$ for all $\mathrm{rank}\ge 4$ ($4.00\times$; $214$ at $\mathrm{rank}=2$, $189$ at $\mathrm{rank}=3$) while the modulus floor drops from $11\,\mathrm{rank}\cdot\mathrm{noise}^2 n$ to $10\,\mathrm{rank}\cdot\mathrm{noise}^2 n + 1$, and that the unmodified \texttt{MLDSALike} program ($\gamma_0=26/25, \eta=1/100$) satisfies $n \ge 2^{29}$ with denominator $k'=16{,}419$ vs.\ $2^{15}=32{,}768$ at $2^{30}$ ($1.996\times$ [${\sim}2.00\times$]). Separately, specializing the upstream \texttt{oracular\_\allowbreak keyText} and \texttt{oracular\_\allowbreak messageText} compiler at retuned $(\gamma_0 = 26/25, \varepsilon)$ tuples discharges family theorems with denominators $k'=68$ ($1{,}927.5\times$ vs.\ $2^{17}$), $k'=284$ ($1{,}846.1\times$ vs.\ $2^{19}$), and $k'=2{,}985$ at $n \ge 2^{29}$ ($10.98\times$ vs.\ $2^{15}$). Second, across MIT \texttt{project-11} ($3{,}431$ statement-cone modules), unpadding Witt carry-pump envelopes tightens all five exported \path{Statements/*Proved} theorems---reducing \texttt{EffectiveRoth}'s outer threshold exponent constant from $2^{64}$ to $2^{56}$ ($256\times$) and \texttt{MordellPlaneCurves}'s height exponent constant from $4\times 10^{16}$ to $433\times 10^{13}$ ($9.24\times$)---verified via \texttt{leanchecker -\/-fresh} and a stock-statement implication bridge.
+\vspace{-0.4em}
+\end{abstract}
+
+\section{Introduction, Pinned Upstream Provenance, and Audit Methodology}
+The December 2026 wave of machine-checked mathematical releases marks a major milestone in formal methods. In \path{anthropics/formal-math} (pinned main-branch commit \texttt{6bb031d7ecd6\allowbreak f25331359cd2\allowbreak 0e5d4333f389\allowbreak da9b}, reference \texttt{git archive} SHA-256 \texttt{8927432fe803...}; $4{,}327$ stock \texttt{.lean} files under \texttt{lattices/} [+$1$ local audit bridge module $= 4{,}328$ modules])~\cite{anthropic2026formal}, Anthropic formalized $132$ main theorems across four lattice cryptography and quantum algorithm manuscripts over a $1{,}000$-line quantum word-RAM model (\texttt{CryptoDefs/}), checked by \texttt{Comparator} and \texttt{nanoda}~\cite{comparator2026}. Concurrently, Alp\"oge, Anonymous, and Claude, with public archival distribution by A.~V.~Sutherland (\path{AndrewVSutherland/alpoge-anon-claude}, commit \texttt{d4095ece07ab\allowbreak c1a29b3b774a\allowbreak 14932f72dc15\allowbreak 8b13})~\cite{alpoge2026mit}, released $14$ archives including \texttt{project-11} ($3{,}435$ stock \texttt{.lean} files pinned by manifest SHA-256 \texttt{81b9a5b633d3...}, reference archive \path{Arithmetic_part11of14.tar.gz} SHA-256 \texttt{d2cef27a4339...}). Specifically, commit \texttt{6bb031d7} follows Anthropic's \texttt{lattices/} merge commit \texttt{487d5598} (referenced in Issue~\#70 and mirrors), \texttt{d4095ece} distributes the exact same \texttt{project-11} archive and $3{,}435$-file manifest as alternate mirror commit \texttt{91ea0fd9}, and \texttt{v1.1.1} inside \path{receipts/full_verify_calling_card_run.log} is the preserved internal pre-release verification tag over byte-identical \texttt{.lean} proofs and \texttt{.patch} overlays for this \texttt{v1.0.0} initial public release. Full credit for the mathematical breakthroughs, underlying algorithms, and primary Lean formalizations belongs to the upstream authors.
+
+Once a multi-thousand-module development passes initial kernel verification, formal-methods auditors examine two distinct engineering questions without altering the underlying mathematical architecture:
+\begin{enumerate}\setlength{\itemsep}{0.8pt}\setlength{\topsep}{1.2pt}
+  \item \textbf{End-to-End Witness Discharge \& Independent Kernel Replay:} When an intermediate constant is tightened, does the patched reverse-dependency cone recompile over manifest-pinned base caches under \texttt{Lean~4.34.1} (\texttt{5045d005}, Mathlib \texttt{d13f23b7}) to an \emph{unconditional} top-level theorem (zero assumed hypotheses, zero \texttt{sorryAx}, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}), pass \texttt{leanchecker -\/-fresh}, and formally imply the verbatim published proposition?
+  \item \textbf{Unmodified-Program / Fixed-DAG Slack (Table~\ref{tab:summary1a}) vs.\ Compiler-Retuned Specializations (Table~\ref{tab:summary1b}):} How much formalized denominator or threshold slack can be removed on the \emph{verbatim unmodified} program and proof DAG versus by specializing compile-time rational parameters $(\gamma_0, \varepsilon)$ in Anthropic's \texttt{oracular\_*Text} circuit compiler?
+\end{enumerate}
+
+{\renewcommand{\thetable}{1A}\renewcommand{\theHtable}{1A}%
+\begin{table}[!ht]
+\centering
+\vspace{-0.25em}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Discharged Top-Level Theorem} & \textbf{Unmodified Program / Fixed-DAG Regime} & \textbf{Upstream Constant} & \textbf{Discharged Constant} & \textbf{Ratio} \\
+\midrule
+\texttt{QL.Minimal.moduleLWE\_exists\_sharpened} & Verbatim unmodified ($C=5^{\mathrm{rank}}$) & Denom.\ $240\,\mathrm{rank}$ ($d\ge 4$) & Denom.\ $60\,\mathrm{rank}$ ($214,189$ at $2,3$) & $4.00\times$ \\
+\texttt{QL.Minimal.moduleLWE\_exists\_sharpened} & Verbatim unmodified ($C=5^{\mathrm{rank}}$) & Floor $11\,\mathrm{rank}\cdot\mathrm{noise}^2 n$ & Floor $10\,\mathrm{rank}\cdot\mathrm{noise}^2 n + 1$ & $1.10\times$ \\
+\texttt{MLDSALike.keyRecovery\allowbreak InFamilies\_unmodified\_sharpened} & Verbatim unmodified ($\gamma_0=\tfrac{26}{25},\eta=\tfrac{1}{100}$) & $k'=2^{15}=32{,}768$, $n\ge 2^{30}$ & $k'=16{,}419$, $n\ge 2^{29}$ & $1.996\times$ (${\sim}2.00\times$) / $2\times$ \\
+MIT \texttt{project-11}: \texttt{EffectiveRothProved} & Fixed-DAG carry-pump ($3{,}431$ cone mods) & Outer exp.\ $2^{64}$ in threshold & Outer exp.\ $2^{56}$ (\texttt{leanchecker -\/-fresh}) & $256\times$ \\
+MIT \texttt{project-11}: \texttt{MordellPlaneCurvesProved} & Fixed-DAG carry-pump ($3{,}431$ cone mods) & Exp.\ $4\times 10^{16}[K:\mathbb{Q}]$ & Exp.\ $433\times 10^{13}[K:\mathbb{Q}]$ & $9.24\times$ \\
+MIT \texttt{project-11}: \texttt{Abc} / \texttt{Subspace} / \texttt{ClassGroups} & Fixed-DAG carry-pump ($3{,}431$ cone mods) & $12n{+}90$; $3n{+}70$; $(g{+}2)^{27}$ & $12n{+}85$; $3n{+}63$; $(g{+}2)^{25}$ & All $5$ roots \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{-0.3em}
+\caption{\textbf{Unmodified-Program / Fixed-DAG Proof Constant Sharpenings} (\texttt{Lean~4.34.1}, \texttt{sorryAx = 0}; $32{,}768 / 16{,}419 = 1.9957\times$).}
+\label{tab:summary1a}
+\vspace{-0.45em}
+\end{table}}
+
+{\renewcommand{\thetable}{1B}\renewcommand{\theHtable}{1B}%
+\begin{table}[!ht]
+\centering
+\vspace{-0.2em}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Discharged Top-Level Theorem} & \textbf{Parameter-Retuned Compiler Specialization} & \textbf{Upstream Constant} & \textbf{Discharged Constant} & \textbf{Ratio} \\
+\midrule
+\texttt{MLKEMLike.\allowbreak keyRecovery\allowbreak InFamilies\_\allowbreak k68} & \texttt{oracular\_\allowbreak keyText}, retuned $(\gamma_0=\tfrac{26}{25},\varepsilon \in \{\tfrac{91}{200},\tfrac{69}{250}\})$ & $k'=2^{17}=131{,}072$ ($n\ge 2^{29}$) & $k'=68$ (\texttt{Meets} $\max(68,20,38)$) & $1{,}927.5\times$ \\
+\texttt{MLKEMLike.\allowbreak messageRecovery\allowbreak InFamilies\_\allowbreak k284} & \texttt{oracular\_\allowbreak messageText}, retuned $(\gamma_0=\tfrac{26}{25},\varepsilon \in \{\tfrac{189}{500},\tfrac{249}{1000},\tfrac{21}{125}\})$ & $k'=2^{19}=524{,}288$ ($n\ge 2^{30}$) & $k'=284$ ($\max(174,267,284)$) & $1{,}846.1\times$ \\
+\texttt{MLDSALike.\allowbreak keyRecovery\allowbreak InFamilies\_\allowbreak sharpened} & \texttt{oracular\_\allowbreak keyText}, retuned $(\gamma_0=\tfrac{26}{25},\varepsilon \in \{\tfrac{17}{200},\tfrac{1}{50},\tfrac{21}{500}\})$ & $k'=2^{15}=32{,}768$, $n\ge 2^{30}$ & $k'=2{,}985$, $n\ge 2^{29}$ & $10.98\times$ / $2\times$ \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{-0.3em}
+\caption{\textbf{Parameter-Retuned Formal Compiler Specializations} ($k=68$, $k=284$, retuned \texttt{MLDSALike}). All ratios in Tables~\ref{tab:summary1a}--\ref{tab:summary1b} compare formalized failure-exponent denominators or threshold/exponent constants (not runtime or practical $n=256$ cryptographic security).}
+\label{tab:summary1b}
+\vspace{-0.55em}
+\end{table}}
+\setcounter{table}{1}
+
+\section{Unconditional Top-Level Witness Tightening in \texttt{anthropics/formal-math/lattices}}
+
+\subsection{Relationship to Issue \texttt{\#70} and Verbatim-Program Tightening of \texttt{ModuleLWETheorem}}
+Both codebases share toolchain \path{leanprover/lean4:v4.34.1}~\cite{moura2021lean4} and Mathlib \texttt{d13f23b7}~\cite{mathlib2020}. In \path{anthropics/formal-math/lattices}, prior work by Komissarov (\path{anthropics/formal-math#70})~\cite{komissarov2026rank4} observed that avoiding an algebraic expansion in \path{QL/Minimal/ToldDegree.lean} (line~50) reduces the \emph{step-count} exponent in \texttt{ModuleLWETheorem} and \texttt{ModuleSISTheorem} from $\mathrm{rank}^8$ to $\mathrm{rank}^4$. Complementarily, inspecting the failure-fraction and modulus-floor proof in \path{proof/QL/Minimal/ModuleLWE.lean} reveals two tightenings that hold on the \emph{verbatim unmodified} quantum program (\texttt{ExecutesSecretText P.long.withCoin} at $C = 5^d$):
+\begin{itemize}\setlength{\itemsep}{0.8pt}\setlength{\topsep}{1.2pt}
+  \item \textbf{Piecewise saturation of $\eta(5^d, 2d)$:} In \path{QLStatement/P01/Text/Two/Keys.lean} (line~24) and \path{EndNumbers.lean} (line~101), the list-decoding margin at $C = 5^d$ and lattice rank $k = 2d$ ($\mathrm{baseOf}(5^d, 2d) = 2$ since $4^d < 5^d$) is
+  \[
+    \eta(5^d, 2d) \;=\; \frac{\min\!\bigl(1,\; (5/4)^d - 1\bigr)}{6d},
+    \qquad
+    \mathrm{probK}\bigl(\eta(5^d, 2d)\bigr) \;=\; \left\lceil \frac{10}{\eta(5^d, 2d)} \right\rceil.
+  \]
+  Upstream \texttt{probK\_le} (\texttt{ModuleLWE.lean:79}) lower-bounds $(5/4)^d - 1 \ge 1/4$ from $d=1$, giving $\mathrm{probK} \le 240d$. Direct evaluation gives $\mathrm{probK} = 214$ at $d=2$ ($480/214 \approx 2.24\times$), $\mathrm{probK} = 189$ at $d=3$ ($720/189 \approx 3.81\times$), and for \emph{every} $d \ge 4$, $5^d > 2\cdot 4^d$ ($625 > 512$ at $d=4$), saturating $\min(1, (5/4)^d - 1) = 1$ and $\mathrm{probK} = 60d$ ($4.00\times$ exact denominator ratio).
+  \item \textbf{Modulus floor $11 \to 10$ and top-level discharge:} \texttt{ModuleLWE.lean:122--123} uses $q \ge 11 d\,\eta_{\mathrm{noise}}^2 2^a$ solely to obtain $q > 10 d\,\eta_{\mathrm{noise}}^2 2^a$ and $q \ge 2^a$, both of which follow from $q \ge 10 d\,\eta_{\mathrm{noise}}^2 2^a + 1$. Proving \texttt{exists\_secretFinder\_sharpened} on the unmodified \texttt{exists\_returnsSecrets} witness immediately discharges \texttt{theorem moduleLWE\_exists\_sharpened : ModuleLWETheorem\_sharpened} in \path{proof/QL/Papers/P01/Cases.lean}.
+\end{itemize}
+
+\subsection{Discharging Section~12.5 NIST-Family Theorems (\texttt{MLKEMLike} and \texttt{MLDSALike})}
+Section~12.5 (\path{PaperDefs/P01/Cases.lean}, lines~503--548) instantiates Theorem~C(a) across nine scaled families patterned after FIPS~203 (\texttt{ML-KEM-512/768/1024}) and FIPS~204 (\texttt{ML-DSA-44/65/87}). In \texttt{Coefficients.lean:35} (\emph{``the paper prints no values''}), upstream selected rational pairs $(\gamma_0, \eta)$ satisfying \texttt{SmallRate}:
+\[
+  V^d (V')^m (d+m)^{d+m} \;\le\; \left(\frac{(1 - \tfrac{7}{20}\eta)^2}{\gamma_0}\right)^{\!2(d+m)} \mathrm{ratio}^{2m}\cdot 256^{m-d}.
+\]
+For \texttt{ML-KEM-1024} keys ($d=m=4$, $V=V'=1$, $\mathrm{ratio}=13$), the pole lies at $\sqrt{13/8} \approx 1.27475$; upstream's choice $\gamma_0 = 1271/1000$ left only $0.0038$ of headroom, forcing $\eta = 1/256$ and inflating $k' \propto \eta^{-2}$ in \texttt{Decays} ($0.7/k' + 2^{-26} \le \eta^2 k / x$) to $2^{17} = 131{,}072$. Meanwhile, upstream \path{MLDSALike.lean} (line~185) \emph{already} compiled \texttt{exists\_\allowbreak runsTwice} at $\gamma_0 = 26/25$ ($J = \mathrm{findJ}(26/25) = 67$), avoiding any \texttt{Lists.lean:166} $2^{(J+1)^2}$ room growth.
+
+\begin{table}[!ht]
+\centering
+\vspace{-0.2em}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Table 12.1 Family} & $(d,m)$ & \textbf{Upstream $(\gamma_0,\eta)$} & \textbf{Up.\ \texttt{Meets} $k_{\mathrm{m}}$} & \textbf{Tier-1 $k'$} & \textbf{Retuned $(\gamma_0,\eta)$ ($J=67$)} & \textbf{Discharged \texttt{Meets} / \texttt{Key}} & \textbf{Denom.\ Ratio} \\
+\midrule
+\texttt{ML-KEM-512} Key & $(2,2)$ & $(291/200,\, 1/64)$ & $2^{16}$ (\texttt{Key} $2^{15}$) & $28{,}034$ & $(26/25,\, 91/200)$ & \texttt{Meets} $68$ (\texttt{Key} $34 \le 68$) & $1{,}927.5\times$ vs.\ $2^{17}$ \\
+\texttt{ML-KEM-768} Key & $(3,3)$ & $(137/100,\, 1/10)$ & $2^{9}$ (\texttt{Key} $2^{8}$) & $187$ & $(26/25,\, 91/200)$ & \texttt{Meets} $20$ (\texttt{Key} $10 \le 68$) & $6{,}553.6\times$ vs.\ $2^{17}$ \\
+\texttt{ML-KEM-1024} Key & $(4,4)$ & $(1271/1000,\, 1/256)$ & $2^{18}$ (\texttt{Key} $2^{17}$) & $92{,}111$ & $(26/25,\, 69/250)$ & \texttt{Meets} $38$ (\texttt{Key} $19 \le 68$) & $3{,}449.3\times$ vs.\ $2^{17}$ \\
+\midrule
+\texttt{ML-KEM-512} Cipher & $(2,2)$ & $(171/125,\, 1/80)$ & $2^{18} = 262{,}144$ & $158{,}968$ & $(26/25,\, 189/500)$ & \texttt{Meets} $174 \le 284$ & $1{,}506.6\times$ vs.\ $2^{18}$ \\
+\texttt{ML-KEM-768} Cipher & $(3,3)$ & $(1241/1000,\, 1/128)$ & $2^{19} = 524{,}288$ & $271{,}955$ & $(26/25,\, 249/1000)$ & \texttt{Meets} $267 \le 284$ & $1{,}963.6\times$ vs.\ $2^{19}$ \\
+\texttt{ML-KEM-1024} Cipher & $(4,4)$ & $(117/100,\, 1/200)$ & $2^{19} = 524{,}288$ & $322{,}077$ & $(26/25,\, 21/125)$ & \texttt{Meets} $284$ (uniform max) & $1{,}846.1\times$ vs.\ $2^{19}$ \\
+\midrule
+\texttt{ML-DSA-44} Key & $(4,4)$ & $(26/25,\, 1/100)$ & $2^{15} = 32{,}768$ & $16{,}419$ & $(26/25,\, 17/200)$ & \texttt{Meets} $228 \le 2{,}985$ ($a_0{=}29$) & $143.7\times$ vs.\ $2^{15}$ \\
+\texttt{ML-DSA-65} Key & $(5,6)$ & $(26/25,\, 1/100)$ & $2^{14} = 16{,}384$ & $11{,}940$ & $(26/25,\, 1/50)$ & \texttt{Meets} $2{,}985$ ($a_0{=}29$, max) & $10.98\times$ vs.\ $2^{15}$ \\
+\texttt{ML-DSA-87} Key & $(7,8)$ & $(26/25,\, 1/100)$ & $2^{14} = 16{,}384$ & $8{,}756$ & $(26/25,\, 21/500)$ & \texttt{Meets} $497 \le 2{,}985$ ($a_0{=}29$) & $33.0\times$ vs.\ $2^{15}$ \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{-0.3em}
+\caption{Kernel-checked Section~12.5 certificates in \texttt{QL/P01/KEM/Table.lean}, \texttt{Key.lean}, and \texttt{Message.lean}. For unrounded \texttt{kemKey}, \texttt{KeyNumbers} uses \texttt{Meets} at $2k'$ ($68,20,38 \implies k'=34,10,19 \le 68$); \texttt{keyRecovery\allowbreak InFamilies\_k68} exports the uniform bound $68$.}
+\label{tab:table12}
+\vspace{-0.45em}
+\end{table}
+
+Wiring \path{Table.lean}, \path{Key.lean}, \path{Message.lean}, \path{MLKEMLike.lean}, \path{MLKEMLikeMessage.lean}, and \path{MLDSALike.lean} into \path{QL/Papers/P01/Cases.lean} and \path{Signing.lean} unconditionally discharges four top-level family theorems (Table~\ref{tab:table12}):
+\begin{enumerate}\setlength{\itemsep}{0.8pt}\setlength{\topsep}{1.2pt}
+  \item \textbf{Verbatim-program \texttt{MLDSALike} tightening (Table~\ref{tab:summary1a}):} Because \texttt{Family.\allowbreak Checks} requires $29 \le a_0$ (\texttt{Family.\allowbreak lean:310}, used in \texttt{lattice\_\allowbreak factor\_\allowbreak le}, line~437; note \texttt{Large\allowbreak Modulus} alone holds down to $a_0=28$, while $a_0=29$ and $30$ are sharp for \texttt{ML-KEM-512} key/cipher), evaluating upstream's unmodified $(26/25, 1/100)$ \texttt{MLDSALike} program at $a_0 = 29$ proves \texttt{keyRecovery\allowbreak InFamilies\_\allowbreak unmodified\_\allowbreak sharpened} ($n \ge 2^{29}$, $k' = 16{,}419$, $32{,}768 / 16{,}419 = 1.9957\times \approx 1.996\times$ [${\sim}2.00\times$], preserving \texttt{MLDSALike.\allowbreak Executes\allowbreak KeyText}).
+  \item \textbf{Compiler-retuned \texttt{MLKEMLike} and \texttt{MLDSALike} specializations (Table~\ref{tab:summary1b}):} Instantiating \texttt{exists\_\allowbreak runsTwice} on \texttt{oracular\_\allowbreak keyText} and \texttt{oracular\_\allowbreak messageText} with the Table~\ref{tab:table12} rational $(\gamma_0 = 26/25, \varepsilon)$ tuples discharges \texttt{MLKEMLike.\allowbreak keyRecovery\allowbreak InFamilies\_\allowbreak k68} ($k'=68$, $1{,}927.5\times$ vs.\ $2^{17}$), \texttt{MLKEMLike.\allowbreak messageRecovery\allowbreak InFamilies\_\allowbreak k284} ($k'=284$, $1{,}846.1\times$ vs.\ $2^{19}$), and \texttt{MLDSALike.\allowbreak keyRecovery\allowbreak InFamilies\_\allowbreak sharpened} ($k'=2{,}985$ at $n \ge 2^{29}$, $10.98\times$ denominator and $2\times$ degree ratio vs.\ $2^{15}$ at $2^{30}$).
+  \item \textbf{Unconditional bridge (\path{AnthropicLatticesCasesBridge.lean}):} Imports \path{QL.Papers.P01.Cases} and \path{Signing}, proves that each sharpened theorem implies the stock \path{PaperDefs.P01.Cases} proposition, and exports the zero-hypothesis theorem \texttt{all\_\allowbreak sharpened\_\allowbreak and\_\allowbreak stock\_\allowbreak cases\_\allowbreak proved\_\allowbreak unconditionally}.
+\end{enumerate}
+
+\section{Carry-Pump Constant Tightening and Reverse-Cone Replay on MIT \texttt{project-11}}
+
+\subsection{Witt Carry-Pump Envelope Tightening Across All Five \texttt{Statements/*Proved} Roots}
+In MIT \texttt{project-11} ($3{,}435$ stock \texttt{.lean} files pinned by manifest SHA-256 \texttt{81b9a5b633d3...}, of which $3{,}431$ modules lie in the transitive cone of the five exported \path{Statements/*Proved.lean} endpoints), effective Diophantine approximation constants propagate through a shared Witt-vector carry-pump and polynomial height-envelope spine centered at \path{P/M00090.lean}, \path{P/M45653.lean}, \path{P/M21481.lean}, \path{P/M10611.lean}, \path{P/M00823.lean}, and \path{P/M09518.lean}. Auditing these intermediate envelopes shows that nested coarse \texttt{max}-paddings inflated the outer carry-pump multiplier ($530 \to 260$, base-$2$ scale $2^{96 n^2}$, and call-site degree cap $200 \to 180$).
+
+\begin{table}[!ht]
+\centering
+\vspace{-0.2em}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{MIT \texttt{project-11} Endpoint} & \textbf{Exported Constant / Parameter} & \textbf{Published Stock Value} & \textbf{Discharged Patched Value} \\
+\midrule
+\texttt{EffectiveRothProved} (\texttt{w310549.w765667}) & \texttt{rothExplicitThreshold} outer exp.\ coeff. & $2^{64}$ in $2^{2^{64}(n+1)^6(\log_2(e(n+1))+2)^5}$ & $2^{56}$ ($256\times$ outer exponent constant ratio) \\
+\texttt{MordellPlaneCurvesProved} (\texttt{w363960.w765667}) & Additive height exp.\ on $15\delta[K:\mathbb{Q}]$ & $4 \times 10^{16}[K:\mathbb{Q}]$ & $433 \times 10^{13}[K:\mathbb{Q}]$ ($9.24\times$ exponent ratio) \\
+\texttt{EffectiveSubspaceProved} (\texttt{w546447.w765667}) & \texttt{singleBound} exponent on $16(n{+}R{+}1)$ & $3n + 70$ & $3n + 63$ \\
+\texttt{AbcInequalityRationalsProved} (\texttt{w072955.w765667}) & Explicit radical tower argument & $\mathrm{tower}_3(12n + 90)$ & $\mathrm{tower}_3(12n + 85)$ \\
+\texttt{ClassGroupsAndFieldsProved} (\texttt{w193900.w765667}) & $5$-exp.\ / $6$-exp.\ field-counting towers & $7(d+4)^4$; $\mathrm{tower}_6((g+2)^{27})$ & $6(d+4)^4+12(d+4)^2+25$; $\mathrm{tower}_6((g+2)^{25})$ \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{-0.3em}
+\caption{Discharged constant tightenings across all five \texttt{Statements/*Proved} roots of MIT \texttt{project-11} (\texttt{p11\_r5\_carry\_pump\_tightening.patch}), bridged to verbatim stock MIT statements in \texttt{MitProject11StatementBridge.lean}.}
+\label{tab:mit}
+\vspace{-0.45em}
+\end{table}
+
+Applying \path{patches/p11_r5_carry_pump_tightening.patch} ($53$ files) tightens all five exported statements simultaneously (Table~\ref{tab:mit}), and companion module \path{lean/MitProject11StatementBridge.lean} imports all five patched \path{Statements/*Proved} modules, states the \emph{verbatim unmodified} stock MIT propositions, proves that each patched theorem implies its stock counterpart, and exports the unconditional conjunction \texttt{all\_\allowbreak five\_\allowbreak stock\_\allowbreak project11\_\allowbreak statements\_\allowbreak proved}. In the exact \texttt{.olean} accounting of \path{full_verify_calling_card_run.log}, out of $3{,}435$ stock \texttt{.lean} files and $3{,}434$ manifest-verified base-cache \texttt{.olean}s, $3{,}431$ modules lie in the transitive cone of the five \path{Statements/*Proved.lean} endpoints; purging and freshly recompiling all $1{,}302$ target reverse-cone modules ($53$ patched + $1{,}249$ reverse-dependent) retains $3{,}431 - 1{,}302 = 2{,}129$ unpatched statement-cone base \texttt{.olean}s (alongside $3$ out-of-cone base \texttt{.olean}s [$3{,}434 - 3{,}431 = 3$] and $4$ out-of-cone purged modules [$1{,}306 - 1{,}302 = 4$]), after which the full $3{,}432$-module + Mathlib closure passed \texttt{leanchecker -\/-fresh MitProject11StatementBridge} (\texttt{rc = 0}, $3{,}807.55$\,s, zero \texttt{sorryAx}, axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\section{Fail-Closed End-to-End Verification Protocol, Compute Budget, and Scope}
+\textbf{Fail-Closed Reproducer \& Compute Budget.} The repository distributes original Lean~4.34.1 modules (\texttt{lean/}), two patches (\texttt{patches/}, zero redistributed tarballs or \texttt{.olean} binaries; upstream Apache-2.0 and MIT attributions in \path{UPSTREAM_LICENSES.md}), SHA-256 receipts (\texttt{receipts/}), \path{scripts/verify_release_hygiene.py}, and \path{scripts/verify_calling_card.sh} (\texttt{set -euo pipefail}). Full end-to-end replay over pinned base caches requires \textbf{$11.16$\,hr total wall-clock} ($81.67$\,s Anthropic $22$-module \texttt{lake build} + $31{,}111.70$\,s [$8.64$\,hr] MIT $1{,}302$-module reverse-cone compile across $3$ workers + $8{,}997.28$\,s [$2.50$\,hr] across all $5$ \texttt{leanchecker -\/-fresh} kernel replays) and \textbf{${\sim}6.3$\,GB ($6{,}331{,}644$\,KB) peak \texttt{leanchecker -\/-fresh} RSS} during \texttt{QL.Papers.P01.Cases} (${\sim}6.6$\,GB [$6{,}622{,}060$\,KB] transient compile RSS on \path{MitProject11StatementBridge.lean}):
+\begin{enumerate}\setlength{\itemsep}{0.8pt}\setlength{\topsep}{1.2pt}
+  \item \textbf{Gate~1 (Artifact, Hygiene, Toolchain \& Cache Provenance):} Verifies \path{SHA256SUMS.txt}, zero-\texttt{.olean} and positive organization-email allowlist hygiene, \texttt{Lean~4.34.1} (\texttt{5045d005}) with sibling \texttt{leanchecker}, clean Mathlib \texttt{d13f23b7} git provenance, base-cache manifests, and source/archive pins.
+  \item \textbf{Gate~2 (Zero-\texttt{Classical.choice} Arithmetic Certificates):} Compiles \path{NarrowWaistAndLatticeConstantAudit.lean} (\texttt{-DwarningAsError=true}), runs \texttt{leanchecker -{}-fresh} ($71.77$\,s), and checks \texttt{Classical.choice = 0}, \texttt{sorryAx = 0}. (\texttt{-{}-standalone-arithmetic-only} runs Gates~1--2 only, prints \texttt{[PARTIAL: ...]}, and must never be presented as upstream witness replay.)
+  \item \textbf{Gate~3 (\texttt{anthropics/formal-math/lattices} Replay):} Validates \texttt{.lean}-only patch headers across all $4{,}327$ stock \texttt{.lean} files under \texttt{lattices/} (+$1$ local audit bridge module $= 4{,}328$ modules), purges all $77$ repo-wide / $22$ target reverse-cone modules, runs \texttt{lake build} ($6{,}938$ jobs over the $2{,}433$-\texttt{.olean} base cache in $81.67$\,s; $23$ warnings across $16$ unmodified upstream modules, while local/bridge files enforce \texttt{-DwarningAsError=true}), runs \texttt{leanchecker -\/-fresh} on \texttt{QL.Papers.P01.Cases} ($1{,}753.44$\,s), \texttt{Signing} ($1{,}637.05$\,s), and \texttt{AnthropicLatticesCasesBridge} ($1{,}727.47$\,s, all \texttt{rc = 0}), and verifies \texttt{Lean.collectAxioms} (\texttt{sorryAx = 0}).
+  \item \textbf{Gate~4 (MIT \texttt{project-11} Replay):} Verifies all $3{,}435$ stock \texttt{.lean} files and \texttt{.lean}-only patch headers, purges $1{,}306$ repo-wide / $1{,}302$ target reverse-cone modules (retaining $3{,}431 - 1{,}302 = 2{,}129$ unpatched statement-cone base \texttt{.olean}s), freshly compiles all $1{,}302$ modules ($31{,}111.70$\,s; $16$ core modules + bridge under \texttt{-DwarningAsError=true}; $642$ warnings across $153$ unmodified + $5$ across $4$ auxiliary upstream modules), runs \texttt{leanchecker -\/-fresh MitProject11StatementBridge} ($3{,}807.55$\,s, \texttt{rc = 0}), and checks \texttt{Lean.collectAxioms} (\texttt{sorryAx = 0}).
+\end{enumerate}
+
+\textbf{Scope Boundaries \& AI-Assistance Declaration.} Consistent with Anthropic's disclosure~\cite{anthropic2026formal}, all quantum lattice theorems in \texttt{lattices/} remain strictly asymptotic ($n \ge 2^{29}$--$2^{30}$) and do \emph{not} affect standardized FIPS~203 (\texttt{ML-KEM}) or FIPS~204 (\texttt{ML-DSA}) deployments at $n = 256$ (where \texttt{Table.lean:288} proves the Theorem~C bound exceeds~$1$). \emph{Gemini 4 Carbon and additional commercial large language models assisted with code development, analysis, review, and manuscript drafting under the direction of the human researcher. No artificial intelligence system is listed as an author. Timothy Herbin directed the audit design, verified all theorem-implication bridges and scope boundaries, and bears sole responsibility for validation, conclusions, and the final engineering note.}
+
+\vspace{-0.45em}
+\begin{thebibliography}{9}\setlength{\itemsep}{0.4pt}\footnotesize
+\bibitem{anthropic2026formal} Anthropic, \emph{formal-math: Machine-checked Lean~4 formalizations (\texttt{lattices/})}, GitHub repository \url{https://github.com/anthropics/formal-math}, commits \texttt{487d55985d} and \texttt{6bb031d7ecd6\allowbreak f25331359cd2\allowbreak 0e5d4333f389\allowbreak da9b} (2026).
+\bibitem{alpoge2026mit} L.~Alp\"oge, Anonymous, and Claude (archived by A.~V.~Sutherland), \emph{Lean~4 formalizations of arithmetic geometry and number theory (\texttt{project-11})}, \url{https://github.com/AndrewVSutherland/alpoge-anon-claude}, commit \texttt{d4095ece07ab\allowbreak c1a29b3b774a\allowbreak 14932f72dc15\allowbreak 8b13} (2026).
+\bibitem{komissarov2026rank4} A.~Komissarov, \emph{lattices: \texttt{ModuleLWETheorem} and \texttt{ModuleSISTheorem} step upper bounds tighten from $\mathrm{rank}^8$ to $\mathrm{rank}^4$}, \path{anthropics/formal-math#70} (Dec.~1, 2026).
+\bibitem{moura2021lean4} L.~de~Moura and S.~Ullrich, \emph{The Lean~4 Theorem Prover and Programming Language}, in \emph{CADE-28}, LNCS 12699, pp.~625--635 (2021); toolchain \texttt{v4.34.1} (\texttt{5045d0056413266e57c625dcd7c365b10e377c52}).
+\bibitem{mathlib2020} The mathlib Community, \emph{The Lean Mathematical Library}, in \emph{CPP~2020}, pp.~367--381 (2020); rev.\ \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}.
+\bibitem{comparator2026} Lean Focused Research Organization \& Palomar Registry, \emph{Comparator and \texttt{nanoda} independent kernel verification suite}, \url{https://github.com/leanprover/comparator} (2026).
+\end{thebibliography}
+
+\end{document}

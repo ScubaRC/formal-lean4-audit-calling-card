@@ -1,0 +1,234 @@
+=== [Gate 1] Verifying SHA-256 Artifact Integrity & Pinned Lean 4.34.1 Toolchain ===
+LICENSE: OK
+README.md: OK
+lean/AnthropicLatticesCasesBridge.lean: OK
+lean/CheckAnthropicsWitnessAxioms.lean: OK
+lean/CheckMitP11WitnessAxioms.lean: OK
+lean/CheckStandaloneAxioms.lean: OK
+lean/MitProject11StatementBridge.lean: OK
+lean/NarrowWaistAndLatticeConstantAudit.lean: OK
+paper/formal_lean4_audit_engineering_note.pdf: OK
+paper/formal_lean4_audit_engineering_note.tex: OK
+patches/anthropics_formal_math_lattices_p01_tightening.patch: OK
+patches/p11_r5_carry_pump_tightening.patch: OK
+receipts/cold_build_and_audit_receipts.json: OK
+receipts/full_verify_calling_card_run.log: OK
+receipts/mit_project11_stock_manifest.sha256: OK
+scripts/verify_calling_card.sh: OK
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Verified original archive --anthropics-git-tar: SHA-256 8927432fe803fe9fc21ea427fa62b5b4084ce24a9c5e004b1c46739083dbdacf
+Verified original archive --mit-p11-tar-gz: SHA-256 d2cef27a4339fd50c92153af5da89cd0a80a2a4b7ee61324eca3b7dd3fbc1d62
+[PROVENANCE MODE: SOURCE-TREE PINS + BOTH ORIGINAL ARCHIVE TARBALL SHA-256 DIGESTS VERIFIED]
+Verified 2433 prebuilt .olean file(s) for --anthropics-base-build against pinned provenance manifest.
+Verified 3434 prebuilt .olean file(s) for --mit-p11-base-lib against pinned provenance manifest.
+Verified all 3435 stock MIT project-11 .lean source files against pinned SHA-256 manifest.
+=== [Gate 2] Cold-Compiling Standalone Zero-Choice Arithmetic Certificates & leanchecker --fresh ===
+  [TIMING] compile NarrowWaistAndLatticeConstantAudit.lean: rc=0, elapsed=2.04s, max_rss_kb=481512
+  [TIMING] leanchecker --fresh NarrowWaistAndLatticeConstantAudit: rc=0, elapsed=71.77s, max_rss_kb=512456
+STANDALONE_AXIOM_AUDIT_PASS: declarations=40, theorems=28, axioms=[Quot.sound, propext], Classical.choice=0, sorryAx=0
+  [TIMING] CheckStandaloneAxioms.lean: rc=0, elapsed=8.56s, max_rss_kb=1554496
+=== [Gate 3] End-to-End anthropics/formal-math/lattices Witness Compilation, leanchecker --fresh & collectAxioms ===
+Preparing worktree (detached HEAD 6bb031d)
+Updating files:  97% (6401/6584)Updating files:  98% (6453/6584)Updating files:  99% (6519/6584)Updating files: 100% (6584/6584)Updating files: 100% (6584/6584), done.
+⚠ [4758/4797] Replayed QL.Data.Height.Matrix
+warning: proof/QL/Data/Height/Matrix.lean:243:0: automatically included section variable(s) unused in theorem `QL.Ht.minors`:
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5256/5302] Replayed QL.Run.Long.Rules.Shared
+warning: proof/QL/Run/Long/Rules/Shared.lean:26:29: Variable name `V` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _V
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: proof/QL/Run/Long/Rules/Shared.lean:26:57: Variable name `T` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _T
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5295/5326] Replayed QL.P01.Decode.Paced
+warning: proof/QL/P01/Decode/Paced.lean:222:8: automatically included section variable(s) unused in theorem `_private.QL.P01.Decode.Paced.0.QL.Paced.decodeLast`:
+  hJ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hJ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5658/5683] Replayed QLStatement.Base.Model.Crypto
+warning: proof/QLStatement/Base/Model/Crypto.lean:11:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+✔ [5695/5706] Built PaperDefs.P01.Cases (8.1s)
+✔ [5697/5706] Built PaperDetails.P01.Cases (3.3s)
+✔ [5702/5706] Built QL.Minimal.Lift (3.8s)
+✔ [5703/5739] Built QL.Minimal.Rows (4.1s)
+⚠ [5731/5771] Replayed QL.Quantum.Ops.Gate
+warning: proof/QL/Quantum/Ops/Gate.lean:57:0: Definition `QL.HEnv.trivial` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: proof/QL/Quantum/Ops/Gate.lean:117:11: Definition `QL.Extra.env` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [5835/5851] Replayed QL.P01.Maps.Time
+warning: proof/QL/P01/Maps/Time.lean:301:8: automatically included section variable(s) unused in theorem `_private.QL.P01.Maps.Time.0.QL.Maps.Family.low_inverse`:
+  [∀ (i : Γ.ι), Enc.Injective (𝒜 i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : Γ.ι), Enc.Injective (𝒜 i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: proof/QL/P01/Maps/Time.lean:536:17: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5837/5851] Replayed QL.P01.Exact.VerifierPoly
+warning: proof/QL/P01/Exact/VerifierPoly.lean:230:0: automatically included section variable(s) unused in theorem `QL.Feas.verifier`:
+  two
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit two in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6069/6098] Replayed QL.Quantum.GateSets.Templates.Letters
+warning: proof/QL/Quantum/GateSets/Templates/Letters.lean:285:0: Definition `QL.Letters.env` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [6285/6322] Replayed QL.P01.Sieve.Group.PolyGamma
+warning: proof/QL/P01/Sieve/Group/PolyGamma.lean:204:17: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6288/6322] Replayed QL.P01.Pair.Height
+warning: proof/QL/P01/Pair/Height.lean:307:0: automatically included section variable(s) unused in theorem `QL.Pair.small_near_std`:
+  [∀ (i : Γ.ι), Enc.Injective (ι i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : Γ.ι), Enc.Injective (ι i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6351/6359] Replayed QL.P01.Counts.Elementary.Sketch
+warning: proof/QL/P01/Counts/Elementary/Sketch.lean:162:72: Variable name `low` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _low
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6451/6466] Replayed QL.P01.Counts.Theorems.Spaced
+warning: proof/QL/P01/Counts/Theorems/Spaced.lean:127:0: automatically included section variable(s) unused in theorem `QL.Descent.Calculus.descent_spaced`:
+  [Enumeration υ]
+  [Enc υ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Enumeration υ] [Enc υ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6564/6573] Built QL.P01.KEM.Table (17s)
+✔ [6566/6573] Built QLStatement.P01.Witnesses (2.0s)
+✔ [6567/6576] Built QL.P01.KEM.Key (5.4s)
+✔ [6569/6576] Built QL.Minimal.Compression (5.5s)
+✔ [6570/6576] Built QL.Minimal.Executes (3.8s)
+✔ [6571/6579] Built QL.P01.KEM.Message (5.4s)
+✔ [6573/6579] Built QL.Minimal.Secret (8.4s)
+✔ [6574/6580] Built QL.Minimal.ModuleSIS (6.5s)
+✔ [6575/6582] Built QL.Minimal.MLKEMLike (5.4s)
+✔ [6576/6582] Built QL.Minimal.ModuleLWEGeneral (8.9s)
+✔ [6578/6582] Built QL.Minimal.ModuleLWE (5.4s)
+✔ [6580/6602] Built QL.Minimal.MLKEMLikeMessage (6.6s)
+✔ [6637/6670] Built QL.Minimal.Rotation (4.4s)
+⚠ [6666/6698] Replayed QL.P01.Stab.Sieve
+warning: proof/QL/P01/Stab/Sieve.lean:192:0: automatically included section variable(s) unused in theorem `QL.Stab.Strings.FastOn.sampling`:
+  [Sockets]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Sockets] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: proof/QL/P01/Stab/Sieve.lean:216:0: automatically included section variable(s) unused in theorem `QL.Stab.qCoded_reading`:
+  [Sockets]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Sockets] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6667/6698] Replayed QL.P01.Four.Groups.Prepared
+warning: proof/QL/P01/Four/Groups/Prepared.lean:614:0: automatically included section variable(s) unused in theorem `QL.Four.Given.weakenPar`:
+  [Sockets]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Sockets] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: proof/QL/P01/Four/Groups/Prepared.lean:620:0: automatically included section variable(s) unused in theorem `QL.Four.Given.congr`:
+  [Sockets]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Sockets] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: proof/QL/P01/Four/Groups/Prepared.lean:624:0: automatically included section variable(s) unused in theorem `QL.Four.Given.window`:
+  [Sockets]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Sockets] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: proof/QL/P01/Four/Groups/Prepared.lean:648:8: automatically included section variable(s) unused in theorem `_private.QL.P01.Four.Groups.Prepared.0.QL.Four.Given.pairs`:
+  [Sockets]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Sockets] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6743/6775] Replayed QL.Analysis.Negligible.Basic
+warning: proof/QL/Analysis/Negligible/Basic.lean:11:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [6897/6918] Replayed QL.P01.Eight.Isometry.Standard
+warning: proof/QL/P01/Eight/Isometry/Standard.lean:568:8: `standard.match_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+✔ [6917/6938] Built QL.Minimal.Units (4.1s)
+✔ [6926/6938] Built QL.Minimal.UnitVectorsFromGram (5.2s)
+✔ [6936/6938] Built QL.Minimal.MLDSALike (4.5s)
+✔ [6937/6938] Built QL.Papers.P01.Cases (3.3s)
+✔ [6938/6938] Built QL.Papers.P01.Signing (2.7s)
+Build completed successfully (6938 jobs).
+  [TIMING] lake build QL.Papers.P01.Cases QL.Papers.P01.Signing: rc=0, elapsed=81.67s, max_rss_kb=2285904
+  [TIMING] compile AnthropicLatticesCasesBridge.lean: rc=0, elapsed=30.94s, max_rss_kb=5626656
+  -> Running leanchecker --fresh on QL.Papers.P01.Cases, QL.Papers.P01.Signing, and AnthropicLatticesCasesBridge
+  [TIMING] leanchecker --fresh QL.Papers.P01.Cases: rc=0, elapsed=1753.44s, max_rss_kb=6331644
+  [TIMING] leanchecker --fresh QL.Papers.P01.Signing: rc=0, elapsed=1637.05s, max_rss_kb=6220460
+  [TIMING] leanchecker --fresh AnthropicLatticesCasesBridge: rc=0, elapsed=1727.47s, max_rss_kb=6279932
+WITNESS_AXIOM_OK: QL.Minimal.moduleLWE_exists_sharpened -> axioms=[propext, Classical.choice, Quot.sound]
+WITNESS_AXIOM_OK: QL.Minimal.MLKEMLike.keyRecoveryInFamilies_k68 -> axioms=[propext, Classical.choice, Quot.sound]
+WITNESS_AXIOM_OK: QL.Minimal.MLKEMLike.messageRecoveryInFamilies_k284 -> axioms=[propext, Classical.choice, Quot.sound]
+WITNESS_AXIOM_OK: QL.Minimal.MLDSALike.keyRecoveryInFamilies_unmodified_sharpened -> axioms=[propext, Classical.choice, Quot.sound]
+WITNESS_AXIOM_OK: QL.Minimal.MLDSALike.keyRecoveryInFamilies_sharpened -> axioms=[propext, Classical.choice, Quot.sound]
+WITNESS_AXIOM_OK: FormalMathAudit.AnthropicLatticesBridge.all_sharpened_and_stock_cases_proved_unconditionally -> axioms=[propext, Classical.choice, Quot.sound]
+ANTHROPICS_WITNESS_AXIOM_AUDIT_PASS: all 6 unconditional top-level theorems verified (sorryAx=0).
+  [TIMING] CheckAnthropicsWitnessAxioms.lean: rc=0, elapsed=13.63s, max_rss_kb=6050140
+=== [Gate 4] End-to-End MIT project-11 Patch Application, Recompilation, leanchecker --fresh & collectAxioms ===
+  -> Compiling 1302 purged reverse-cone MIT project-11 modules from patched source (workers=3, -j 2; -DwarningAsError=true on 16 core statement/supplier/*Proved modules)...
+  [Gate 4] Compiled 100/1302 reverse-cone modules (elapsed=451.4s, solo_retries=0, patched_warn_mods=0, unmod_warn_mods=3)
+  [Gate 4] Compiled 200/1302 reverse-cone modules (elapsed=1236.9s, solo_retries=0, patched_warn_mods=0, unmod_warn_mods=5)
+  [Gate 4] Compiled 300/1302 reverse-cone modules (elapsed=3226.8s, solo_retries=0, patched_warn_mods=0, unmod_warn_mods=19)
+  [Gate 4] Compiled 400/1302 reverse-cone modules (elapsed=7103.1s, solo_retries=0, patched_warn_mods=0, unmod_warn_mods=40)
+  [Gate 4] Compiled 500/1302 reverse-cone modules (elapsed=10804.4s, solo_retries=0, patched_warn_mods=0, unmod_warn_mods=59)
+  [Gate 4] Compiled 600/1302 reverse-cone modules (elapsed=12701.8s, solo_retries=0, patched_warn_mods=0, unmod_warn_mods=87)
+  [Gate 4] Compiled 700/1302 reverse-cone modules (elapsed=14901.0s, solo_retries=0, patched_warn_mods=0, unmod_warn_mods=105)
+  [Gate 4] Compiled 800/1302 reverse-cone modules (elapsed=16995.8s, solo_retries=0, patched_warn_mods=0, unmod_warn_mods=121)
+  [Gate 4] Compiled 900/1302 reverse-cone modules (elapsed=17939.6s, solo_retries=0, patched_warn_mods=0, unmod_warn_mods=127)
+  [Gate 4] Compiled 1000/1302 reverse-cone modules (elapsed=20321.2s, solo_retries=0, patched_warn_mods=0, unmod_warn_mods=134)
+  [Gate 4] Compiled 1100/1302 reverse-cone modules (elapsed=22998.2s, solo_retries=0, patched_warn_mods=1, unmod_warn_mods=138)
+  [Gate 4] Compiled 1200/1302 reverse-cone modules (elapsed=26161.1s, solo_retries=0, patched_warn_mods=1, unmod_warn_mods=149)
+  [Gate 4] Compiled 1300/1302 reverse-cone modules (elapsed=30987.7s, solo_retries=0, patched_warn_mods=4, unmod_warn_mods=153)
+  [Gate 4] Compiled 1302/1302 reverse-cone modules (elapsed=31111.6s, solo_retries=0, patched_warn_mods=4, unmod_warn_mods=153)
+MIT project-11 cone ready: 3431 cone modules (1302 compiled fresh from patched source in this run, elapsed=31111.70s, workers=3, solo_retries=0, strict_warning_as_error_core_modules=16, patched_warning_modules=4/5_warnings, unmodified_upstream_warning_modules=153/642_warnings).
+  [Gate 4 Warning Detail] Patched modules with warnings: {'P.M54950': 2, 'P.M64457': 1, 'P.M74499': 1, 'P.M86123': 1}
+  [Gate 4 Warning Detail] Unmodified upstream modules with warnings: {'P.M00023': 2, 'P.M02079': 1, 'P.M02479': 1, 'P.M03942': 7, 'P.M04007': 4, 'P.M04058': 2, 'P.M05003': 2, 'P.M05043': 1, 'P.M06143': 4, 'P.M06270': 10, 'P.M06413': 1, 'P.M06777': 1, 'P.M07083': 1, 'P.M07410': 7, 'P.M07462': 5, 'P.M07574': 1, 'P.M08193': 1, 'P.M09481': 13, 'P.M09804': 4, 'P.M10703': 1, 'P.M13230': 3, 'P.M14774': 1, 'P.M14996': 2, 'P.M15248': 2, 'P.M15264': 3, 'P.M16800': 3, 'P.M17141': 4, 'P.M17407': 4, 'P.M17587': 2, 'P.M18780': 1, 'P.M19416': 3, 'P.M20152': 16, 'P.M20664': 1, 'P.M21147': 2, 'P.M21381': 5, 'P.M22246': 3, 'P.M22292': 1, 'P.M22415': 2, 'P.M23309': 1, 'P.M25325': 6, 'P.M26910': 3, 'P.M27798': 1, 'P.M27913': 4, 'P.M28058': 1, 'P.M28769': 1, 'P.M28830': 1, 'P.M33001': 13, 'P.M33011': 1, 'P.M33051': 1, 'P.M33124': 2, 'P.M33131': 1, 'P.M34524': 2, 'P.M35661': 2, 'P.M37149': 1, 'P.M37498': 2, 'P.M38082': 3, 'P.M38117': 3, 'P.M38777': 1, 'P.M39411': 4, 'P.M39741': 3, 'P.M40161': 3, 'P.M40343': 8, 'P.M40437': 4, 'P.M40701': 11, 'P.M41457': 7, 'P.M41817': 5, 'P.M42804': 1, 'P.M42969': 1, 'P.M42982': 10, 'P.M43231': 5, 'P.M44472': 1, 'P.M44980': 19, 'P.M44981': 11, 'P.M45441': 1, 'P.M45836': 6, 'P.M45937': 1, 'P.M46433': 4, 'P.M46592': 5, 'P.M47068': 2, 'P.M47548': 19, 'P.M47878': 5, 'P.M48899': 9, 'P.M49589': 3, 'P.M49762': 7, 'P.M51462': 4, 'P.M52037': 1, 'P.M52899': 3, 'P.M53107': 7, 'P.M53972': 1, 'P.M56317': 9, 'P.M56745': 6, 'P.M57086': 1, 'P.M57857': 6, 'P.M58293': 3, 'P.M58368': 4, 'P.M59004': 3, 'P.M59184': 1, 'P.M60423': 3, 'P.M61058': 3, 'P.M61139': 9, 'P.M62122': 3, 'P.M63321': 3, 'P.M64709': 2, 'P.M65297': 3, 'P.M66472': 1, 'P.M66521': 15, 'P.M67174': 1, 'P.M67371': 1, 'P.M67642': 1, 'P.M67705': 2, 'P.M68042': 1, 'P.M68901': 4, 'P.M69435': 1, 'P.M69746': 10, 'P.M70499': 1, 'P.M70656': 1, 'P.M70668': 1, 'P.M71213': 2, 'P.M71654': 1, 'P.M71915': 1, 'P.M72146': 3, 'P.M73501': 6, 'P.M74519': 1, 'P.M76538': 1, 'P.M78143': 1, 'P.M78830': 2, 'P.M79108': 9, 'P.M81666': 1, 'P.M82140': 4, 'P.M82449': 8, 'P.M82554': 7, 'P.M83790': 20, 'P.M84917': 4, 'P.M86572': 1, 'P.M88554': 2, 'P.M89734': 1, 'P.M89810': 5, 'P.M89876': 1, 'P.M90637': 1, 'P.M91191': 1, 'P.M91749': 14, 'P.M92045': 18, 'P.M92240': 8, 'P.M94037': 3, 'P.M94782': 4, 'P.M96481': 1, 'P.M96521': 7, 'P.M96923': 2, 'P.M97086': 4, 'P.M97179': 4, 'P.M97954': 18, 'P.M98171': 24, 'P.M98537': 5}
+  [TIMING] compile MitProject11StatementBridge.lean: rc=0, elapsed=13.88s, max_rss_kb=6622060
+  -> Running leanchecker --fresh MitProject11StatementBridge (full transitive environment kernel replay)
+  [TIMING] leanchecker --fresh MitProject11StatementBridge: rc=0, elapsed=3807.55s, max_rss_kb=6105644
+WITNESS_AXIOM_OK: w072955.w765667 -> axioms=[propext, Classical.choice, Quot.sound]
+WITNESS_AXIOM_OK: w193900.w765667 -> axioms=[propext, Classical.choice, Quot.sound]
+WITNESS_AXIOM_OK: w363960.w765667 -> axioms=[propext, Classical.choice, Quot.sound]
+WITNESS_AXIOM_OK: w310549.w765667 -> axioms=[propext, Classical.choice, Quot.sound]
+WITNESS_AXIOM_OK: w546447.w765667 -> axioms=[propext, Classical.choice, Quot.sound]
+WITNESS_AXIOM_OK: MitProject11StatementBridge.all_five_stock_project11_statements_proved -> axioms=[propext, Classical.choice, Quot.sound]
+MIT_P11_WITNESS_AXIOM_AUDIT_PASS: all 5 tightened endpoints + stock bridge verified (sorryAx=0).
+  [TIMING] CheckMitP11WitnessAxioms.lean: rc=0, elapsed=273.78s, max_rss_kb=5763280
+ALL CALLING-CARD END-TO-END VERIFICATION GATES PASSED (rc=0).
